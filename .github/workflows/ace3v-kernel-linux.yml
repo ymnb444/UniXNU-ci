@@ -72,6 +72,13 @@ jobs:
       - name: Fetch IPSW members (kernelcache, trust caches)
         run: ./unixnu ipsw fetch -D device
 
+      - name: Stage GPU firmware into tree cache
+        run: |
+          tree=$(ls -d out/ace3v/*/*/tree | head -1)
+          echo "tree: $tree"
+          mkdir -p "$tree/.cache/firmware/uke-gpu"
+          cp -v device/firmware/uke-gpu/* "$tree/.cache/firmware/uke-gpu/"
+
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}
