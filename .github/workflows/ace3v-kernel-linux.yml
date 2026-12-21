@@ -1,0 +1,75 @@
+name: ace3v kernel build (linux)
+
+# Builds kernel.macho on ubuntu-latest with UniXNU's Linux toolchain (patched clang + cctools-port),
+# while GitHub's macOS arm64 runners are capacity-constrained.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      UNIXNU_DEVICE: ${{ github.workspace }}/device
+      DEFCONFIG: ace3v_ipados27_defconfig
+    steps:
+      - name: Check out UniXNU (fork)
+        uses: actions/checkout@v4
+
+      - name: Check out device repository
+        uses: actions/checkout@v4
+        with:
+          repository: ymnb444/UniXNU-ace3v
+          ref: main
+          path: device
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Restore Linux toolchain
+        id: tc
+        uses: actions/cache/restore@v4
+        with:
+          path: /opt/unixnu-linux
+          key: unixnu-toolchain-${{ runner.os }}-v1-${{ hashFiles('scripts/linux/setup-toolchain.py', 'scripts/linux/*.patch') }}
+
+      - name: Build Linux toolchain (clang with xnu builtins, cctools, mig, iig, lzfse)
+        if: steps.tc.outputs.cache-hit != 'true'
+        run: |
+          df -h / /var/tmp "$GITHUB_WORKSPACE" || true
+          sudo -E python3 scripts/linux/setup-toolchain.py -j 4
+          df -h / || true
+
+      - name: Save Linux toolchain
+        if: steps.tc.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /opt/unixnu-linux
+          key: unixnu-toolchain-${{ runner.os }}-v1-${{ hashFiles('scripts/linux/setup-toolchain.py', 'scripts/linux/*.patch') }}
+
+      - name: Configure, fetch and assemble tree
+        run: |
+          ./unixnu defconfig "$DEFCONFIG" -D device
+          ./unixnu fetch -D device
+          ./unixnu tree -D device
+          ./unixnu status --json 2>/dev/null | python3 -c "import sys,json; d=json.load(sys.stdin); print('output:', d['output'])" || true
+
+      - name: Build kernel
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ./unixnu build kernel -D device -j 4
+
+      - name: Upload kernel artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace3v-kernel-linux
+          path: |
+            out/**/kernel/kernel.macho*
+            out/**/logs/*.log
+          if-no-files-found: warn
+          retention-days: 7
