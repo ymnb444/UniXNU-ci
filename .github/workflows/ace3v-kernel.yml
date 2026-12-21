@@ -50,6 +50,9 @@ jobs:
           ./unixnu tree -D device
           ./unixnu status --json 2>/dev/null | python3 -c "import sys,json; d=json.load(sys.stdin); print('output:', d['output'])" || true
 
+      - name: Fetch IPSW members (kernelcache, trust caches)
+        run: ./unixnu ipsw fetch -D device
+
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}
