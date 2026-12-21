@@ -30,6 +30,12 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Install host packages
+        run: |
+          python3 scripts/linux/setup-toolchain.py --print-packages > /tmp/pkgs.sh
+          cat /tmp/pkgs.sh
+          sudo bash -euo pipefail /tmp/pkgs.sh
+
       - name: Restore Linux toolchain
         id: tc
         uses: actions/cache/restore@v4
