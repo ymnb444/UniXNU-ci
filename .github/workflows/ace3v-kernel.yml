@@ -1,6 +1,6 @@
 name: ace3v kernel build
 
-# Builds kernel.macho for OnePlus Ace 3V (SM7675) with ipados-27.0.1-24A446 and uploads the binaries.
+# Builds kernel.macho + payload for OnePlus Ace 3V (SM7675), ipados-27.0.1-24A446, on a macOS runner.
 on:
   workflow_dispatch:
 
@@ -43,14 +43,12 @@ jobs:
           xcodebuild -version || true
           df -h "$GITHUB_WORKSPACE"
 
-      - name: Configure
-        run: ./unixnu defconfig "$DEFCONFIG" -D device
-
-      - name: Fetch sources
-        run: ./unixnu fetch -D device
-
-      - name: Assemble tree
-        run: ./unixnu tree -D device
+      - name: Configure, fetch and assemble tree
+        run: |
+          ./unixnu defconfig "$DEFCONFIG" -D device
+          ./unixnu fetch -D device
+          ./unixnu tree -D device
+          ./unixnu status --json 2>/dev/null | python3 -c "import sys,json; d=json.load(sys.stdin); print('output:', d['output'])" || true
 
       - name: Build kernel
         env:
@@ -58,21 +56,55 @@ jobs:
         run: ./unixnu build kernel -D device -j 4
 
       - name: Upload kernel artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ace3v-kernel
           path: |
             out/**/kernel/kernel.macho*
             out/**/logs/*.log
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 7
 
-      - name: Upload logs even on failure
-        if: failure()
+      - name: Build trust cache bundle
+        run: |
+          python3 - <<'PY'
+          import glob, hashlib, json, pathlib, subprocess, sys
+          caches = sorted(pathlib.Path('out').glob('ipsw/*'))
+          cache = caches[0] if caches else pathlib.Path('out/ipsw/24A446')
+          comp = {}
+          for j in sorted(cache.glob('*.json')):
+              try:
+                  d = json.loads(j.read_text())
+              except Exception:
+                  continue
+              if d.get('component'):
+                  comp[d['component']] = str(j)[:-5]
+          print('ipsw cache:', str(cache), sorted(comp))
+          paths = [comp.get(n) for n in ('StaticTrustCache', 'Cryptex1,SystemTrustCache')]
+          if not all(paths):
+              sys.exit('trust cache components missing from ' + str(cache))
+          subprocess.check_call(['python3', 'scripts/bundle-ipsw-trust.py', 'trustcache.img', *paths])
+          print('trustcache sha256:', hashlib.sha256(pathlib.Path('trustcache.img').read_bytes()).hexdigest())
+          PY
+
+      - name: Build payload (first install, binds a new Data seed UUID)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          CHIP=$(python3 -c 'import secrets; print(hex(secrets.randbits(63)))')
+          echo "platform seed: $CHIP"
+          ./unixnu build kernel payload -D device --trust-cache "$PWD/trustcache.img" --unique-chip-id "$CHIP" --init-data -j 4
+
+      - name: Upload payload artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ace3v-kernel-logs
+          name: ace3v-payload
           path: |
+            out/**/payload/payload.img
+            out/**/payload/payload.json
             out/**/logs/*.log
+            trustcache.img
           if-no-files-found: warn
           retention-days: 7
