@@ -43,6 +43,11 @@ jobs:
           path: /opt/unixnu-linux
           key: unixnu-toolchain-${{ runner.os }}-v1-${{ hashFiles('scripts/linux/setup-toolchain.py', 'scripts/linux/*.patch') }}
 
+      - name: Install Linux shims into /usr/bin
+        run: |
+          sudo install -m 755 scripts/linux/xcrun scripts/linux/plutil scripts/linux/codesign /usr/bin/
+          ls -l /usr/bin/xcrun /usr/bin/plutil /usr/bin/codesign
+
       - name: Build Linux toolchain (clang with xnu builtins, cctools, mig, iig, lzfse)
         if: steps.tc.outputs.cache-hit != 'true'
         run: |
