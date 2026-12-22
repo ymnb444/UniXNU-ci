@@ -167,6 +167,40 @@ jobs:
           print('added',n,'sites; total',len(sites))
           PY
 
+
+      - name: Batch-anchor remaining GOT slots of already-identified kernel functions
+        run: |
+          f=$(readlink -f out/ace3v/*/*/tree/kits/XnuPrelink/fixtures/fileset-24A446-symbols.json)
+          python3 - "$f" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); d=json.loads(p.read_text())
+          sites=d.setdefault('sites',[]); have={s['site'] for s in sites}
+          groups={
+           '_IOLockAlloc': ['0xfffffe0007f85158', '0xfffffe0007f87160', '0xfffffe00080d1310', '0xfffffe00080e68e0', '0xfffffe0008122ee8', '0xfffffe0008135c58', '0xfffffe0008262040', '0xfffffe000827c4d8', '0xfffffe00082da4b0', '0xfffffe0008308328', '0xfffffe0008316ca0', '0xfffffe00083332a0', '0xfffffe0008358030', '0xfffffe000836b000', '0xfffffe000838e278', '0xfffffe0008390670', '0xfffffe00083954b8', '0xfffffe0008399a68', '0xfffffe00083ae258', '0xfffffe00083b6038', '0xfffffe00083f1c98', '0xfffffe000840adc0', '0xfffffe00084365f8', '0xfffffe000849ef78', '0xfffffe00084af280'],
+           '_IOMallocData_external': ['0xfffffe0007f85198', '0xfffffe000800ee78', '0xfffffe000804a660', '0xfffffe00080e6908', '0xfffffe0008122f28', '0xfffffe0008135c88', '0xfffffe000825fec8', '0xfffffe0008262068', '0xfffffe00082da4d8', '0xfffffe0008308360', '0xfffffe000830a440', '0xfffffe0008313b80', '0xfffffe00083332e8', '0xfffffe0008358058', '0xfffffe000838e2b0', '0xfffffe0008390690', '0xfffffe00083954f0', '0xfffffe0008397480', '0xfffffe00083a8a08', '0xfffffe00083ae290', '0xfffffe00083b6070', '0xfffffe00083f1cc0', '0xfffffe00083f3698', '0xfffffe0008436620', '0xfffffe0008479a28', '0xfffffe000848d068', '0xfffffe000849efc0'],
+           '_mach_absolute_time': ['0xfffffe0007f85698', '0xfffffe0007f87360', '0xfffffe00080d1458', '0xfffffe00080e6c18', '0xfffffe00081233f0', '0xfffffe0008152fa0', '0xfffffe0008164f70', '0xfffffe0008260250', '0xfffffe00083087f0', '0xfffffe0008333828', '0xfffffe0008358498', '0xfffffe000838e640', '0xfffffe0008395748', '0xfffffe0008397770', '0xfffffe00083ae598', '0xfffffe00083b6398', '0xfffffe00083f1f18', '0xfffffe00083f38d0', '0xfffffe000840b338', '0xfffffe0008428568', '0xfffffe00084368e0', '0xfffffe0008463978', '0xfffffe000848d3f0', '0xfffffe000849f8d8'],
+           '_memset': ['0xfffffe0007f856b0', '0xfffffe000800ef68', '0xfffffe000804a6e0', '0xfffffe00080e1a00', '0xfffffe0008126048', '0xfffffe0008152fc0', '0xfffffe0008280b30', '0xfffffe00082da8c8', '0xfffffe0008308830', '0xfffffe0008313cb0', '0xfffffe0008316e50', '0xfffffe00083584c0', '0xfffffe000848d438'],
+           '_lck_mtx_alloc_init': ['0xfffffe00080e1978', '0xfffffe0008479be8'],
+           '_lck_mtx_try_lock': ['0xfffffe0008308340', '0xfffffe00083332c8'],
+          }
+          ev={
+           '_IOMallocData_external': 'Batch: original 0xfffffe000b441a24 = IOMallocData_external (verified M5); every remaining GOT slot still pointing at it gets the same native binding.',
+           '_lck_mtx_alloc_init': 'Batch: original 0xfffffe000ad43134 = lck_mtx_alloc_init (verified M6); same function pointer in AppleImage4 and another kext.',
+           '_lck_mtx_try_lock': 'Batch: original 0xfffffe000ad43db4 = lck_mtx_try_lock (verified M6).',
+           '_mach_absolute_time': 'Batch: original 0xfffffe000aecef24 = mach_absolute_time (verified M4).',
+           '_memset': 'Batch: original 0xfffffe000b5ac7d0 = memset (verified M4).',
+           '_IOLockAlloc': 'Batch: original 0xfffffe000b4424c4 = IOLockAlloc (verified M7).',
+          }
+          n=0
+          for sym,addrs in groups.items():
+              for a in addrs:
+                  if a not in have:
+                      sites.append({"site":a,"native_symbol":sym,"evidence":ev[sym]}); have.add(a); n+=1
+          p.write_text(json.dumps(d,indent=1)+'\n')
+          print('batch added',n,'sites; total',len(sites))
+          PY
+
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}
