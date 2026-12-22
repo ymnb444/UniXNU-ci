@@ -90,6 +90,16 @@ jobs:
       - name: Fetch Ath12kWifi locked sources (Linux/FreeBSD/supplicant)
         if: steps.fdeps.outputs.cache-hit != 'true'
         run: |
+          deps=drivers/Ath12kWifi/deps
+          mkdir -p "$deps"
+          if [ ! -f "$deps/freebsd/.git/HEAD" ]; then
+            rm -rf "$deps/freebsd"
+            git init -q "$deps/freebsd"
+            git -C "$deps/freebsd" remote add origin https://github.com/freebsd/freebsd-src.git
+            git -C "$deps/freebsd" fetch -q --depth 1 --filter=blob:none origin 95719d8a895bf8170851e9844d9b4092b1d2b6fe
+            git -C "$deps/freebsd" checkout -q FETCH_HEAD
+            git -C "$deps/freebsd" sparse-checkout set --no-cone "/sys/compat/linuxkpi/" "/sys/net80211/" "/sys/sys/"
+          fi
           time python3 drivers/Ath12kWifi/tools/fetch-sources.py
           du -sh drivers/Ath12kWifi/deps/* 2>/dev/null || true
           ls drivers/Ath12kWifi/deps
