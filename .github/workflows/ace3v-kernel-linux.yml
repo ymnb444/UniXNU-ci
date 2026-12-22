@@ -124,6 +124,22 @@ jobs:
             echo "no iris fetch-sources.py yet"
           fi
 
+      - name: Tolerate missing apple-fileset-reference (allow-missing mode)
+        run: |
+          f=$(readlink -f out/ace3v/*/*/tree/kits/XnuPrelink/emit_prelink.py)
+          echo "patching $f"
+          python3 - "$f" <<'PY'
+          import sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); s=p.read_text()
+          old="reference_data = args.fileset_reference.read_bytes() if args.fileset_reference else None"
+          new="reference_data = args.fileset_reference.read_bytes() if args.fileset_reference and args.fileset_reference.is_file() else None"
+          if old in s:
+              p.write_text(s.replace(old,new)); print('patched')
+          elif new in s: print('already patched')
+          else: raise SystemExit('anchor not found')
+          PY
+
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}
