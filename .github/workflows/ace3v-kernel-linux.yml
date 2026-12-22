@@ -79,6 +79,41 @@ jobs:
           mkdir -p "$tree/.cache/firmware/uke-gpu"
           cp -v device/firmware/uke-gpu/* "$tree/.cache/firmware/uke-gpu/"
 
+      - name: Restore Ath12kWifi/Iris source dependencies
+        id: fdeps
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            drivers/Ath12kWifi/deps
+          key: unixnu-ath-deps-${{ runner.os }}-v1
+
+      - name: Fetch Ath12kWifi locked sources (Linux/FreeBSD/supplicant)
+        if: steps.fdeps.outputs.cache-hit != 'true'
+        run: |
+          time python3 drivers/Ath12kWifi/tools/fetch-sources.py
+          du -sh drivers/Ath12kWifi/deps/* 2>/dev/null || true
+          ls drivers/Ath12kWifi/deps
+
+      - name: Save Ath12kWifi source dependencies
+        if: steps.fdeps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            drivers/Ath12kWifi/deps
+          key: unixnu-ath-deps-${{ runner.os }}-v1
+
+      - name: Pre-fetch Iris locked sources (if any)
+        run: |
+          tree=$(ls -d out/ace3v/*/*/tree | head -1)
+          iris_dir=$(readlink -f "$tree/drivers/QcomIris")
+          echo "iris: $iris_dir"
+          if [ -f "$iris_dir/tools/fetch-sources.py" ]; then
+            time python3 "$iris_dir/tools/fetch-sources.py" || echo "iris fetch failed; will retry during build"
+            ls -la "$iris_dir/deps" 2>/dev/null || true
+          else
+            echo "no iris fetch-sources.py yet"
+          fi
+
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}
