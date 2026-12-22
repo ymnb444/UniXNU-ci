@@ -140,9 +140,6 @@ jobs:
           else: raise SystemExit('anchor not found')
           PY
 
-      - name: Patch reference build script (stub regex + source-stub retry loop)
-        run: python3 .github/scripts/ace3v_patch_reference.py
-
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}

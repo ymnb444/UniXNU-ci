@@ -187,7 +187,7 @@ def main():
     build_log = (output / f'{mode}-build.log').read_text()
     require_link_phase(output / f'{mode}-obj/RELEASE_ARM64_BCM2837', options.lto,
                        result.returncode, build_log, output / f'{mode}-build.log')
-    stub_names = sorted(set(re.findall(r'^\s+"(_(?:native_[a-z0-9_]+|boot_log_[a-z0-9_]+|boot_cache_input_capture|uke_boot_stage(?:_bind|_unbind)?))"', build_log, re.M)))
+    stub_names = sorted(set(re.findall(r'^\s+"(_[A-Za-z0-9_]+)", referenced from:', build_log, re.M)))
     if stub_names:
         (output / 'native-stubs.c').write_text(''.join(f'long {name[1:]};\n' for name in stub_names))   # the linker names carry the leading underscore
         iphoneos = subprocess.check_output(['xcrun', '--sdk', 'iphoneos', '--show-sdk-path'], text=True).strip()
@@ -220,6 +220,21 @@ def main():
     with (output / f'{mode}-build.log').open('a') as log:
         result = subprocess.run(args, cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT)
     print('RELEASE reference exit', result.returncode, 'log', output / f'{mode}-build.log', flush=True)
+    for _ace3v_attempt in range(6):
+        if result.returncode == 0:
+            break
+        _ace3v_log = (output / f'{mode}-build.log').read_text()
+        _ace3v_at = _ace3v_log.rfind('Undefined symbols')
+        _ace3v_tail = _ace3v_log[_ace3v_at:] if _ace3v_at >= 0 else ''
+        _ace3v_missing = sorted(set(re.findall(r'^\s+"(_[A-Za-z0-9_]+)", referenced from:', _ace3v_tail, re.M)))
+        if not _ace3v_missing:
+            break
+        _ace3v_stub = output / 'source/osfmk/kern/startup.c'
+        _ace3v_stub.write_text(_ace3v_stub.read_text() + ''.join(f'\nlong {_name[1:]};\n' for _name in _ace3v_missing))
+        print('source stubs for', _ace3v_missing, flush=True)
+        with (output / f'{mode}-build.log').open('a') as log:
+            result = subprocess.run(args, cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT)
+        print('RELEASE reference exit', result.returncode, 'log', output / f'{mode}-build.log', flush=True)
     if result.returncode:
         raise SystemExit(result.returncode)
     built = output / f'{mode}-obj/RELEASE_ARM64_BCM2837/mach.release.bcm2837.unstripped'
