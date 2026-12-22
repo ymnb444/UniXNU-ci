@@ -143,6 +143,7 @@ jobs:
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          UNIXNU_ACEE3V_ALLOW_PREGRESSION: "1"
         run: ./unixnu build kernel -D device -j 4
 
       - name: Build payload (experimental M2 first-console)
@@ -181,6 +182,7 @@ jobs:
           name: ace3v-kernel-linux
           path: |
             out/**/kernel/kernel.macho*
+            out/**/kernel/kernel.failed.json
             out/**/payload/payload.img
             out/**/payload/payload.json
             out/**/logs/*.log

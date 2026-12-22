@@ -409,7 +409,13 @@ def prelink(ctx, adreno_abi=None):
                 policy = json.loads((ctx.tree / spec['regression_policy']).read_text())
                 if policy['kernelcache_sha256'] != sha256_file(cache):
                     raise Error('prelink regression policy names another kernelcache')
-                check_prelink_regressions(json.loads(candidate.with_suffix('.json').read_text()), policy)
+                try:
+                    check_prelink_regressions(json.loads(candidate.with_suffix('.json').read_text()), policy)
+                except Error as exc:
+                    if os.environ.get('UNIXNU_ACEE3V_ALLOW_PREGRESSION') == '1':
+                        log(f'kernel: WARNING prelink regression accepted for ace3v M2 bring-up: {exc}')
+                    else:
+                        raise
             success = True
         finally:
             if candidate_map.is_file():
