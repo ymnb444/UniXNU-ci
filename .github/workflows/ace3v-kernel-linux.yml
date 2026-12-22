@@ -201,6 +201,26 @@ jobs:
           print('batch added',n,'sites; total',len(sites))
           PY
 
+      - name: Add kalloc_type_impl_external anchors (AppleImage4 etc)
+        run: |
+          f=$(readlink -f out/ace3v/*/*/tree/kits/XnuPrelink/fixtures/fileset-24A446-symbols.json)
+          python3 - "$f" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); d=json.loads(p.read_text())
+          sites=d.setdefault('sites',[]); have={s['site'] for s in sites}
+          add=[
+           {"site":"0xfffffe00080e1940","native_symbol":"_kalloc_type_impl_external","evidence":"com.apple.security.AppleImage4 GOT slot (thunk 0xfffffe000903a698); original pointer 0xfffffe000ad3e380 matches kalloc_type_impl_external in osfmk/kern/kalloc.c: if kt_zv.zv_zone==NULL computes size/heap and calls kalloc_ext else tags flags 0xd0001000|(flags&7) and calls zalloc_ext. Observed on Ace 3V M8 panic from 0xfffffff009023d34."},
+           {"site":"0xfffffe00081360e0","native_symbol":"_kalloc_type_impl_external","evidence":"Remaining GOT slot pointing at original 0xfffffe000ad3e380 = kalloc_type_impl_external (same batch)."},
+           {"site":"0xfffffe00084af550","native_symbol":"_kalloc_type_impl_external","evidence":"Remaining GOT slot pointing at original 0xfffffe000ad3e380 = kalloc_type_impl_external (same batch)."}
+          ]
+          n=0
+          for e in add:
+              if e['site'] not in have:
+                  sites.append(e); have.add(e['site']); n+=1
+          p.write_text(json.dumps(d,indent=1)+'\n'); print('added',n,'sites; total',len(sites))
+          PY
+
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}
