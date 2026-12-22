@@ -9,10 +9,9 @@ permissions:
 
 jobs:
   kernel:
-    runs-on: macos-26
+    runs-on: macos-latest
     timeout-minutes: 360
     env:
-      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
       UNIXNU_DEVICE: ${{ github.workspace }}/device
       DEFCONFIG: ace3v_ipados27_defconfig
       HOMEBREW_NO_AUTO_UPDATE: 1
@@ -40,6 +39,8 @@ jobs:
             brew install unifdef
             echo "$(brew --prefix unifdef)/bin" >> "$GITHUB_PATH"
           fi
+          ls -d /Applications/Xcode*.app 2>/dev/null || true
+          xcode-select -p || true
           xcodebuild -version || true
           df -h "$GITHUB_WORKSPACE"
 
