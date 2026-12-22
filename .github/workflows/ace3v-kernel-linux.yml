@@ -221,6 +221,29 @@ jobs:
           p.write_text(json.dumps(d,indent=1)+'\n'); print('added',n,'sites; total',len(sites))
           PY
 
+      - name: Add read_random anchors (6 GOT slots incl AppleImage4 0x80e1a40)
+        run: |
+          f=$(readlink -f out/ace3v/*/*/tree/kits/XnuPrelink/fixtures/fileset-24A446-symbols.json)
+          python3 - "$f" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); d=json.loads(p.read_text())
+          sites=d.setdefault('sites',[]); have={s['site'] for s in sites}
+          add=[
+           {"site":"0xfffffe00080e1a40","native_symbol":"_read_random","evidence":"com.apple.security.AppleImage4 __auth_got slot (auth_stub 0x903a898); original pointer 0xfffffe000ae9bd20 is XNU osfmk/prng/prng_random.c read_random(buffer, numbytes): calls prng_funcs.refresh(prng_ctx) then loops prng_funcs.generate(prng_ctx, cpu_number(), n, buffer). Hit on Ace 3V M9 panic from 0xfffffff0090261b8 via expert +0x100 method 0x902576c tail-call."},
+           {"site":"0xfffffe0008316e80","native_symbol":"_read_random","evidence":"Remaining GOT slot pointing at original 0xfffffe000ae9bd20 = read_random (same batch)."},
+           {"site":"0xfffffe000833c2e8","native_symbol":"_read_random","evidence":"Remaining GOT slot pointing at original 0xfffffe000ae9bd20 = read_random (same batch)."},
+           {"site":"0xfffffe0008479c28","native_symbol":"_read_random","evidence":"Remaining GOT slot pointing at original 0xfffffe000ae9bd20 = read_random (same batch)."},
+           {"site":"0xfffffe000849fa18","native_symbol":"_read_random","evidence":"Remaining GOT slot pointing at original 0xfffffe000ae9bd20 = read_random (same batch)."},
+           {"site":"0xfffffe00084ac9d8","native_symbol":"_read_random","evidence":"Remaining GOT slot pointing at original 0xfffffe000ae9bd20 = read_random (same batch; corecrypto kext)."}
+          ]
+          n=0
+          for e in add:
+              if e['site'] not in have:
+                  sites.append(e); have.add(e['site']); n+=1
+          p.write_text(json.dumps(d,indent=1)+'\n'); print('added',n,'sites; total',len(sites))
+          PY
+
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}
