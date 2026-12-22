@@ -145,6 +145,24 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: ./unixnu build kernel -D device -j 4
 
+      - name: Build payload (experimental M2 first-console)
+        run: |
+          set -e
+          work=$(ls -d out/ace3v/*/* | head -1)
+          echo "work: $work"
+          ls -la "$work/kernel" || true
+          ips=$(ls -d out/ipsw/24A446 | head -1)
+          python3 scripts/bundle-ipsw-trust.py /tmp/trustcache.bin \
+            "$ips/043-68950-668.dmg.aea.trustcache" "$ips/043-69086-713.dmg.aea.trustcache"
+          sha256sum /tmp/trustcache.bin
+          truncate -s 32M /tmp/data-dummy.cdr
+          seed=$(python3 -c "import os;print(os.urandom(8).hex())")
+          echo "unique-chip-id=$seed"
+          ./unixnu build payload -D device --trust-cache /tmp/trustcache.bin \
+            --data-ramdisk /tmp/data-dummy.cdr --unique-chip-id "$seed"
+          ls -la "$work/payload"
+          python3 -c "import json,sys; d=json.load(open('$work/payload/payload.json')); print(json.dumps(d, indent=1)[:3000])"
+
       - name: Upload kernel artifacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -152,6 +170,8 @@ jobs:
           name: ace3v-kernel-linux
           path: |
             out/**/kernel/kernel.macho*
+            out/**/payload/payload.img
+            out/**/payload/payload.json
             out/**/logs/*.log
           if-no-files-found: warn
           retention-days: 7
