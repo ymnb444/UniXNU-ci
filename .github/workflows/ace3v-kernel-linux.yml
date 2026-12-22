@@ -140,6 +140,21 @@ jobs:
           else: raise SystemExit('anchor not found')
           PY
 
+      - name: Extend fileset reference stub regex (uke patch symbols)
+        run: |
+          f=$(readlink -f out/ace3v/*/*/tree/scripts/build-fileset-release-reference.py)
+          python3 - "$f" <<'PY'
+          import sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); s=p.read_text()
+          old = r'''^\s+"(_(?:native_[a-z0-9_]+|boot_log_[a-z0-9_]+|boot_cache_input_capture|uke_boot_stage(?:_bind|_unbind)?))"'''
+          new = r'''^\s+"(_[A-Za-z0-9_]+)", referenced from:'''
+          if old in s:
+              p.write_text(s.replace(old,new)); print('patched stub regex')
+          elif new in s: print('already patched')
+          else: raise SystemExit('stub regex anchor not found')
+          PY
+
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}
