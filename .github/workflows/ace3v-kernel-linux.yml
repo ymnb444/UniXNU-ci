@@ -163,6 +163,17 @@ jobs:
           ls -la "$work/payload"
           python3 -c "import json,sys; d=json.load(open('$work/payload/payload.json')); print(json.dumps(d, indent=1)[:3000])"
 
+      - name: Failure diagnostics
+        if: failure()
+        run: |
+          work=$(ls -d out/ace3v/*/* | head -1)
+          for f in "$work/logs/prelink.log" "$work/logs/archive-18-build-fileset-release-reference.log"; do
+            echo "===== $f"; tail -60 "$f" 2>/dev/null || true
+          done
+          for f in "$work"/tree/build/xnu/fileset-reference/*/*-build.log; do
+            echo "===== $f"; tail -100 "$f" 2>/dev/null || true
+          done
+
       - name: Upload kernel artifacts
         if: always()
         uses: actions/upload-artifact@v4
