@@ -140,6 +140,28 @@ jobs:
           else: raise SystemExit('anchor not found')
           PY
 
+      - name: Add reviewed corecrypto GOT anchors (mach_absolute_time, memset)
+        run: |
+          f=$(readlink -f out/ace3v/*/*/tree/kits/XnuPrelink/fixtures/fileset-24A446-symbols.json)
+          echo "patching $f"
+          python3 - "$f" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); d=json.loads(p.read_text())
+          sites=d.setdefault('sites',[])
+          have={s['site'] for s in sites}
+          add=[
+           {"site":"0xfffffe00084ac980","native_symbol":"_mach_absolute_time","evidence":"com.apple.kec.corecrypto GOT slot called from FIPSPOST timing/benchmark sites (e.g. bl stub from 0xfffffe000ac1538c). Original pointer decodes to 0xfffffe000aecef24: reads CNTVCT_EL0 (mrs s3_4_c15_c10_6) plus per-cpu boot offset, returns mach absolute time."},
+           {"site":"0xfffffe00084ac9a0","native_symbol":"_memset","evidence":"com.apple.kec.corecrypto GOT slot (10 call sites). Original pointer decodes to 0xfffffe000b5ac7d0: (dst, byte, len) memset writing 64-byte stp blocks."}
+          ]
+          n=0
+          for e in add:
+              if e['site'] not in have:
+                  sites.append(e); n+=1
+          p.write_text(json.dumps(d,indent=1)+'\n')
+          print('added',n,'sites; total',len(sites))
+          PY
+
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}
