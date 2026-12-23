@@ -118,7 +118,12 @@ jobs:
           iris_dir=$(readlink -f "$tree/drivers/QcomIris")
           echo "iris: $iris_dir"
           if [ -f "$iris_dir/tools/fetch-sources.py" ]; then
-            time python3 "$iris_dir/tools/fetch-sources.py" || echo "iris fetch failed; will retry during build"
+            if [ -d "$GITHUB_WORKSPACE/ci/iris-deps" ]; then
+              mkdir -p "$iris_dir/deps"
+              cp -a "$GITHUB_WORKSPACE/ci/iris-deps/." "$iris_dir/deps/"
+              echo "seeded Iris deps from vendored ci/iris-deps"
+            fi
+            time python3 "$iris_dir/tools/fetch-sources.py" --offline || time python3 "$iris_dir/tools/fetch-sources.py" || echo "iris fetch failed; will retry during build"
             ls -la "$iris_dir/deps" 2>/dev/null || true
           else
             echo "no iris fetch-sources.py yet"
