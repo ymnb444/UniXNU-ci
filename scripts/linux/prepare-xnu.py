@@ -20,7 +20,7 @@ XNU = ROOT / '.cache/xnu-work'
 FAKEROOT = ROOT / '.cache/fakeroot'
 # llvm-project at the commit setup-toolchain.py builds clang from, and the Libc that macOS 14.6 ships with
 # xnu-10063.141.1 (distribution-macOS release.json).
-LLVM_COMMIT = 'a832a5222e489298337fbb5876f8dcaf072c5cca'  # llvmorg-21.1.6
+LLVM_COMMIT = '58c46bae21181fb4240cf964461bea738d96d50e'  # compiler-rt profile source (LLVM 24); independent of the LLVM 21.1.6 compiler used for the kernel
 LIBC_COMMIT = '899a3b2d52d95d75e05fb286a5e64975ec3de757'   # Libc-1592.100.35
 PROFILE_SOURCES = ('InstrProfiling', 'InstrProfilingBuffer', 'InstrProfilingPlatformDarwin', 'InstrProfilingWriter',
                    'InstrProfilingInternal', 'InstrProfilingVersionVar')
