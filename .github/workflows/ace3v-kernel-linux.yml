@@ -244,6 +244,21 @@ jobs:
           p.write_text(json.dumps(d,indent=1)+'\n'); print('added',n,'sites; total',len(sites))
           PY
 
+      - name: Add M13 reviewed batch anchors (devsw, OSDictionary, IOUserClient, clock)
+        run: |
+          f=$(readlink -f out/ace3v/*/*/tree/kits/XnuPrelink/fixtures/fileset-24A446-symbols.json)
+          python3 - "$f" "$GITHUB_WORKSPACE/ci/ace3v_m13_batch_sites.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); batch=json.loads(Path(sys.argv[2]).read_text())['sites']
+          d=json.loads(p.read_text()); sites=d.setdefault('sites',[]); have={s['site'] for s in sites}
+          n=0
+          for e in batch:
+              if e['site'] not in have:
+                  sites.append(e); have.add(e['site']); n+=1
+          p.write_text(json.dumps(d,indent=1)+'\n'); print('M13 batch added',n,'sites; total',len(sites))
+          PY
+
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}

@@ -1,0 +1,2639 @@
+{
+ "sites": [
+  {
+   "site": "0xfffffe0007f85668",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0007f87300",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00080e18e8",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00080e6bd8",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00081233b0",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008152f38",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008164f60",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082da8a0",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00083087a0",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00083337b8",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008358468",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe000836b508",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe000838e628",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008395718",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008397750",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008399b88",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00083ae528",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00083b6340",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00083f38c0",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe000840b320",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008428560",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00084368d0",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008463958",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe000849f448",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00084af4c0",
+   "native_symbol": "_clock_interval_to_absolutetime_interval",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000acf438c identified as _clock_interval_to_absolutetime_interval (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00083ae488",
+   "native_symbol": "_bdevsw_isfree",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3d161c identified as _bdevsw_isfree (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00083ae480",
+   "native_symbol": "_bdevsw_add",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3d1700 identified as _bdevsw_add (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe000849f240",
+   "native_symbol": "_bdevsw_add",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3d1700 identified as _bdevsw_add (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00083ae490",
+   "native_symbol": "_bdevsw_remove",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3d1894 identified as _bdevsw_remove (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe000849f248",
+   "native_symbol": "_bdevsw_remove",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3d1894 identified as _bdevsw_remove (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00083ae510",
+   "native_symbol": "_cdevsw_add_with_bdev",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3d1d58 identified as _cdevsw_add_with_bdev (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256e70",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082570f0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082572e8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082574e0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082576d8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082578d0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257ac8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257cc8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257ec8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082580c8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082582c8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082584c8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082586c8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082588c8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258ac8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258cc8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258ec8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082590c8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc764 identified as __ZNK12OSDictionary9isEqualToEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256e68",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082570e8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082572e0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082574d8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082576d0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082578c8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257ac0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257cc0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257ec0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082580c0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082582c0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082584c0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082586c0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082588c0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258ac0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258cc0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258ec0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082590c0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dc8bc identified as __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256e60",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082570e0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082572d8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082574d0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082576c8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082578c0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257ab8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257cb8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257eb8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082580b8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082582b8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082584b8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082586b8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082588b8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258ab8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258cb8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258eb8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082590b8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcaec identified as __ZNK12OSDictionary9getObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256e58",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082570d8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082572d0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082574c8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082576c0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082578b8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257ab0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257cb0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257eb0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082580b0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082582b0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082584b0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082586b0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082588b0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258ab0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258cb0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258eb0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082590b0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcb88 identified as __ZNK12OSDictionary9getObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256e50",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082570d0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082572c8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082574c0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082576b8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082578b0",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257aa8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257ca8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257ea8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082580a8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082582a8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082584a8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082586a8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082588a8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258aa8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258ca8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258ea8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082590a8",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcc0c identified as __ZNK12OSDictionary9getObjectEPK8OSSymbol (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256e48",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082570c8",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082572c0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082574b8",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082576b0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082578a8",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257aa0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257ca0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257ea0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082580a0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082582a0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082584a0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082586a0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082588a0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258aa0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258ca0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258ea0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082590a0",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcd10 identified as __ZN12OSDictionary5mergeEPKS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256e40",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082570c0",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082572b8",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082574b0",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082576a8",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082578a0",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a98",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c98",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e98",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258098",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258298",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258498",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258698",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258898",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a98",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c98",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e98",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259098",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dce8c identified as __ZN12OSDictionary12removeObjectEPKc (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256e38",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082570b8",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082572b0",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082574a8",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082576a0",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257898",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a90",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c90",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e90",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258090",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258290",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258490",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258690",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258890",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a90",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c90",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e90",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259090",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dcf38 identified as __ZN12OSDictionary12removeObjectEPK8OSString (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256e28",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082570a8",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082572a0",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257498",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257690",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257888",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a80",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c80",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e80",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258080",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258280",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258480",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258680",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258880",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a80",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c80",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e80",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259080",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd308 identified as __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256e20",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082570a0",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257298",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257490",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257688",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257880",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a78",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c78",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e78",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258078",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258278",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258478",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258678",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258878",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a78",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c78",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e78",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259078",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd394 identified as __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256e18",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257098",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257290",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257488",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257680",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257878",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a70",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c70",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e70",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258070",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258270",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258470",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258670",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258870",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a70",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c70",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e70",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259070",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd420 identified as __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256e10",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257090",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257288",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257480",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257678",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257870",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a68",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c68",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e68",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258068",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258268",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258468",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258668",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258868",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a68",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c68",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e68",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259068",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dd900 identified as __ZN12OSDictionary18initWithDictionaryEPKS_j (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256e00",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257080",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257278",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257470",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257668",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257860",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a58",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c58",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e58",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258058",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258258",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258458",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258658",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258858",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a58",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c58",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e58",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259058",
+   "native_symbol": "__ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddcc4 identified as __ZN12OSDictionary15initWithObjectsEPPK8OSObjectPPK8OSSymboljj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256df8",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257078",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257270",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257468",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257660",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257858",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a50",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c50",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e50",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258050",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258250",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258450",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258650",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258850",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a50",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c50",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e50",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259050",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3ddda8 identified as __ZN12OSDictionary16initWithCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256df0",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257070",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257268",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257460",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257658",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257850",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a48",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c48",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e48",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258048",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258248",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258448",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258648",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258848",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a48",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c48",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e48",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259048",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3dde80 identified as __ZN12OSDictionary14copyCollectionEPS_ (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256de8",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257068",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257260",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257458",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257650",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257848",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a40",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c40",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e40",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258040",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258240",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258440",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258640",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258840",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a40",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c40",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e40",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259040",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de250 identified as __ZN12OSDictionary10setOptionsEjjPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256de0",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257060",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257258",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257450",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257648",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257840",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a38",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c38",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e38",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258038",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258238",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258438",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258638",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258838",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a38",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c38",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e38",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259038",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de3e4 identified as __ZN12OSDictionary15flushCollectionEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256dd8",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257058",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257250",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257448",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257640",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257838",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a30",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c30",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e30",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258030",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258230",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258430",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258630",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258830",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a30",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c30",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e30",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259030",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de504 identified as __ZN12OSDictionary14ensureCapacityEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256dd0",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257050",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257248",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257440",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257638",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257830",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a28",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c28",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e28",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258028",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258228",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258428",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258628",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258828",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a28",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c28",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e28",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259028",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5e0 identified as __ZN12OSDictionary20setCapacityIncrementEj (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256dc8",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257048",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257240",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257438",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257630",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257828",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a20",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c20",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e20",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258020",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258220",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258420",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258620",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258820",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a20",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c20",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e20",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259020",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de5fc identified as __ZNK12OSDictionary20getCapacityIncrementEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256dc0",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257040",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257238",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257430",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257628",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257820",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a18",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c18",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e18",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258018",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258218",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258418",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258618",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258818",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a18",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c18",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e18",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259018",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de608 identified as __ZNK12OSDictionary11getCapacityEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256db8",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257038",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257230",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257428",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257620",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257818",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a10",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c10",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e10",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258010",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258210",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258410",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258610",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258810",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a10",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c10",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e10",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259010",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de614 identified as __ZNK12OSDictionary8getCountEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256db0",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257030",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257228",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257420",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257618",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257810",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a08",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c08",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e08",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258008",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258208",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258408",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258608",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258808",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a08",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c08",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e08",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259008",
+   "native_symbol": "__ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de620 identified as __ZNK12OSDictionary24getNextObjectForIteratorEPvPP8OSObject (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256da8",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257028",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257220",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257418",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257610",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257808",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257a00",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257c00",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257e00",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258000",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258200",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258400",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258600",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258800",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258a00",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258c00",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258e00",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008259000",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de680 identified as __ZNK12OSDictionary12initIteratorEPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256d98",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257018",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257210",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257408",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257600",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082577f8",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082579f0",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257bf0",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257df0",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257ff0",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082581f0",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082583f0",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082585f0",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082587f0",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082589f0",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258bf0",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258df0",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258ff0",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de69c identified as __ZN12OSDictionary4freeEv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256d68",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256fe8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082571e0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082573d8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082575d0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082577c8",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082579c0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257bc0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257dc0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257fc0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082581c0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082583c0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082585c0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082587c0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082589c0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258bc0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258dc0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258fc0",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de780 identified as __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256d58",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008256fd8",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082571d0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082573c8",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082575c0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082577b8",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082579b0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257bb0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257db0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008257fb0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082581b0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082583b0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082585b0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082587b0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00082589b0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258bb0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258db0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008258fb0",
+   "native_symbol": "__ZNK12OSDictionary9serializeEP11OSSerialize",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b3de838 identified as __ZNK12OSDictionary9serializeEP11OSSerialize (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00080e2898",
+   "native_symbol": "__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b4e1d48 identified as __ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00080e3088",
+   "native_symbol": "__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b4e1d48 identified as __ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00080fd7f8",
+   "native_symbol": "__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b4e1d48 identified as __ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00083fe040",
+   "native_symbol": "__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b4e1d48 identified as __ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008406040",
+   "native_symbol": "__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b4e1d48 identified as __ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00084066c0",
+   "native_symbol": "__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b4e1d48 identified as __ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008406d40",
+   "native_symbol": "__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b4e1d48 identified as __ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe00084073c0",
+   "native_symbol": "__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b4e1d48 identified as __ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008407a40",
+   "native_symbol": "__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b4e1d48 identified as __ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008408a00",
+   "native_symbol": "__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv",
+   "evidence": "M13 reviewed batch: original function 0xfffffe000b4e1d48 identified as __ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  }
+ ]
+}
