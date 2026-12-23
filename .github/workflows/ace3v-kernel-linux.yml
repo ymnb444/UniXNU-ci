@@ -129,6 +129,15 @@ jobs:
             echo "no iris fetch-sources.py yet"
           fi
 
+      - name: Restore cached XNU/component build outputs
+        id: xnu_build
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/build
+            out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/.cache/xnu-work
+          key: unixnu-xnu-build-${{ runner.os }}-v1
+
       - name: Tolerate missing apple-fileset-reference (allow-missing mode)
         run: |
           f=$(readlink -f out/ace3v/*/*/tree/kits/XnuPrelink/emit_prelink.py)
@@ -269,6 +278,15 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           UNIXNU_ACEE3V_ALLOW_PREGRESSION: "1"
         run: ./unixnu build kernel -D device -j 4
+
+      - name: Save cached XNU/component build outputs
+        if: steps.xnu_build.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/build
+            out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/.cache/xnu-work
+          key: unixnu-xnu-build-${{ runner.os }}-v1
 
       - name: Inventory all unresolved fileset call targets and auto-anchor uniquely resolved symbols
         env:
