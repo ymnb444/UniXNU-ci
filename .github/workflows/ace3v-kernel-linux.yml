@@ -542,7 +542,6 @@ jobs:
             out/**/kernel/kernel.macho*
             out/**/kernel/kernel*.json
             out/**/kernel/missing-symbols.json
-            out/**/mach.development.bcm2837.unstripped.noctf
             out/**/payload/payload.img
             out/**/payload/payload.json
             out/**/logs/*.log

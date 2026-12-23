@@ -2874,6 +2874,36 @@
    "site": "0xfffffe00084af300",
    "native_symbol": "__ZN11OSMetaClassD2Ev",
    "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0007f85720",
+   "native_symbol": "_os_log_create",
+   "evidence": "M16: original 0xfffffe000b41d998 = os_log_create (two string args subsystem/category, returns os_log_t; strlen/strlcpy/memcmp/kalloc pattern matches native _os_log_create); all 6 slots mapped. Current M15 panic from caller with args com.apple.MobileFileIntegrity / library_validation_failure."
+  },
+  {
+   "site": "0xfffffe0008136200",
+   "native_symbol": "_os_log_create",
+   "evidence": "M16: original 0xfffffe000b41d998 = os_log_create (two string args subsystem/category, returns os_log_t; strlen/strlcpy/memcmp/kalloc pattern matches native _os_log_create); all 6 slots mapped. Current M15 panic from caller with args com.apple.MobileFileIntegrity / library_validation_failure."
+  },
+  {
+   "site": "0xfffffe00082621c0",
+   "native_symbol": "_os_log_create",
+   "evidence": "M16: original 0xfffffe000b41d998 = os_log_create (two string args subsystem/category, returns os_log_t; strlen/strlcpy/memcmp/kalloc pattern matches native _os_log_create); all 6 slots mapped. Current M15 panic from caller with args com.apple.MobileFileIntegrity / library_validation_failure."
+  },
+  {
+   "site": "0xfffffe00082da8d8",
+   "native_symbol": "_os_log_create",
+   "evidence": "M16: original 0xfffffe000b41d998 = os_log_create (two string args subsystem/category, returns os_log_t; strlen/strlcpy/memcmp/kalloc pattern matches native _os_log_create); all 6 slots mapped. Current M15 panic from caller with args com.apple.MobileFileIntegrity / library_validation_failure."
+  },
+  {
+   "site": "0xfffffe00083584d0",
+   "native_symbol": "_os_log_create",
+   "evidence": "M16: original 0xfffffe000b41d998 = os_log_create (two string args subsystem/category, returns os_log_t; strlen/strlcpy/memcmp/kalloc pattern matches native _os_log_create); all 6 slots mapped. Current M15 panic from caller with args com.apple.MobileFileIntegrity / library_validation_failure."
+  },
+  {
+   "site": "0xfffffe000848d450",
+   "native_symbol": "_os_log_create",
+   "evidence": "M16: original 0xfffffe000b41d998 = os_log_create (two string args subsystem/category, returns os_log_t; strlen/strlcpy/memcmp/kalloc pattern matches native _os_log_create); all 6 slots mapped. Current M15 panic from caller with args com.apple.MobileFileIntegrity / library_validation_failure."
   }
  ]
 }
