@@ -250,79 +250,218 @@ jobs:
           UNIXNU_ACEE3V_ALLOW_PREGRESSION: "1"
         run: ./unixnu build kernel -D device -j 4
 
-      - name: Auto-resolve IOStorageFamily missing kernel API (orig 0xb3d161c) and re-prelink
+      - name: Inventory all unresolved fileset call targets and auto-anchor uniquely resolved symbols
         run: |
           set -e
           work=$(ls -d out/ace3v/*/* | head -1)
           kit="$work/tree/kits/XnuPrelink"
           orig=out/ipsw/24A446/kernelcache.decompressed
           native=$(find "$work/tree/build/xnu" -name 'mach.development.bcm2837.unstripped.noctf' | head -1)
-          echo "native=$native"
-          rm -f /tmp/bb_inject_ok
-          python3 - "$kit" "$orig" "$native" "$kit/fixtures/fileset-24A446-symbols.json" <<'PY' || echo "auto-resolve diagnostic failed (non-fatal)"
-          import sys, json, hashlib, struct
+          emitted="$work/kernel/kernel.macho"
+          inv="$work/kernel/missing-symbols.json"
+          echo "native=$native emitted=$emitted invariant=$inv"
+          rm -f /tmp/bb_inject_count
+          python3 - "$kit" "$orig" "$native" "$kit/fixtures/fileset-24A446-symbols.json" "$emitted" "$inv" <<'PY' || echo "inventory step failed (non-fatal; continuing with existing kernel)"
+          import sys, struct, bisect, hashlib, json, time
           from array import array
           from pathlib import Path
-          kit, orig_path, native_path, fix_path = sys.argv[1:5]
+          kit, orig_path, native_path, fix_path, emitted_path, inv_path = sys.argv[1:7]
           sys.path.insert(0, kit)
           from kc_image import Image, scan
           from fileset_shape import checked_shape
+          from fileset_emit import decode
 
-          def dshape(shape): return hashlib.md5(array('I', shape)).hexdigest()
+          T0 = time.time()
+          def dshape(shape):
+              return hashlib.md5(array('I', shape)).hexdigest()
 
-          orig = Image(Path(orig_path).read_bytes())
-          native = Image(Path(native_path).read_bytes())
-          start, end = 0xfffffe000b3d161c, 0xfffffe000b3d1700
-          code = orig.read(start, end - start)
-          _, _, s = scan(code, start)
-          cs, _, _, _ = checked_shape(code, start)
-          ds, dcs, tlen = dshape(s), dshape(cs), len(cs)
-          print('target checked insns', tlen, 'shape', ds, 'checked', dcs, 'bytes', end - start)
+          orig_data = Path(orig_path).read_bytes()
+          orig = Image(orig_data)
+          DELTA = 0x1f000000000
+          STUB_EMITTED = 0xfffffff00b735e68
 
-          starts = sorted(a for a in native.function_starts())
-          syms = native.symbols()
-          matches = []
-          for i, a in enumerate(starts):
-              b = starts[i + 1] if i + 1 < len(starts) else a + 4
-              if not (0x20 <= b - a <= 0x300):
+          # ---- 1) Original fileset: enumerate every component's function ranges via LC_FUNCTION_STARTS
+          def uleb(buf, pos, lim):
+              v = 0; sh = 0
+              while pos < lim:
+                  b = buf[pos]; pos += 1; v |= (b & 0x7f) << sh; sh += 7
+                  if not (b & 0x80): break
+              return v, pos
+
+          ranges = []
+          for name, (entry_va, fo) in orig.entries.items():
+              if fo < 0 or fo + 32 > len(orig_data) or struct.unpack_from('<I', orig_data, fo)[0] != 0xfeedfacf:
+                  continue
+              ncmds = struct.unpack_from('<I', orig_data, fo + 16)[0]
+              q = fo + 32; textbase = None; fs = None; textend = None
+              for _ in range(ncmds):
+                  cmd, cs = struct.unpack_from('<II', orig_data, q)
+                  if cmd == 0x19:
+                      seg = orig_data[q + 8:q + 24].split(b'\0')[0].decode(errors='replace')
+                      segvm, segva, segfo, segsz = struct.unpack_from('<4Q', orig_data, q + 24)
+                      if seg == '__TEXT':
+                          textbase = segvm
+                      if seg == '__TEXT_EXEC':
+                          textend = segva + segsz
+                      nsect = struct.unpack_from('<I', orig_data, q + 64)[0]
+                      so = q + 72
+                      for i in range(nsect):
+                          b = so + 80 * i
+                          sn = orig_data[b:b + 16].split(b'\0')[0].decode(errors='replace')
+                          a, s = struct.unpack_from('<QQ', orig_data, b + 32)
+                          if sn == '__text' and seg == '__TEXT_EXEC':
+                              textend = min(textend or (a + s), a + s)
+                  elif cmd == 0x26:
+                      fs = struct.unpack_from('<II', orig_data, q + 8)
+                  q += cs
+              if not fs or not fs[1] or textbase is None:
+                  continue
+              pos = fs[0]; lim = fs[0] + fs[1]; addr = textbase; st = []
+              while pos < lim:
+                  off, pos = uleb(orig_data, pos, lim)
+                  if off == 0: break
+                  addr += off; st.append(addr)
+              for i, s in enumerate(st):
+                  e = st[i + 1] if i + 1 < len(st) else (textend if textend and textend > s else s + 0x400)
+                  ranges.append((s, e, name))
+          ranges.sort()
+          starts = [r[0] for r in ranges]
+          print(f'[inventory] original components ranges={len(ranges)} ({time.time()-T0:.1f}s)', flush=True)
+
+          # ---- 2) Native unstripped kernel: index every function by (checked-shape digest, normalized length)
+          native_data = Path(native_path).read_bytes()
+          native = Image(native_data)
+          nstarts = sorted(a for a in native.function_starts())
+          nsyms = native.symbols()
+          by_checked = {}
+          n_ok = 0
+          for i, a in enumerate(nstarts):
+              b = nstarts[i + 1] if i + 1 < len(nstarts) else a + 0x10
+              if b - a < 8 or b - a > 0x800:
                   continue
               try:
-                  ncode = native.read(a, b - a)
-                  ncs, _, _, _ = checked_shape(ncode, a)
+                  code = native.read(a, b - a)
+                  ncs, _, _, _ = checked_shape(code, a)
               except Exception:
                   continue
-              if len(ncs) == tlen and dshape(ncs) == dcs:
-                  matches.append((a, syms.get(a) or []))
-          print('MATCHES', [(hex(a), names) for a, names in matches])
+              key = (dshape(ncs), len(ncs))
+              by_checked.setdefault(key, []).append((a, code, ncs))
+              n_ok += 1
+          print(f'[inventory] native functions indexed={n_ok} unique_keys={len(by_checked)} ({time.time()-T0:.1f}s)', flush=True)
 
-          if len(matches) == 1 and matches[0][1]:
-              addr, names = matches[0]
-              good = [n for n in names if '.cold.' not in n and not n.startswith('l_')]
-              name = (good or names)[0]
-              print('RESOLVED', hex(addr), name)
-              fixp = Path(fix_path); d = json.loads(fixp.read_text())
-              sites = d.setdefault('sites', []); have = {x['site'] for x in sites}
-              site = '0xfffffe00083ae488'
-              if site not in have:
+          # ---- 3) Emitted kernel: find every slot still pointing at the unmapped stub
+          em_data = Path(emitted_path).read_bytes()
+          em = Image(em_data)
+          stub_slots = []
+          for seg in em.segments:
+              if seg['name'] not in ('__DATA_CONST', '__DATA'):
+                  continue
+              va0 = seg['va']; fo = seg['fileoff']; sz = seg['filesize']
+              for a in range(va0, va0 + sz, 8):
+                  v, = struct.unpack_from('<Q', em_data, fo + (a - va0))
+                  try:
+                      r = decode(v)
+                  except Exception:
+                      continue
+                  if ((em.base + r[0]) & 0xffffffffffffffff) == STUB_EMITTED:
+                      stub_slots.append((a, a - DELTA))
+          targets = {}
+          for se, so in stub_slots:
+              try:
+                  v0, = struct.unpack_from('<Q', orig_data, orig.offset(so, 8))
+                  r0 = decode(v0)
+                  t = (orig.base + r0[0]) & 0xffffffffffffffff
+              except Exception:
+                  continue
+              targets.setdefault(t, []).append((se, so))
+          print(f'[inventory] stub slots={len(stub_slots)} unique_targets={len(targets)} ({time.time()-T0:.1f}s)', flush=True)
+
+          # ---- 4) Resolve each unique original target by checked+unchecked shape digests against native symbols
+          entries = []; resolved = []; unresolved = []; ambiguous = []
+          for t, sl in sorted(targets.items()):
+              rec = {'orig_target': hex(t), 'slots': [hex(x[0]) for x in sl], 'slots_original': [hex(x[1]) for x in sl], 'slot_count': len(sl)}
+              idx = bisect.bisect_right(starts, t) - 1
+              if idx < 0 or not (ranges[idx][0] <= t < ranges[idx][1]):
+                  rec['status'] = 'no_original_function'; unresolved.append(rec); entries.append(rec); continue
+              fs, fe, comp = ranges[idx]
+              if fs != t:
+                  rec['status'] = 'mid_function_target'; rec['component'] = comp; rec['function_start'] = hex(fs); unresolved.append(rec); entries.append(rec); continue
+              try:
+                  code = orig.read(fs, fe - fs)
+                  _, _, os_shape = scan(code, fs)
+                  ocs, _, _, _ = checked_shape(code, fs)
+                  ods, odcs, olen = dshape(os_shape), dshape(ocs), len(ocs)
+              except Exception as e:
+                  rec['status'] = 'shape_error'; rec['error'] = str(e); unresolved.append(rec); entries.append(rec); continue
+              cands = by_checked.get((odcs, olen), [])
+              narrowed = []
+              for a, ncode, ncs in cands:
+                  try:
+                      _, _, ns_shape = scan(ncode, a)
+                      if dshape(ns_shape) == ods:
+                          narrowed.append(a)
+                  except Exception:
+                      continue
+              rec['component'] = comp
+              rec['candidates'] = [hex(x) for x in narrowed[:8]]
+              if len(narrowed) == 1:
+                  a = narrowed[0]
+                  names = nsyms.get(a) or []
+                  usable = [n for n in names if '.cold.' not in n and not n.startswith('l_')]
+                  name = (usable or names or [None])[0]
+                  if name and name in names:
+                      rec.update(status='resolved', native_addr=hex(a), native_symbol=name)
+                      resolved.append((t, sl, comp, name, a))
+                  else:
+                      rec['status'] = 'native_no_symbol'; unresolved.append(rec)
+              elif len(narrowed) > 1:
+                  rec['status'] = 'ambiguous'; ambiguous.append(rec); unresolved.append(rec)
+              else:
+                  rec['status'] = 'no_native_match'; unresolved.append(rec)
+              entries.append(rec)
+
+          inventory = {
+              'total_stub_slots': len(stub_slots),
+              'unique_targets': len(targets),
+              'resolved_targets': len(resolved),
+              'ambiguous_targets': len(ambiguous),
+              'unresolved_targets': len(unresolved),
+              'resolved': [{'orig_target': hex(t), 'component': comp, 'native_symbol': name, 'native_addr': hex(a), 'slot_count': len(sl), 'slots_original': [hex(x[1]) for x in sl]} for t, sl, comp, name, a in resolved],
+              'unresolved': unresolved,
+              'entries': entries,
+          }
+          Path(inv_path).write_text(json.dumps(inventory, indent=1) + '\n')
+          print(f"[inventory] resolved={len(resolved)} ambiguous={len(ambiguous)} unresolved={len(unresolved)} -> {inv_path} ({time.time()-T0:.1f}s)", flush=True)
+          for r in inventory['resolved'][:80]:
+              print('[resolved]', r['orig_target'], '->', r['native_symbol'], f"({r['component']}, x{r['slot_count']})", flush=True)
+          if unresolved:
+              print('[unresolved sample]', json.dumps(unresolved[:25], indent=1), flush=True)
+
+          # ---- 5) Inject all uniquely resolved slots as reviewed sites into the fixture
+          fixp = Path(fix_path); d = json.loads(fixp.read_text())
+          sites = d.setdefault('sites', []); have = {x['site'] for x in sites}
+          added = 0
+          for t, sl, comp, name, a in resolved:
+              for se, so in sl:
+                  site = hex(so)
+                  if site in have:
+                      continue
                   sites.append({
                       'site': site,
                       'native_symbol': name,
-                      'evidence': f'Auto-resolved: original 0xfffffe000b3d161c checked_shape digest matches unique native function {hex(addr)} ({name}); site is com.apple.iokit.IOStorageFamily __auth_got slot used at 0xfffffff00a41cad8 (hit on Ace 3V M10 panic from 0xfffffff00a41cadc).'
+                      'evidence': f'Batch inventory: slot {hex(se)} in emitted kernel still pointed to fileset stub; original target {hex(t)} matches native function {hex(a)} ({name}) by unique checked_shape+scan digest ({comp}).',
                   })
-                  fixp.write_text(json.dumps(d, indent=1) + '\n')
-                  Path('/tmp/bb_inject_ok').write_text(name)
-                  print('INJECTED', site, name)
-              else:
-                  print('SITE ALREADY PRESENT')
-          else:
-              print('NO UNIQUE MATCH; not injecting')
+                  have.add(site); added += 1
+          fixp.write_text(json.dumps(d, indent=1) + '\n')
+          Path('/tmp/bb_inject_count').write_text(str(added))
+          print(f'[inventory] injected reviewed sites={added}', flush=True)
           PY
-          if [ -f /tmp/bb_inject_ok ]; then
-            echo "Re-running build kernel (incremental) with injected anchor $(cat /tmp/bb_inject_ok)"
+          if [ -s /tmp/bb_inject_count ] && [ "$(cat /tmp/bb_inject_count)" != "0" ]; then
+            echo "Re-running build kernel (incremental) with $(cat /tmp/bb_inject_count) newly injected reviewed sites"
             ./unixnu build kernel -D device -j 4
             tail -5 "$work/logs/prelink.log" || true
           else
-            echo "No injection marker; skipping rebuild"
+            echo "No new sites injected; keeping kernel built in previous step"
           fi
 
       - name: Build payload (experimental M2 first-console)
@@ -362,6 +501,7 @@ jobs:
           path: |
             out/**/kernel/kernel.macho*
             out/**/kernel/kernel.json
+            out/**/kernel/missing-symbols.json
             out/**/kernel/kernel.failed.json
             out/**/payload/payload.img
             out/**/payload/payload.json
