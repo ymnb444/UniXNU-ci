@@ -76,7 +76,7 @@ jobs:
             ls -la "$iris_dir/deps" || true
           fi
 
-      - name: Install reviewed fileset anchors fixture (691 sites: history + M13..M16)
+      - name: "Install reviewed fileset anchors fixture (691 sites: history + M13..M16)"
         run: |
           f=$(ls out/ace3v/*/*/tree/kits/XnuPrelink/fixtures/fileset-24A446-symbols.json | head -1)
           echo "target fixture: $f"
