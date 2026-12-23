@@ -2634,6 +2634,246 @@
    "site": "0xfffffe0008408a00",
    "native_symbol": "__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv",
    "evidence": "M13 reviewed batch: original function 0xfffffe000b4e1d48 identified as __ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv (vtable-offset alignment / semantic review); all stub slots mapped."
+  },
+  {
+   "site": "0xfffffe0008135d30",
+   "native_symbol": "__ZN11OSMetaClassC2EPKcPKS_jPP4zoneS1_19zone_create_flags_t",
+   "evidence": "M15: original 0xfffffe000b3d37ec identified as __ZN11OSMetaClassC2EPKcPKS_jPP4zoneS1_19zone_create_flags_t by native OSMetaClass ctor/dtor callee+instruction alignment; all 2 slots mapped."
+  },
+  {
+   "site": "0xfffffe00083b6148",
+   "native_symbol": "__ZN11OSMetaClassC2EPKcPKS_jPP4zoneS1_19zone_create_flags_t",
+   "evidence": "M15: original 0xfffffe000b3d37ec identified as __ZN11OSMetaClassC2EPKcPKS_jPP4zoneS1_19zone_create_flags_t by native OSMetaClass ctor/dtor callee+instruction alignment; all 2 slots mapped."
+  },
+  {
+   "site": "0xfffffe0007f852d0",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0007f87228",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe000800eee0",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe000804a690",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00080d1380",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00080e17c8",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00080e69e0",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008122fd0",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008135d38",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008152d28",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008164ef8",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe000825ff50",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00082620b0",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008264d10",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe000827c558",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00082da590",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008308438",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe000830a488",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008312590",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008313bc8",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008316d48",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00083333e0",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe000833c208",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008358118",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe000836b0e8",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe000838e3c0",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00083906b8",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00083955b8",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008397500",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008399ad0",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00083a7f40",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00083a8a40",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00083ae2f8",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00083b6150",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00083f1d58",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00083f3730",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe000840af08",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008422e70",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008423cc8",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00084283e8",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00084366c0",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008460598",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008463700",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe0008479a70",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe000849f050",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
+  },
+  {
+   "site": "0xfffffe00084af300",
+   "native_symbol": "__ZN11OSMetaClassD2Ev",
+   "evidence": "M15: original 0xfffffe000b3d385c identified as __ZN11OSMetaClassD2Ev by native OSMetaClass ctor/dtor callee+instruction alignment; all 46 slots mapped."
   }
  ]
 }
