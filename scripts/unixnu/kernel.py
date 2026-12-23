@@ -116,7 +116,7 @@ def linux_env(ctx):
             'UNIXNU_PLATFORM_PATH': str(fakeroot / 'Platforms/iPhoneOS.platform'),
             'CROSS_CLANG': str(toolchain / 'llvm/bin/clang'), 'DARWIN_TRIPLE': f'{arch}-apple-ios{ios}',
             'CROSS_EXTRA_FLAGS': cross_extra,
-            'CCC_OVERRIDE_OPTIONS': '# +-Wno-missing-designated-field-initializers +-Wno-unused-but-set-global'}
+            'CCC_OVERRIDE_OPTIONS': '# +-Wno-missing-designated-field-initializers'}
     if ctx.option('lto_linker', 'UNIXNU_LTO_LD'):
         result['UNIXNU_LTO_LD'] = str(expand(ctx.option('lto_linker', 'UNIXNU_LTO_LD')))
     if ctx.option('lto_library', 'LIBLTO'):
