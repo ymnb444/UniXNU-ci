@@ -322,6 +322,31 @@ jobs:
           p.write_text(json.dumps(d,indent=1)+'\n'); print('M13 batch added',n,'sites; total',len(sites))
           PY
 
+      - name: Add M25 reviewed data anchors (metaClass pointers, IOService keys, kdebug assert flag)
+        run: |
+          f=$(readlink -f out/ace3v/*/*/tree/kits/XnuPrelink/fixtures/fileset-24A446-symbols.json)
+          python3 - "$f" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); d=json.loads(p.read_text())
+          data=d.setdefault('data',[]); have={e['original'] for e in data}
+          add=[
+           {"original":"0xfffffe0007ed5408","native_symbol":"__ZN15IORegistryEntry9metaClassE","addend":0,"evidence":"Constant metaClass pointer slot says its value is IORegistryEntry::gMetaClass (0xfffffe000b929468), referenced by IORegistryEntry constructors/free/initialize and IOService::MetaClass constructor. Native __ZN15IORegistryEntry9metaClassE points to __ZN15IORegistryEntry10gMetaClassE; same OSDefineMetaClass pointer identity as reviewed IOUserNotification metaClass slots."},
+           {"original":"0xfffffe000b92add0","native_symbol":"_gIOMatchedNotification","addend":0,"evidence":"IOService::initialize stores OSSymbol::withCString(\"IOServiceMatched\") at 0xfffffe000b46d864 into 0xfffffe000b92add0. XNU iokit/Kernel/IOService.cpp gIOMatchedNotification holds that notification name; doServiceMatch/waitForMatchingService/installNotification read it."},
+           {"original":"0xfffffe00070446a8","native_symbol":"_empty_label","addend":0,"evidence":"__PRELINK_TEXT slot immediately precedes __ZN...kernelVersionString at 0xfffffe00070446d0; original layout is 16 zero + 24 0xff bytes then \"@(#)VERSION...\", exactly matching native _empty_label 0x28-byte layout before ___kernelVersionString (native _empty_label+0x28 == native ___kernelVersionString). Referenced by AppleARMWatchdogTimer and AppleProcessorTrace."},
+           {"original":"0xfffffe0007ec8198","native_symbol":"__ZN10IONotifier9metaClassE","addend":0,"evidence":"Constant metaClass pointer slot at __ZTV10IONotifier - 0x10 holds IONotifier::gMetaClass (0xfffffe000b9294b8); following slot 0xfffffe0007ec81a0 holds OSObject::gMetaClass (superClassE), then IONotifier vtable at 0xfffffe0007ec81a8. Native __ZN10IONotifier9metaClassE points to __ZN10IONotifier10gMetaClassE; matches AppleCentauriManager/IOAccessoryManager/IOPAudioDriverFamily GOT slots."},
+           {"original":"0xfffffe0007ed8008","native_symbol":"__ZN8OSAction9metaClassE","addend":0,"evidence":"Constant metaClass pointer slot holds OSAction::gMetaClass (0xfffffe000b929130), referenced by AppleCentauriManager/AppleFirmwareKit/IOHIDFamily/IOTimeSyncFamily/IOUSBHostFamily GOT slots. Native __ZN8OSAction9metaClassE points to __ZN8OSAction10gMetaClassE; same single pointer identity checked against chained fixups."},
+           {"original":"0xfffffe000b8b3ce8","native_symbol":"_kext_assertions_enable","addend":0,"evidence":"32-bit global read by IOHIDFamily/T8142CLPC/ExclaveKextClient as a flag guarding kext assertion/log paths; its GOT entries sort alphabetically between _kernel_task and _page_size, and _kext_assertions_enable is the unique 32-bit KPI data symbol in that range. Native symbol is the XNU kext_assertions_enable tunable."},
+           {"original":"0xfffffe000b92a1a0","native_symbol":"_gIOInterruptControllersKey","addend":0,"evidence":"IOService::initialize stores OSSymbol::withCString(\"IOInterruptControllers\") at 0xfffffe000b46d624 into 0xfffffe000b92a1a0; IODTMapInterruptsSharing/IODTGetInterruptOptions/IOService::causeInterrupt read it as the property key. Native _gIOInterruptControllersKey is the same IOService.cpp global."},
+           {"original":"0xfffffe000b92b6c8","native_symbol":"_gIOInterruptSpecifiersKey","addend":0,"evidence":"IOService::initialize stores OSSymbol::withCString(\"IOInterruptSpecifiers\") at 0xfffffe000b46d638 into 0xfffffe000b92b6c8; IODTMapInterruptsSharing/IODTGetInterruptOptions/IOService::causeInterrupt read it as the property key. Native _gIOInterruptSpecifiersKey is the same IOService.cpp global."}
+          ]
+          n=0
+          for e in add:
+              if e['original'] not in have:
+                  data.append(e); have.add(e['original']); n+=1
+          p.write_text(json.dumps(d,indent=1)+'\n'); print('M25 data anchors added',n,'; total',len(data))
+          PY
+
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}
