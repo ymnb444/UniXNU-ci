@@ -250,6 +250,81 @@ jobs:
           UNIXNU_ACEE3V_ALLOW_PREGRESSION: "1"
         run: ./unixnu build kernel -D device -j 4
 
+      - name: Auto-resolve IOStorageFamily missing kernel API (orig 0xb3d161c) and re-prelink
+        run: |
+          set -e
+          work=$(ls -d out/ace3v/*/* | head -1)
+          kit="$work/tree/kits/XnuPrelink"
+          orig=out/ipsw/24A446/kernelcache.decompressed
+          native=$(find "$work/tree/build/xnu" -name 'mach.development.bcm2837.unstripped.noctf' | head -1)
+          echo "native=$native"
+          rm -f /tmp/bb_inject_ok
+          python3 - "$kit" "$orig" "$native" "$kit/fixtures/fileset-24A446-symbols.json" <<'PY' || echo "auto-resolve diagnostic failed (non-fatal)"
+          import sys, json, hashlib, struct
+          from array import array
+          from pathlib import Path
+          kit, orig_path, native_path, fix_path = sys.argv[1:5]
+          sys.path.insert(0, kit)
+          from kc_image import Image, scan
+          from fileset_shape import checked_shape
+
+          def dshape(shape): return hashlib.md5(array('I', shape)).hexdigest()
+
+          orig = Image(Path(orig_path).read_bytes())
+          native = Image(Path(native_path).read_bytes())
+          start, end = 0xfffffe000b3d161c, 0xfffffe000b3d1700
+          code = orig.read(start, end - start)
+          _, _, s = scan(code, start)
+          cs, _, _, _ = checked_shape(code, start)
+          ds, dcs, tlen = dshape(s), dshape(cs), len(cs)
+          print('target checked insns', tlen, 'shape', ds, 'checked', dcs, 'bytes', end - start)
+
+          starts = sorted(a for a in native.function_starts())
+          syms = native.symbols()
+          matches = []
+          for i, a in enumerate(starts):
+              b = starts[i + 1] if i + 1 < len(starts) else a + 4
+              if not (0x20 <= b - a <= 0x300):
+                  continue
+              try:
+                  ncode = native.read(a, b - a)
+                  ncs, _, _, _ = checked_shape(ncode, a)
+              except Exception:
+                  continue
+              if len(ncs) == tlen and dshape(ncs) == dcs:
+                  matches.append((a, syms.get(a) or []))
+          print('MATCHES', [(hex(a), names) for a, names in matches])
+
+          if len(matches) == 1 and matches[0][1]:
+              addr, names = matches[0]
+              good = [n for n in names if '.cold.' not in n and not n.startswith('l_')]
+              name = (good or names)[0]
+              print('RESOLVED', hex(addr), name)
+              fixp = Path(fix_path); d = json.loads(fixp.read_text())
+              sites = d.setdefault('sites', []); have = {x['site'] for x in sites}
+              site = '0xfffffe00083ae488'
+              if site not in have:
+                  sites.append({
+                      'site': site,
+                      'native_symbol': name,
+                      'evidence': f'Auto-resolved: original 0xfffffe000b3d161c checked_shape digest matches unique native function {hex(addr)} ({name}); site is com.apple.iokit.IOStorageFamily __auth_got slot used at 0xfffffff00a41cad8 (hit on Ace 3V M10 panic from 0xfffffff00a41cadc).'
+                  })
+                  fixp.write_text(json.dumps(d, indent=1) + '\n')
+                  Path('/tmp/bb_inject_ok').write_text(name)
+                  print('INJECTED', site, name)
+              else:
+                  print('SITE ALREADY PRESENT')
+          else:
+              print('NO UNIQUE MATCH; not injecting')
+          PY
+          if [ -f /tmp/bb_inject_ok ]; then
+            echo "Re-running build kernel (incremental) with injected anchor $(cat /tmp/bb_inject_ok)"
+            ./unixnu build kernel -D device -j 4
+            tail -5 "$work/logs/prelink.log" || true
+          else
+            echo "No injection marker; skipping rebuild"
+          fi
+
       - name: Build payload (experimental M2 first-console)
         run: |
           set -e
@@ -286,6 +361,7 @@ jobs:
           name: ace3v-kernel-linux
           path: |
             out/**/kernel/kernel.macho*
+            out/**/kernel/kernel.json
             out/**/kernel/kernel.failed.json
             out/**/payload/payload.img
             out/**/payload/payload.json
