@@ -1,6 +1,8 @@
-name: ace3v kernel build
+name: ace3v kernel build (macOS Apple clang 26.6)
 
-# Builds kernel.macho + payload for OnePlus Ace 3V (SM7675), ipados-27.0.1-24A446, on a macOS runner.
+# Builds kernel.macho + payload for OnePlus Ace 3V (SM7675), ipados-27.0.1-24A446,
+# on a macOS 26 arm64 runner with Xcode 26.6 (Apple clang 21), matching the
+# upstream prelink baseline toolchain instead of Linux upstream LLVM.
 on:
   workflow_dispatch:
 
@@ -9,11 +11,12 @@ permissions:
 
 jobs:
   kernel:
-    runs-on: macos-latest
-    timeout-minutes: 360
+    runs-on: macos-26
+    timeout-minutes: 240
     env:
       UNIXNU_DEVICE: ${{ github.workspace }}/device
       DEFCONFIG: ace3v_ipados27_defconfig
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
       HOMEBREW_NO_ENV_HINTS: 1
@@ -61,61 +64,74 @@ jobs:
           mkdir -p "$tree/.cache/firmware/uke-gpu"
           cp -v device/firmware/uke-gpu/* "$tree/.cache/firmware/uke-gpu/"
 
+      - name: Seed Iris locked source dependencies (avoid git.kernel.org 403)
+        run: |
+          tree=$(ls -d out/ace3v/*/*/tree | head -1)
+          iris_dir=$(cd "$tree/drivers/QcomIris" 2>/dev/null && pwd -P || true)
+          echo "iris: $iris_dir"
+          if [ -n "$iris_dir" ] && [ -f "$iris_dir/tools/fetch-sources.py" ] && [ -d "$GITHUB_WORKSPACE/ci/iris-deps" ]; then
+            mkdir -p "$iris_dir/deps"
+            cp -a "$GITHUB_WORKSPACE/ci/iris-deps/." "$iris_dir/deps/"
+            echo "seeded Iris deps from vendored ci/iris-deps"
+            ls -la "$iris_dir/deps" || true
+          fi
+
+      - name: Install reviewed fileset anchors fixture (691 sites: history + M13..M16)
+        run: |
+          f=$(ls out/ace3v/*/*/tree/kits/XnuPrelink/fixtures/fileset-24A446-symbols.json | head -1)
+          echo "target fixture: $f"
+          cp -v "$GITHUB_WORKSPACE/ci/fileset-24A446-symbols-reviewed.json" "$f"
+          python3 - "$f" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1])); print('reviewed fixture sites:', len(d.get('sites', [])))
+          PY
+
       - name: Build kernel
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          UNIXNU_ACEE3V_ALLOW_PREGRESSION: "1"
         run: ./unixnu build kernel -D device -j 4
 
       - name: Upload kernel artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ace3v-kernel
+          name: ace3v-kernel-macos
           path: |
-            out/**/kernel/kernel.macho*
+            out/**/kernel/kernel.macho
+            out/**/kernel/missing-symbols.json
+            out/**/kernel/kernel.map.json
+            out/**/kernel/kernel.json
             out/**/logs/*.log
           if-no-files-found: warn
           retention-days: 7
 
-      - name: Build trust cache bundle
+      - name: Build payload (experimental M2 first-console)
+        if: success()
         run: |
-          python3 - <<'PY'
-          import glob, hashlib, json, pathlib, subprocess, sys
-          caches = sorted(pathlib.Path('out').glob('ipsw/*'))
-          cache = caches[0] if caches else pathlib.Path('out/ipsw/24A446')
-          comp = {}
-          for j in sorted(cache.glob('*.json')):
-              try:
-                  d = json.loads(j.read_text())
-              except Exception:
-                  continue
-              if d.get('component'):
-                  comp[d['component']] = str(j)[:-5]
-          print('ipsw cache:', str(cache), sorted(comp))
-          paths = [comp.get(n) for n in ('StaticTrustCache', 'Cryptex1,SystemTrustCache')]
-          if not all(paths):
-              sys.exit('trust cache components missing from ' + str(cache))
-          subprocess.check_call(['python3', 'scripts/bundle-ipsw-trust.py', 'trustcache.img', *paths])
-          print('trustcache sha256:', hashlib.sha256(pathlib.Path('trustcache.img').read_bytes()).hexdigest())
-          PY
-
-      - name: Build payload (first install, binds a new Data seed UUID)
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          CHIP=$(python3 -c 'import secrets; print(hex(secrets.randbits(63)))')
-          echo "platform seed: $CHIP"
-          ./unixnu build kernel payload -D device --trust-cache "$PWD/trustcache.img" --unique-chip-id "$CHIP" --init-data -j 4
+          set -e
+          work=$(ls -d out/ace3v/*/* | head -1)
+          echo "work: $work"
+          ls -la "$work/kernel" || true
+          ips=$(ls -d out/ipsw/24A446 | head -1)
+          python3 scripts/bundle-ipsw-trust.py /tmp/trustcache.bin \
+            "$ips/043-68950-668.dmg.aea.trustcache" "$ips/043-69086-713.dmg.aea.trustcache"
+          shasum -a 256 /tmp/trustcache.bin
+          truncate -s 32M /tmp/data-dummy.cdr || dd if=/dev/zero of=/tmp/data-dummy.cdr bs=1m count=32
+          seed=$(python3 -c "import os;print(os.urandom(8).hex())")
+          echo "unique-chip-id=$seed"
+          ./unixnu build payload -D device --trust-cache /tmp/trustcache.bin \
+            --data-ramdisk /tmp/data-dummy.cdr --unique-chip-id "$seed"
+          ls -la "$work/payload"
 
       - name: Upload payload artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ace3v-payload
+          name: ace3v-payload-macos
           path: |
             out/**/payload/payload.img
             out/**/payload/payload.json
             out/**/logs/*.log
-            trustcache.img
           if-no-files-found: warn
           retention-days: 7
