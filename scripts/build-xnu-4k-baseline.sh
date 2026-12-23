@@ -164,9 +164,13 @@ if [ "$(uname -s)" = Linux ]; then
 import re, sys
 from pathlib import Path
 p = Path(sys.argv[1]); s = p.read_text()
-n = re.subn(r'#define ptrauth_string_discriminator\(__string\).*', '#define ptrauth_string_discriminator(__string) 0', s)
+# Replace ONLY the non-ptrauth statement-expression fallback; the ptrauth branch must keep
+# __builtin_ptrauth_string_discriminator so C __ptrauth and genassym agree on real hashes.
+n = re.subn(r'#define ptrauth_string_discriminator\(__string\)\s*\(\{.*?\}\)', '#define ptrauth_string_discriminator(__string) 0', s, flags=re.S)
 if n[1] and n[0] != s:
     p.write_text(n[0]); print('patched LLVM21 ptrauth fallback in', p)
+if '__builtin_ptrauth_string_discriminator' not in p.read_text():
+    raise SystemExit(f'ptrauth.h builtin branch missing: {p}')
 PY
     fi
   done
