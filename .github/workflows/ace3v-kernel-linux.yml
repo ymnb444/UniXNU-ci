@@ -62,6 +62,55 @@ jobs:
           path: /opt/unixnu-linux
           key: unixnu-toolchain-${{ runner.os }}-v1-${{ hashFiles('scripts/linux/setup-toolchain.py', 'scripts/linux/*.patch') }}
 
+      - name: Restore LTO-capable ld64 for the RELEASE/LTO comparison kernel
+        id: ld64lto
+        uses: actions/cache/restore@v4
+        with:
+          path: /opt/unixnu-linux/ld64-lto
+          key: unixnu-ld64-lto-${{ runner.os }}-llvm21-v1
+
+      - name: Build LTO-capable ld64 (cctools-port, linked to LLVM 21 libLTO)
+        if: steps.ld64lto.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          LLVM_CONFIG=$(command -v llvm-config-21 || command -v llvm-config)
+          echo "LLVM_CONFIG=$LLVM_CONFIG"
+          LIBDIR=$($LLVM_CONFIG --libdir)
+          ls -la "$LIBDIR"/libLTO.so* || true
+          test -n "$(ls "$LIBDIR"/libLTO.so* 2>/dev/null | head -1)"
+          rm -rf "$RUNNER_TEMP/cctools-lto"
+          git clone -q --depth 1 -b 1030.6.3-ld64-956.6 https://github.com/tpoechtrager/cctools-port.git "$RUNNER_TEMP/cctools-lto"
+          cd "$RUNNER_TEMP/cctools-lto/cctools"
+          CC=$(command -v clang-21 || command -v clang) CXX=$(command -v clang++-21 || command -v clang++) \
+            ./configure --prefix=/opt/unixnu-linux/ld64-lto --target=arm64-apple-darwin --program-prefix= \
+              --enable-lto-support --with-llvm-config="$LLVM_CONFIG" \
+              --with-libdispatch=/opt/unixnu-linux/CommandLineTools/usr/libdispatch \
+              --with-libblocksruntime=/opt/unixnu-linux/CommandLineTools/usr/libdispatch
+          make -j4 PROGRAM_PREFIX=
+          sudo make install PROGRAM_PREFIX= || make install PROGRAM_PREFIX= prefix=/opt/unixnu-linux/ld64-lto
+          test -x /opt/unixnu-linux/ld64-lto/bin/ld
+          /opt/unixnu-linux/ld64-lto/bin/ld -v 2>&1 | head -5 || true
+
+      - name: Save LTO-capable ld64
+        if: steps.ld64lto.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /opt/unixnu-linux/ld64-lto
+          key: unixnu-ld64-lto-${{ runner.os }}-llvm21-v1
+
+      - name: Export LTO linker environment
+        run: |
+          set -e
+          test -x /opt/unixnu-linux/ld64-lto/bin/ld
+          LLVM_CONFIG=$(command -v llvm-config-21 || command -v llvm-config)
+          LIBDIR=$($LLVM_CONFIG --libdir)
+          LIBLTO=$(ls "$LIBDIR"/libLTO.so* 2>/dev/null | head -1)
+          test -n "$LIBLTO"
+          echo "UNIXNU_LTO_LD=/opt/unixnu-linux/ld64-lto/bin/ld" >> "$GITHUB_ENV"
+          echo "LIBLTO=$LIBLTO" >> "$GITHUB_ENV"
+          echo "LIBLTO=$LIBLTO" >> "$GITHUB_PATH" 2>/dev/null || true
+          echo "LTO linker: /opt/unixnu-linux/ld64-lto/bin/ld libLTO: $LIBLTO"
+
       - name: Configure, fetch and assemble tree
         run: |
           ./unixnu defconfig "$DEFCONFIG" -D device
@@ -136,7 +185,7 @@ jobs:
           path: |
             out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/build
             out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/.cache/xnu-work
-          key: unixnu-xnu-build-${{ runner.os }}-v1
+          key: unixnu-xnu-build-${{ runner.os }}-v2
 
       - name: Tolerate missing apple-fileset-reference (allow-missing mode)
         run: |
@@ -286,7 +335,7 @@ jobs:
           path: |
             out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/build
             out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/.cache/xnu-work
-          key: unixnu-xnu-build-${{ runner.os }}-v1
+          key: unixnu-xnu-build-${{ runner.os }}-v2
 
       - name: Inventory all unresolved fileset call targets and auto-anchor uniquely resolved symbols
         env:
