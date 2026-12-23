@@ -104,13 +104,25 @@ def rewrite_sources():
         patched, n = re.subn(
             r'#define ptrauth_string_discriminator\(__string\)\s*\(\{.*?\}\)',
             '#define ptrauth_string_discriminator(__string) 0', text, flags=re.S)
+        # Upstream clang does not predefine __PTRAUTH_INTRINSICS__ for arm64e Darwin the way Apple
+        # clang does; without it ptrauth.h takes the all-zero fallback even in ptrauth targets.
+        # Define it only when the target actually has ptrauth calls; arm64 slices keep the constant.
+        guard = ('#if defined(__has_feature)\n'
+                 '#if __has_feature(ptrauth_calls) && !defined(__PTRAUTH_INTRINSICS__)\n'
+                 '#define __PTRAUTH_INTRINSICS__ 1\n'
+                 '#endif\n'
+                 '#endif\n')
+        if '__PTRAUTH_INTRINSICS__ 1' not in patched:
+            patched = patched.replace('#ifdef __PTRAUTH_INTRINSICS__', guard + '#ifdef __PTRAUTH_INTRINSICS__', 1)
         if n and patched != text:
             ptrauth.write_text(patched)
             info('patched fakeroot ptrauth.h: constant fallback for non-ptrauth targets only')
-        elif '#define ptrauth_string_discriminator(__string) 0' not in text:
+        elif '#define ptrauth_string_discriminator(__string) 0' not in patched:
             sys.exit('fakeroot ptrauth.h: ptrauth_string_discriminator fallback not found')
-        if '__builtin_ptrauth_string_discriminator' not in ptrauth.read_text():
+        if '__builtin_ptrauth_string_discriminator' not in patched:
             sys.exit('fakeroot ptrauth.h: ptrauth builtin branch missing; discriminators would be zero')
+        if not ptrauth.is_file() or ptrauth.read_text() != patched:
+            ptrauth.write_text(patched)
 
 
 def fetch(directory, url, commit, *paths):

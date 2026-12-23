@@ -167,8 +167,16 @@ p = Path(sys.argv[1]); s = p.read_text()
 # Replace ONLY the non-ptrauth statement-expression fallback; the ptrauth branch must keep
 # __builtin_ptrauth_string_discriminator so C __ptrauth and genassym agree on real hashes.
 n = re.subn(r'#define ptrauth_string_discriminator\(__string\)\s*\(\{.*?\}\)', '#define ptrauth_string_discriminator(__string) 0', s, flags=re.S)
-if n[1] and n[0] != s:
-    p.write_text(n[0]); print('patched LLVM21 ptrauth fallback in', p)
+s2 = n[0] if n[1] else s
+guard = ('#if defined(__has_feature)\n'
+         '#if __has_feature(ptrauth_calls) && !defined(__PTRAUTH_INTRINSICS__)\n'
+         '#define __PTRAUTH_INTRINSICS__ 1\n'
+         '#endif\n'
+         '#endif\n')
+if '__PTRAUTH_INTRINSICS__ 1' not in s2:
+    s2 = s2.replace('#ifdef __PTRAUTH_INTRINSICS__', guard + '#ifdef __PTRAUTH_INTRINSICS__', 1)
+if s2 != s:
+    p.write_text(s2); print('patched LLVM21 ptrauth fallback in', p)
 if '__builtin_ptrauth_string_discriminator' not in p.read_text():
     raise SystemExit(f'ptrauth.h builtin branch missing: {p}')
 PY
