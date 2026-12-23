@@ -1,14 +1,6 @@
-Implement Apple xnu type traits in upstream clang
-
-Adds __builtin_xnu_type_signature, __builtin_xnu_type_summary,
-__builtin_xnu_types_compatible and __attribute__((xnu_usage_semantics())).
-
-Upstream base: https://github.com/llvm/llvm-project
-               branch main, commit 58c46bae21181fb4240cf964461bea738d96d50e (apt.llvm.org snapshot 24~++20260911085248)
-
 diff --git a/clang/include/clang/AST/XnuTypeSignature.h b/clang/include/clang/AST/XnuTypeSignature.h
 new file mode 100644
-index 0000000..e0a3c85
+index 000000000..e0a3c85c8
 --- /dev/null
 +++ b/clang/include/clang/AST/XnuTypeSignature.h
 @@ -0,0 +1,58 @@
@@ -71,13 +63,14 @@ index 0000000..e0a3c85
 +
 +#endif // LLVM_CLANG_AST_XNUTYPESIGNATURE_H
 diff --git a/clang/include/clang/Basic/Attr.td b/clang/include/clang/Basic/Attr.td
-index 61ef3fb..8c6730e 100644
+index 224cb6a32..09488189a 100644
 --- a/clang/include/clang/Basic/Attr.td
 +++ b/clang/include/clang/Basic/Attr.td
-@@ -5539,3 +5539,29 @@ def Personality : InheritableAttr {
-   let Subjects = SubjectList<[Function]>;
-   let Documentation = [PersonalityDocs];
+@@ -5223,3 +5223,30 @@ def NonString : InheritableAttr {
+   let Subjects = SubjectList<[Var, Field]>;
+   let Documentation = [NonStringDocs];
  }
++
 +
 +def XnuUsageSemantics : InheritableAttr {
 +  let Spellings = [Clang<"xnu_usage_semantics">];
@@ -104,34 +97,11 @@ index 61ef3fb..8c6730e 100644
 +    }
 +  }];
 +}
-diff --git a/clang/include/clang/Basic/BuiltinTraits.td b/clang/include/clang/Basic/BuiltinTraits.td
-index f80234d..9a1b105 100644
---- a/clang/include/clang/Basic/BuiltinTraits.td
-+++ b/clang/include/clang/Basic/BuiltinTraits.td
-@@ -125,6 +125,18 @@ def TypeCompatible : BinaryTrait {
-   let Spelling = "__builtin_types_compatible_p";
-   let KeyFlags = [KEYNOCXX];
- }
-+def XnuTypeSignature : UnaryTrait {
-+  let Spelling = "__builtin_xnu_type_signature";
-+  let KeyFlags = [KEYALL];
-+}
-+def XnuTypeSummary : UnaryTrait {
-+  let Spelling = "__builtin_xnu_type_summary";
-+  let KeyFlags = [KEYALL];
-+}
-+def XnuTypesCompatible : BinaryTrait {
-+  let Spelling = "__builtin_xnu_types_compatible";
-+  let KeyFlags = [KEYALL];
-+}
- 
- def TypeOrder : BinaryTrait {
-   let Spelling = "__builtin_type_order";
 diff --git a/clang/include/clang/Basic/DiagnosticSemaKinds.td b/clang/include/clang/Basic/DiagnosticSemaKinds.td
-index a7b40a7..aac9b47 100644
+index 2781ff81a..20d221c29 100644
 --- a/clang/include/clang/Basic/DiagnosticSemaKinds.td
 +++ b/clang/include/clang/Basic/DiagnosticSemaKinds.td
-@@ -10033,6 +10033,19 @@ def warn_unused_comparison : Warning<
+@@ -9695,6 +9695,19 @@ def warn_unused_comparison : Warning<
  def note_inequality_comparison_to_or_assign : Note<
    "use '|=' to turn this inequality comparison into an or-assignment">;
  
@@ -151,21 +121,35 @@ index a7b40a7..aac9b47 100644
  def err_incomplete_type_used_in_type_trait_expr : Error<
    "incomplete type %0 used in type trait expression">, NoSFINAE;
  
+diff --git a/clang/include/clang/Basic/TokenKinds.def b/clang/include/clang/Basic/TokenKinds.def
+index 94e72fea5..efcc583c7 100644
+--- a/clang/include/clang/Basic/TokenKinds.def
++++ b/clang/include/clang/Basic/TokenKinds.def
+@@ -468,6 +468,9 @@ KEYWORD(__builtin_source_location   , KEYCXX)
+ // __builtin_types_compatible_p is a GNU C extension that we handle like a C++
+ // type trait.
+ TYPE_TRAIT_2(__builtin_types_compatible_p, TypeCompatible, KEYNOCXX)
++TYPE_TRAIT_1(__builtin_xnu_type_signature, XnuTypeSignature, KEYALL)
++TYPE_TRAIT_1(__builtin_xnu_type_summary, XnuTypeSummary, KEYALL)
++TYPE_TRAIT_2(__builtin_xnu_types_compatible, XnuTypesCompatible, KEYALL)
+ KEYWORD(__builtin_va_arg            , KEYALL)
+ KEYWORD(__extension__               , KEYALL)
+ KEYWORD(__float128                  , KEYALL)
 diff --git a/clang/lib/AST/CMakeLists.txt b/clang/lib/AST/CMakeLists.txt
-index c703151..ee5f369 100644
+index d4fd7a7f1..70bbc6cc0 100644
 --- a/clang/lib/AST/CMakeLists.txt
 +++ b/clang/lib/AST/CMakeLists.txt
-@@ -137,6 +137,7 @@ add_clang_library(clangAST
+@@ -133,6 +133,7 @@ add_clang_library(clangAST
    TypePrinter.cpp
    VTableBuilder.cpp
    VTTBuilder.cpp
 +  XnuTypeSignature.cpp
  
-   PRECOMPILE_HEADERS
-   [["clang/AST/pch.h"]]
+   LINK_LIBS
+   clangBasic
 diff --git a/clang/lib/AST/XnuTypeSignature.cpp b/clang/lib/AST/XnuTypeSignature.cpp
 new file mode 100644
-index 0000000..6e0ad52
+index 000000000..6e0ad52f4
 --- /dev/null
 +++ b/clang/lib/AST/XnuTypeSignature.cpp
 @@ -0,0 +1,222 @@
@@ -392,10 +376,10 @@ index 0000000..6e0ad52
 +  return Summary;
 +}
 diff --git a/clang/lib/Parse/ParseExprCXX.cpp b/clang/lib/Parse/ParseExprCXX.cpp
-index 860c069..702a03f 100644
+index 8dce22680..6e36164bb 100644
 --- a/clang/lib/Parse/ParseExprCXX.cpp
 +++ b/clang/lib/Parse/ParseExprCXX.cpp
-@@ -3550,6 +3550,12 @@ ExprResult Parser::ParseTypeTrait() {
+@@ -3481,6 +3481,12 @@ ExprResult Parser::ParseTypeTrait() {
  
      // Add this type to the list of arguments.
      Args.push_back(Ty.get());
@@ -409,21 +393,18 @@ index 860c069..702a03f 100644
  
    if (Parens.consumeClose())
 diff --git a/clang/lib/Sema/SemaDeclAttr.cpp b/clang/lib/Sema/SemaDeclAttr.cpp
-index eb4a8c2..d7c50b8 100644
+index a7897bdfe..fb9befa59 100644
 --- a/clang/lib/Sema/SemaDeclAttr.cpp
 +++ b/clang/lib/Sema/SemaDeclAttr.cpp
-@@ -7559,6 +7559,60 @@ static void handlePersonalityAttr(Sema &S, Decl *D, const ParsedAttr &AL) {
-       << AL.getAttrName();
+@@ -6993,6 +6993,53 @@ static bool MustDelayAttributeArguments(const ParsedAttr &AL) {
+   return false;
  }
  
 +static void handleXnuUsageSemanticsAttr(Sema &S, Decl *D, const ParsedAttr &AL) {
-+  // The annotation describes the granule class of a scalar leaf type, so it is
-+  // only meaningful on a typedef or on a field, and never on a record type.
 +  if (isa<TagDecl>(D)) {
 +    S.Diag(AL.getLoc(), diag::err_xnu_usage_semantics_record) << AL;
 +    return;
 +  }
-+
 +  QualType T;
 +  if (const auto *TD = dyn_cast<TypedefNameDecl>(D))
 +    T = TD->getUnderlyingType();
@@ -433,7 +414,6 @@ index eb4a8c2..d7c50b8 100644
 +    S.Diag(AL.getLoc(), diag::err_xnu_usage_semantics_subject) << AL;
 +    return;
 +  }
-+
 +  QualType Elem = T;
 +  while (const ArrayType *AT = S.Context.getAsArrayType(Elem))
 +    Elem = AT->getElementType();
@@ -441,14 +421,12 @@ index eb4a8c2..d7c50b8 100644
 +    S.Diag(AL.getLoc(), diag::err_xnu_usage_semantics_record) << AL;
 +    return;
 +  }
-+
 +  StringRef Kinds[2];
 +  bool SeenPointer = false, SeenData = false;
 +  for (unsigned I = 0, N = std::min(AL.getNumArgs(), 2u); I != N; ++I) {
 +    StringRef Kind;
 +    if (!S.checkStringLiteralArgumentAttr(AL, I, Kind))
 +      return;
-+
 +    bool *Seen;
 +    if (Kind == "pointer")
 +      Seen = &SeenPointer;
@@ -465,7 +443,6 @@ index eb4a8c2..d7c50b8 100644
 +    *Seen = true;
 +    Kinds[I] = Kind;
 +  }
-+
 +  D->addAttr(::new (S.Context)
 +                 XnuUsageSemanticsAttr(S.Context, AL, Kinds[0], Kinds[1]));
 +}
@@ -473,7 +450,7 @@ index eb4a8c2..d7c50b8 100644
  /// ProcessDeclAttribute - Apply the specific attribute to the specified decl if
  /// the attribute applies to decls.  If the attribute is a type attribute, just
  /// silently ignore it if a GNU attribute.
-@@ -7765,6 +7819,9 @@ ProcessDeclAttribute(Sema &S, Decl *D, const ParsedAttr &AL,
+@@ -7185,6 +7232,9 @@ ProcessDeclAttribute(Sema &S, Scope *scope, Decl *D, const ParsedAttr &AL,
    case ParsedAttr::AT_Aligned:
      handleAlignedAttr(S, D, AL);
      break;
@@ -484,18 +461,18 @@ index eb4a8c2..d7c50b8 100644
      handleAlignValueAttr(S, D, AL);
      break;
 diff --git a/clang/lib/Sema/SemaTypeTraits.cpp b/clang/lib/Sema/SemaTypeTraits.cpp
-index cb30ff9..d52fc47 100644
+index 21ba19ee5..eba1ac827 100644
 --- a/clang/lib/Sema/SemaTypeTraits.cpp
 +++ b/clang/lib/Sema/SemaTypeTraits.cpp
-@@ -15,6 +15,7 @@
- #include "clang/AST/Mangle.h"
+@@ -13,6 +13,7 @@
+ #include "clang/AST/DeclCXX.h"
  #include "clang/AST/TemplateBase.h"
  #include "clang/AST/Type.h"
 +#include "clang/AST/XnuTypeSignature.h"
- #include "clang/Basic/BuiltinTraits.h"
  #include "clang/Basic/DiagnosticIDs.h"
  #include "clang/Basic/DiagnosticParse.h"
-@@ -1525,12 +1526,141 @@ static TypeTraitReturnType GetReturnType(TypeTrait Kind) {
+ #include "clang/Basic/DiagnosticSema.h"
+@@ -1526,12 +1527,141 @@ static TypeTraitReturnType GetReturnType(TypeTrait Kind) {
    return TypeTraitReturnType::Bool;
  }
  
@@ -637,7 +614,7 @@ index cb30ff9..d52fc47 100644
    if (Kind <= UTT_Last && !CheckUnaryTypeTraitTypeCompleteness(
                                *this, Kind, KWLoc, Args[0]->getType()))
      return ExprError();
-@@ -1675,6 +1805,8 @@ static bool EvaluateBinaryTypeTrait(Sema &Self, TypeTrait BTT,
+@@ -1673,6 +1803,8 @@ static bool EvaluateBinaryTypeTrait(Sema &Self, TypeTrait BTT,
      return cast<CXXRecordDecl>(DerivedRecord->getDecl())
          ->isVirtuallyDerivedFrom(cast<CXXRecordDecl>(BaseRecord->getDecl()));
    }

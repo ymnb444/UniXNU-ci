@@ -24,7 +24,7 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-LLVM_COMMIT = '58c46bae21181fb4240cf964461bea738d96d50e'
+LLVM_COMMIT = 'a832a5222e489298337fbb5876f8dcaf072c5cca'  # llvmorg-21.1.6 (Xcode 26.6 Apple clang 21 line)
 CCTOOLS_PORT_REF = '1030.6.3-ld64-956.6'
 LIBDISPATCH_REF = 'swift-6.4.0-RELEASE'
 BOOTSTRAP_CMDS_TAG = 'bootstrap_cmds-138'
