@@ -1,0 +1,29 @@
+name: ptrauth discriminator check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore Linux toolchain
+        uses: actions/cache/restore@v4
+        with:
+          path: /opt/unixnu-linux
+          key: unixnu-toolchain-${{ runner.os }}-v1-${{ hashFiles('scripts/linux/setup-toolchain.py', 'scripts/linux/*.patch') }}
+      - name: Test builtin discriminator
+        run: |
+          set -x
+          cat > /tmp/t.c <<'C'
+          int a = __builtin_ptrauth_string_discriminator("cs_blob.csb_entitlements");
+          int b = __builtin_ptrauth_string_discriminator("machine_thread.kstackptr");
+          C
+          CL=/opt/unixnu-linux/llvm/bin/clang
+          $CL --version | head -2
+          echo '--- default arm64e ios27 ---'
+          $CL -target arm64e-apple-ios27.0 -mcpu=apple-a14 -S -o - /tmp/t.c || true
+          echo '--- with -fptrauth-intrinsics ---'
+          $CL -target arm64e-apple-ios27.0 -mcpu=apple-a14 -fptrauth-intrinsics -S -o - /tmp/t.c || true
+          echo '--- preprocess ptrauth header branch ---'
+          echo '#include <ptrauth.h>' | $CL -target arm64e-apple-ios27.0 -E -dM -x c - | grep -i ptrauth_string || true
