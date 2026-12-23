@@ -152,6 +152,23 @@ if [ ! -f "$KERNEL_SDKROOT/.xnu-$XNU_VERSION-headers" ]; then
     ${XNU_HOST_MAKE_ARGS[@]+"${XNU_HOST_MAKE_ARGS[@]}"}
   touch "$KERNEL_SDKROOT/.xnu-$XNU_VERSION-headers"
 fi
+if [ "$(uname -s)" = Linux ]; then
+  # LLVM 21 only exposes __builtin_ptrauth_string_discriminator on ptrauth targets; Apple's
+  # ptrauth.h fallback uses a GNU statement expression, which clang rejects at file scope
+  # in firehose_buffer.c on the arm64 slice. Replace the fallback with a constant.
+  for _pt in "$KERNEL_SDKROOT/System/Library/Frameworks/Kernel.framework/PrivateHeaders/ptrauth.h" "$KERNEL_SDKROOT/System/Library/Frameworks/Kernel.framework/Headers/ptrauth.h"; do
+    if [ -f "$_pt" ]; then
+      python3 - "$_pt" <<'PY'
+import re, sys
+from pathlib import Path
+p = Path(sys.argv[1]); s = p.read_text()
+n = re.subn(r'#define ptrauth_string_discriminator\(__string\).*', '#define ptrauth_string_discriminator(__string) 0', s)
+if n[1] and n[0] != s:
+    p.write_text(n[0]); print('patched LLVM21 ptrauth fallback in', p)
+PY
+    fi
+  done
+fi
 if [ ! -f "$KERNEL_SDKROOT/usr/local/lib/kernel/libfirehose_kernel.a" ]; then
   bash scripts/build-firehose.sh
 fi
