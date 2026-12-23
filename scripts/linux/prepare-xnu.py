@@ -20,7 +20,7 @@ XNU = ROOT / '.cache/xnu-work'
 FAKEROOT = ROOT / '.cache/fakeroot'
 # llvm-project at the commit setup-toolchain.py builds clang from, and the Libc that macOS 14.6 ships with
 # xnu-10063.141.1 (distribution-macOS release.json).
-LLVM_COMMIT = '58c46bae21181fb4240cf964461bea738d96d50e'
+LLVM_COMMIT = 'a832a5222e489298337fbb5876f8dcaf072c5cca'  # llvmorg-21.1.6
 LIBC_COMMIT = '899a3b2d52d95d75e05fb286a5e64975ec3de757'   # Libc-1592.100.35
 PROFILE_SOURCES = ('InstrProfiling', 'InstrProfilingBuffer', 'InstrProfilingPlatformDarwin', 'InstrProfilingWriter',
                    'InstrProfilingInternal', 'InstrProfilingVersionVar')
@@ -90,6 +90,19 @@ def rewrite_sources():
 
     (FAKEROOT / 'usr/include').mkdir(parents=True, exist_ok=True)
     shutil.copyfile(HERE / 'TargetConditionals.h', FAKEROOT / 'usr/include/TargetConditionals.h')
+
+    # LLVM 21 only enables __builtin_ptrauth_string_discriminator for ptrauth targets; Apple's
+    # ptrauth.h otherwise falls back to a GNU statement expression, which clang rejects at file
+    # scope when firehose_buffer.c includes ucred.h (arm64 slice). Use the constant fallback.
+    ptrauth = FAKEROOT / 'System/Library/Frameworks/Kernel.framework/PrivateHeaders/ptrauth.h'
+    if ptrauth.is_file():
+        text = ptrauth.read_text()
+        import re
+        patched, n = re.subn(r'#define ptrauth_string_discriminator\(__string\).*',
+                             '#define ptrauth_string_discriminator(__string) 0', text)
+        if n and patched != text:
+            ptrauth.write_text(patched)
+            info('patched fakeroot ptrauth.h: avoid file-scope statement expression under LLVM 21')
 
 
 def fetch(directory, url, commit, *paths):
