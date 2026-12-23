@@ -1,0 +1,29 @@
+name: inspect cached xnu ptrauth state
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore cached XNU/component build outputs v4
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/build
+            out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/.cache/xnu-work
+          key: unixnu-xnu-build-${{ runner.os }}-v4
+      - name: Inspect
+        run: |
+          set -x
+          tree=out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree
+          echo '=== ptrauth.h copies in cache ==='
+          find "$tree" -name ptrauth.h -print
+          for f in $(find "$tree" -name ptrauth.h); do echo "--- $f"; grep -n "ptrauth_string_discriminator" -A 2 "$f" | head -20; done
+          echo '=== assym / genassym diversifier ==='
+          grep -rn "TH_KSTACKPTR_DIVERSIFIER" "$tree/build" 2>/dev/null | head -20 || true
+          echo '=== genassym object files ==='
+          find "$tree/build" -name '*genassym*' | head -30
+          echo '=== genassym d/json flags ==='
+          find "$tree/build" -name '*genassym*.d' -o -name '*genassym*.json' | head -5 | while read f; do echo "--- $f"; head -c 1500 "$f"; echo; done
