@@ -8764,6 +8764,256 @@
    "site": "0xfffffe0008264d00",
    "native_symbol": "_OSTestAndSet",
    "evidence": "M20 vtable-slot alignment / disassembly+source review"
+  },
+  {
+   "site": "0xfffffe0008136060",
+   "native_symbol": "_fg_get_vnode",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000848d2b0",
+   "native_symbol": "_fg_get_vnode",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00081361b0",
+   "native_symbol": "_memchr",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00084af618",
+   "native_symbol": "_memchr",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00082da640",
+   "native_symbol": "__ZN13IOEventSource9sleepGateEPvyj",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00084637a8",
+   "native_symbol": "__ZN13IOEventSource9sleepGateEPvyj",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00083088d0",
+   "native_symbol": "_uuid_clear",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000849fc90",
+   "native_symbol": "_uuid_clear",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00083088d8",
+   "native_symbol": "_uuid_generate_random",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000840b420",
+   "native_symbol": "_uuid_generate_random",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000849fca8",
+   "native_symbol": "_uuid_generate",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000838e660",
+   "native_symbol": "_ml_at_interrupt_context",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00084368e8",
+   "native_symbol": "_ml_at_interrupt_context",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0008399c38",
+   "native_symbol": "_tsleep",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000849fb78",
+   "native_symbol": "_tsleep",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000849fbe8",
+   "native_symbol": "_ubc_upl_range_needed",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00084af788",
+   "native_symbol": "_ubc_upl_range_needed",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0007f85120",
+   "native_symbol": "_IOCPURunPlatformActiveActions",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0007f85128",
+   "native_symbol": "_IOCPURunPlatformQuiesceActions",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0007f854a8",
+   "native_symbol": "__ZN24IOCPUInterruptControllerC1Ev",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0007f855c0",
+   "native_symbol": "__ZN9IOService17CreatePMAssertionEjPybPFiP15OSMetaClassBase5IORPCE",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00084638c8",
+   "native_symbol": "__ZN9IOService18requireMaxBusStallEj",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00083b6238",
+   "native_symbol": "__ZN18IOMemoryDescriptor26ktraceEmitPhysicalSegmentsEv",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000840b040",
+   "native_symbol": "__ZN18IOMemoryDescriptor6getTagEv",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000849fbf8",
+   "native_symbol": "_ubc_is_mapped_writable",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000849f688",
+   "native_symbol": "_file_vnode_withvid",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0007f85700",
+   "native_symbol": "_ml_get_wake_timebase",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0008123108",
+   "native_symbol": "__ZN8OSNumber10withDoubleEd",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0008153010",
+   "native_symbol": "_sched_enable_acc_rail",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0008153008",
+   "native_symbol": "_sched_disable_acc_rail",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0008333900",
+   "native_symbol": "_thread_set_allocation_name",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0008333940",
+   "native_symbol": "_vm_map_page_size",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0008308750",
+   "native_symbol": "_acknowledgeSleepWakeNotification",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0008313cc0",
+   "native_symbol": "_ml_stack_remaining",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0007f856b8",
+   "native_symbol": "_ml_arm_sleep",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0008135fe8",
+   "native_symbol": "_csfg_get_csblob",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00080e1950",
+   "native_symbol": "_kernel_image4_storage_data",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00080e1998",
+   "native_symbol": "_lck_mtx_gate_open",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00080e19a0",
+   "native_symbol": "_lck_mtx_gate_steal",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe00080e19b0",
+   "native_symbol": "_lck_mtx_gate_wait",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000849fb90",
+   "native_symbol": "_ubc_is_mapped",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000848d598",
+   "native_symbol": "_proc_set_syscall_filter_index",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000848d718",
+   "native_symbol": "_vfs_devvp",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000849f958",
+   "native_symbol": "_os_pcpu_ref_init",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0008495e58",
+   "native_symbol": "_fifo_select",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0008495e48",
+   "native_symbol": "_fifo_ioctl",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000849f678",
+   "native_symbol": "_fifo_write",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe000849f670",
+   "native_symbol": "_fifo_read",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0008495db8",
+   "native_symbol": "_fifo_lookup",
+   "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0007f873b0",
+   "native_symbol": "_processor_info",
+   "evidence": "M21 manual"
   }
  ]
 }
