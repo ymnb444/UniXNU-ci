@@ -367,7 +367,6 @@ jobs:
           orig_data = Path(orig_path).read_bytes()
           orig = Image(orig_data)
           DELTA = 0x1f000000000
-          STUB_EMITTED = 0xfffffff00b735e68
 
           # ---- 1) Original fileset: enumerate every component's function ranges via LC_FUNCTION_STARTS
           def uleb(buf, pos, lim):
@@ -422,6 +421,11 @@ jobs:
           native = Image(native_data)
           nstarts = sorted(a for a in native.function_starts())
           nsyms = native.symbols()
+          _stub_hits = [a for a, names in nsyms.items() if '_unixnu_fileset_unmapped' in names]
+          if len(_stub_hits) != 1:
+              raise SystemExit(f'expected one _unixnu_fileset_unmapped symbol, got {_stub_hits!r}')
+          STUB_EMITTED = _stub_hits[0]
+          print(f'[inventory] dynamic unmapped stub emitted={STUB_EMITTED:#x}', flush=True)
           by_checked = {}
           n_ok = 0
           for i, a in enumerate(nstarts):
@@ -609,6 +613,7 @@ jobs:
             out/**/kernel/kernel.macho*
             out/**/kernel/kernel*.json
             out/**/kernel/missing-symbols.json
+            out/**/mach.development.bcm2837.unstripped.noctf
             out/**/payload/payload.img
             out/**/payload/payload.json
             out/**/logs/*.log
