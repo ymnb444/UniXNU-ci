@@ -156,7 +156,8 @@ if [ "$(uname -s)" = Linux ]; then
   # LLVM 21 only exposes __builtin_ptrauth_string_discriminator on ptrauth targets; Apple's
   # ptrauth.h fallback uses a GNU statement expression, which clang rejects at file scope
   # in firehose_buffer.c on the arm64 slice. Replace the fallback with a constant.
-  for _pt in "$KERNEL_SDKROOT/System/Library/Frameworks/Kernel.framework/PrivateHeaders/ptrauth.h" "$KERNEL_SDKROOT/System/Library/Frameworks/Kernel.framework/Headers/ptrauth.h"; do
+  _pts=$(find "$ROOT/.cache/xnu-work" "$ROOT/refer" "$KERNEL_SDKROOT" -name ptrauth.h 2>/dev/null || true)
+  for _pt in $_pts; do
     if [ -f "$_pt" ]; then
       chmod u+w "$_pt" 2>/dev/null || true
       python3 - "$_pt" <<'PY'
