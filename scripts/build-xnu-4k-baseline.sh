@@ -158,6 +158,7 @@ if [ "$(uname -s)" = Linux ]; then
   # in firehose_buffer.c on the arm64 slice. Replace the fallback with a constant.
   for _pt in "$KERNEL_SDKROOT/System/Library/Frameworks/Kernel.framework/PrivateHeaders/ptrauth.h" "$KERNEL_SDKROOT/System/Library/Frameworks/Kernel.framework/Headers/ptrauth.h"; do
     if [ -f "$_pt" ]; then
+      chmod u+w "$_pt" 2>/dev/null || true
       python3 - "$_pt" <<'PY'
 import re, sys
 from pathlib import Path
