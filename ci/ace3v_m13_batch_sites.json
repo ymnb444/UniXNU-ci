@@ -9014,6 +9014,26 @@
    "site": "0xfffffe0007f873b0",
    "native_symbol": "_processor_info",
    "evidence": "M21 manual"
+  },
+  {
+   "site": "0xfffffe0008479bd8",
+   "native_symbol": "_image4_v2_set_nonce_digest",
+   "evidence": "M22: original Image4 kext call at 0xa9e2694 passes (domain index, digest, length) to original 0xfffffe000b2a1694 (3-arg TXM selector 0x34 wrapper). Matches libImage4_V2 image4_v2_set_nonce_digest(domain,digest,length); implemented in libkern/image4/image4_v2.c by uke-image4-v2-stubs.patch."
+  },
+  {
+   "site": "0xfffffe0008479bd0",
+   "native_symbol": "_image4_v2_roll_nonce",
+   "evidence": "M22: original Image4 kext call at 0xa9e2b6c passes one nonce-domain index to original 0xfffffe000b2a170c (1-arg TXM selector 0x35 wrapper, return ignored). Matches image4_v2_roll_nonce(domain); implemented in uke-image4-v2-stubs.patch."
+  },
+  {
+   "site": "0xfffffe0008479bc0",
+   "native_symbol": "_image4_v2_load_diavlo_root_ca",
+   "evidence": "M22: original Image4 kext call at 0xa9e2dd0 passes two raw buffers (ptr,len,ptr,len) in the Diavlo Root CA path; original 0xfffffe000b2a1778 checks all four non-NULL and dispatches TXM selector 0x36 with four inputs (two allocated/copied buffers). Matches image4_v2_load_diavlo_root_ca(a,a_length,b,b_length); implemented in uke-image4-v2-stubs.patch."
+  },
+  {
+   "site": "0xfffffe0008479bc8",
+   "native_symbol": "_image4_v2_load_local_policy",
+   "evidence": "M22: original Image4 kext call at 0xa9e2e00 passes (policy ptr, length) in the local-policy path; original 0xfffffe000b2a1798 checks both non-NULL and dispatches TXM selector 0x37 with two inputs. Matches image4_v2_load_local_policy(policy,length); implemented in uke-image4-v2-stubs.patch."
   }
  ]
 }

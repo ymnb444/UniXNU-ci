@@ -185,7 +185,7 @@ jobs:
           path: |
             out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/build
             out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/.cache/xnu-work
-          key: unixnu-xnu-build-${{ runner.os }}-v2
+          key: unixnu-xnu-build-${{ runner.os }}-v3
 
       - name: Tolerate missing apple-fileset-reference (allow-missing mode)
         run: |
@@ -335,7 +335,7 @@ jobs:
           path: |
             out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/build
             out/ace3v/ipados-27.0.1-24A446/ace3v_ipados27/tree/.cache/xnu-work
-          key: unixnu-xnu-build-${{ runner.os }}-v2
+          key: unixnu-xnu-build-${{ runner.os }}-v3
 
       - name: Inventory all unresolved fileset call targets and auto-anchor uniquely resolved symbols
         env:

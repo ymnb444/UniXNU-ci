@@ -93,16 +93,24 @@ def rewrite_sources():
 
     # LLVM 21 only enables __builtin_ptrauth_string_discriminator for ptrauth targets; Apple's
     # ptrauth.h otherwise falls back to a GNU statement expression, which clang rejects at file
-    # scope when firehose_buffer.c includes ucred.h (arm64 slice). Use the constant fallback.
+    # scope when firehose_buffer.c includes ucred.h (non-ptrauth arm64 slice). Replace ONLY that
+    # fallback with a constant: the ptrauth branch must keep the real builtin so C __ptrauth
+    # discriminators and genassym's assembly constants agree (zeroing it breaks AUTDA in
+    # machine_load_context and every cross-kext string-discriminated pointer).
     ptrauth = FAKEROOT / 'System/Library/Frameworks/Kernel.framework/PrivateHeaders/ptrauth.h'
     if ptrauth.is_file():
         text = ptrauth.read_text()
         import re
-        patched, n = re.subn(r'#define ptrauth_string_discriminator\(__string\).*',
-                             '#define ptrauth_string_discriminator(__string) 0', text)
+        patched, n = re.subn(
+            r'#define ptrauth_string_discriminator\(__string\)\s*\(\{.*?\}\)',
+            '#define ptrauth_string_discriminator(__string) 0', text, flags=re.S)
         if n and patched != text:
             ptrauth.write_text(patched)
-            info('patched fakeroot ptrauth.h: avoid file-scope statement expression under LLVM 21')
+            info('patched fakeroot ptrauth.h: constant fallback for non-ptrauth targets only')
+        elif '#define ptrauth_string_discriminator(__string) 0' not in text:
+            sys.exit('fakeroot ptrauth.h: ptrauth_string_discriminator fallback not found')
+        if '__builtin_ptrauth_string_discriminator' not in ptrauth.read_text():
+            sys.exit('fakeroot ptrauth.h: ptrauth builtin branch missing; discriminators would be zero')
 
 
 def fetch(directory, url, commit, *paths):
