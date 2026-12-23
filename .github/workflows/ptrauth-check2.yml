@@ -1,0 +1,39 @@
+name: ptrauth intrinsics guard check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: /opt/unixnu-linux
+          key: unixnu-toolchain-${{ runner.os }}-v1-${{ hashFiles('scripts/linux/setup-toolchain.py', 'scripts/linux/*.patch') }}
+      - name: test
+        run: |
+          set -x
+          cat > /tmp/ptrauth.h <<'H'
+          #ifndef __PTRAUTH_H
+          #define __PTRAUTH_H
+          #if defined(__has_feature)
+          #if __has_feature(ptrauth_calls) && !defined(__PTRAUTH_INTRINSICS__)
+          #define __PTRAUTH_INTRINSICS__ 1
+          #endif
+          #endif
+          #ifdef __PTRAUTH_INTRINSICS__
+          #define ptrauth_string_discriminator(__string) __builtin_ptrauth_string_discriminator(__string)
+          #else
+          #define ptrauth_string_discriminator(__string) 0
+          #endif
+          #endif
+          H
+          cat > /tmp/t.c <<'C'
+          #include "ptrauth.h"
+          int a = ptrauth_string_discriminator("cs_blob.csb_entitlements");
+          int b = ptrauth_string_discriminator("machine_thread.kstackptr");
+          C
+          CL=/opt/unixnu-linux/llvm/bin/clang
+          $CL -target arm64e-apple-ios27.0 -mcpu=apple-a14 -I/tmp -S -o - /tmp/t.c
+          $CL -target arm64-apple-ios27.0 -I/tmp -S -o - /tmp/t.c
