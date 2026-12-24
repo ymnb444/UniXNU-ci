@@ -611,6 +611,41 @@ jobs:
             echo "No new sites injected; keeping kernel built in previous step"
           fi
 
+      - name: Stub iOS 26 IOMobileFramebufferUserClient::externalMethod null-framebuffer crash (diagnostic)
+        run: |
+          set -e
+          work=$(ls -d out/ace3v/*/* | head -1)
+          python3 - "$work/kernel/kernel.macho" <<'PY'
+          import struct, sys
+          from pathlib import Path
+          p = Path(sys.argv[1])
+          data = bytearray(p.read_bytes())
+          target_va = 0xfffffff009d344a4
+          ncmds = struct.unpack_from('<I', data, 16)[0]
+          off = 32
+          target_off = None
+          for _ in range(ncmds):
+              cmd, cmdsize = struct.unpack_from('<II', data, off)
+              if cmd == 0x19:
+                  name = data[off+8:off+24].split(b'\0', 1)[0]
+                  vmaddr, vmsize, fileoff, filesize = struct.unpack_from('<QQQQ', data, off+24)
+                  if name == b'__TEXT_EXEC' and vmaddr <= target_va < vmaddr + vmsize:
+                      target_off = fileoff + (target_va - vmaddr)
+              off += cmdsize
+          if target_off is None:
+              raise SystemExit('IOMobileFramebufferUserClient::externalMethod target not found in __TEXT_EXEC')
+          before = bytes(data[target_off:target_off+8])
+          if before.hex() != '7f2303d5ff4301d1':
+              raise SystemExit(f'unexpected prologue at {target_off:#x}: {before.hex()}')
+          # Temporary diagnostic only: fail every IOMobileFramebufferUserClient externalMethod
+          # call before touching the null fIOMobileFramebuffer member. The framebuffer-less
+          # Ace 3V then reports an IOReturn error to user space instead of panicking in kernel.
+          data[target_off:target_off+4] = bytes.fromhex('e00f0332')   # mov w0, #-0x1fffffff (kIOReturn Error)
+          data[target_off+4:target_off+8] = bytes.fromhex('ff0f5fd6') # retab
+          p.write_bytes(data)
+          print(f'[ios26-patch] externalMethod {target_va:#x} @ {target_off:#x}: {before.hex()} -> {bytes(data[target_off:target_off+8]).hex()}')
+          PY
+
       - name: Build payload (experimental M2 first-console)
         run: |
           set -e
