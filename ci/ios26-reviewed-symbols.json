@@ -1655,6 +1655,55 @@
    "original_sha256": "e4f55ccb3d9fb43702dc952e849bfcda2ea0793756c0453acd67c993af08a6d0",
    "native_symbol": "__ZN9IOService22waitForMatchingServiceEP12OSDictionaryy",
    "evidence": "AppleImage4 GOT target 0xfffffff00ad9f40c is a 3-inst thunk: mov x2,#0; b IOService::waitForMatchingServiceWithToken; this is the 2-argument IOService::waitForMatchingService(OSDictionary*,uint64) ABI, matching native 2-arg waitForMatchingService which calls WithToken(...,NULL)."
+  },
+  {
+   "original": "0xfffffff00a684264",
+   "original_size": 12,
+   "original_sha256": "d81a6809f44fa6dc4b5926986d74ff6c7aeec7cd278ab31bae93d2b5b4d2a2da",
+   "native_symbol": "_mach_continuous_time",
+   "evidence": "Original 3-inst leaf returns raw hardware counter (mrs x0, s3_4_c15_c10_6; ret), specifically the exported mach_continuous_time fast path; adjacent 0xa684270 returns counter+cpu_base_timebase = clock_get_uptime, and 0xa8316c0 returns counter+cpu_base_timebase = mach_absolute_time."
+  },
+  {
+   "original": "0xfffffff00a684270",
+   "original_size": 52,
+   "original_sha256": "99f9488f71226a3a36d0ca689930886c31c6449f36d68ff3c056b886ccd7615e",
+   "native_symbol": "_clock_get_uptime",
+   "evidence": "Original 13-inst reads tpidr/cpu_base_timebase + hardware counter, retry loop, stores to [x0]; exactly clock_get_uptime(uint64_t *result) = mach_absolute_time(). Native _clock_get_uptime L10 stores mach_absolute_time to [x0]."
+  },
+  {
+   "original": "0xfffffff00abda4c8",
+   "original_size": 28,
+   "original_sha256": "2aae744ff482d1fd0aac69c84e7f6d726256122b9e47f8c95b5d4c2f65643e1d",
+   "native_symbol": "_developer_mode_state",
+   "evidence": "Original L7 loads global pointer slot and returns bit0 of pointed byte (null => 0); native _developer_mode_state L9 loads global pointer and returns its byte (null => 0); matches state flag query in CSM group."
+  },
+  {
+   "original": "0xfffffff00abda4e4",
+   "original_size": 68,
+   "original_sha256": "2c1c0b6eb601a3ddea26b3e121a61b209ed4c95cc46bdf4269a978d47bd94b40",
+   "native_symbol": "_research_mode_state",
+   "evidence": "Original L17 computes allow_research_modes mask and ANDs with global flag byte at offset +0x38; adjacent 0xabda528 is identical except +0x39; native research_mode_state/extended_research_mode_state are identical pairs reading adjacent global flags."
+  },
+  {
+   "original": "0xfffffff00abda528",
+   "original_size": 68,
+   "original_sha256": "0bd1b6150b57c80ec2a94b39712888eeac75640511c902a60ebf81771cce5d4c",
+   "native_symbol": "_extended_research_mode_state",
+   "evidence": "Original L17 identical to 0xabda4e4 except terminal global byte offset +0x39; maps to native extended_research_mode_state (adjacent flag +0x701 vs research +0x700)."
+  },
+  {
+   "original": "0xfffffff00abda5ac",
+   "original_size": 44,
+   "original_sha256": "955c1cba2f54834bdfd19acedbdf636cc3b5d94c6ed952562813faafc7449401",
+   "native_symbol": "_restricted_execution_mode_state",
+   "evidence": "Original L11 loads global REM state pointer; returns 0 when value == -1 else 0x35, and 0x2e when pointer null; kern_return_t state query for restricted execution mode; native _restricted_execution_mode_state returns KERN_NOT_SUPPORTED (0x2e) on unsupported platform."
+  },
+  {
+   "original": "0xfffffff00ad0feac",
+   "original_size": 56,
+   "original_sha256": "852b4cd7a1780f34944b80ee731a7bfde49c036075f0087303857b9fe98c4677",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcRK11OSSharedPtrIK15OSMetaClassBaseE",
+   "evidence": "Original L14 disassembly is identical to native OSDictionary::setObject(const char*, const OSSharedPtr<const OSMetaClassBase>&): ldr x2,[x2]; PAC-authenticated vtable load at +0x100; branch. Only the PAC hardening check is omitted."
   }
  ],
  "data": [],
