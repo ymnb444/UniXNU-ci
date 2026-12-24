@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 360
     env:
       UNIXNU_DEVICE: ${{ github.workspace }}/device
-      DEFCONFIG: ace3v_ipados27_defconfig
+      DEFCONFIG: ace3v_ios26_defconfig
     steps:
       - name: Check out UniXNU (fork)
         uses: actions/checkout@v4

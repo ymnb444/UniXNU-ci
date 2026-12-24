@@ -232,6 +232,8 @@ OSDefineOperatorMethods(IOBlockStorageDevice)
                 '-I', str(ROOT / 'drivers/VirtioMmioBlock'), '-I', str(tree / '.cache/xnu-work/osfmk')]
     flags = ['-DNATIVE_UFS_SOURCE_API=1', '-DNATIVE_VERIFIED_BLOCK=1',
              '-DNATIVE_VERIFIED_BLOCK_MULTI_POLICY=1', '-DNATIVE_VERIFIED_POLICY_HANDOFF=1']
+    if int(os.environ.get('UNIXNU_IOS_VERSION', '27').split('.')[0]) < 27:
+        flags.append('-DNATIVE_IOS26_MINIMAL=1')
     if uke_log is not None:
         flags.append('-DUKE_SOURCE_STORAGE_LOG=1')
 
