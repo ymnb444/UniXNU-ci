@@ -1704,6 +1704,111 @@
    "original_sha256": "852b4cd7a1780f34944b80ee731a7bfde49c036075f0087303857b9fe98c4677",
    "native_symbol": "__ZN12OSDictionary9setObjectEPKcRK11OSSharedPtrIK15OSMetaClassBaseE",
    "evidence": "Original L14 disassembly is identical to native OSDictionary::setObject(const char*, const OSSharedPtr<const OSMetaClassBase>&): ldr x2,[x2]; PAC-authenticated vtable load at +0x100; branch. Only the PAC hardening check is omitted."
+  },
+  {
+   "original": "0xfffffff00a6d1b40",
+   "original_size": 312,
+   "original_sha256": "a0de36427a07ab93b7b4c72951ff19a2d5a50a99545f6da4fe49235f7f10ec11",
+   "native_symbol": "_gate_destroy_internal",
+   "evidence": "Original L78 calls gate_destroy_owned_panic, gate_destroy_panic, gate_destroy_waiter_panic, gate_verify_destroy_panic, gate_verify_tag_panic, hw_lock_bit_to_contended, kernel_preempt_check; native _gate_destroy_internal L75 has the same destroy-panic call set (top mnemonic match 0.37, only plausible candidate)."
+  },
+  {
+   "original": "0xfffffff00a866ec8",
+   "original_size": 120,
+   "original_sha256": "771b957e12b31f01c86f56241d7462e1800cdb50913f5b868bbc0e05c5894819",
+   "native_symbol": "_cluster_max_io_size",
+   "evidence": "Original L30 prefix matches native _cluster_max_io_size exactly (cmp w1,#2 / #1 branch table, loads +0x900/+0x904/+0x908/+0x90c, min computations); native adds only a UBSAN/tunable tail."
+  },
+  {
+   "original": "0xfffffff00a8b0408",
+   "original_size": 196,
+   "original_sha256": "55fec8b9f028e85df39081d58cddc43c4591168961efa6bd57870240be9aba6b",
+   "native_symbol": "_vnode_setmountedon",
+   "evidence": "First of two adjacent L49 vnode flag helpers in vfs region; accesses vnode flag at +0x78 then sets bit0 at +0x10 of vnode; matches native _vnode_setmountedon (OR #1), with inlined vnode_lock in Apple build."
+  },
+  {
+   "original": "0xfffffff00a8b04cc",
+   "original_size": 196,
+   "original_sha256": "1265722a112524d7ab9e87d983381dc3b3c62e175911cbc41c0ca6c072f1928e",
+   "native_symbol": "_vnode_clearmountedon",
+   "evidence": "Second of two adjacent L49 vnode flag helpers; same vnode +0x78 flags access and clears bit0 at +0x10; matches native _vnode_clearmountedon (AND ~1)."
+  },
+  {
+   "original": "0xfffffff00a8be224",
+   "original_size": 20,
+   "original_sha256": "f2c1f774bd5c31b04c60075ddd116687ed815e979a3b7439459b3662c2293d5b",
+   "native_symbol": "_fifo_lookup",
+   "evidence": "Original 5-inst body is byte-identical in behavior to native _fifo_lookup: ldr x8,[x0,#0x10]; str xzr,[x8]; mov w0,#0x14; ret. Both _fifo_lookup and _dead_lookup are identical; pick unbound fifo op."
+  },
+  {
+   "original": "0xfffffff00abda428",
+   "original_size": 80,
+   "original_sha256": "2e43b71a2a76de13feea09821eb29df1626d374bb00bbaa4a850eed3cccd4ff7",
+   "native_symbol": "_enable_developer_mode",
+   "evidence": "Original L20 builds txm_call selector 0x1f with failure_fatal/skip flag and input arg = 1, then calls txm_kernel_call; exactly enable_developer_mode -> txm_toggle_developer_mode(true). Native _enable_developer_mode passes 1 to toggle helper."
+  },
+  {
+   "original": "0xfffffff00abda478",
+   "original_size": 80,
+   "original_sha256": "a02058c1db3a9516c4473db491402b62cb533ea1cbd1d024432133d994a7407f",
+   "native_symbol": "_disable_developer_mode",
+   "evidence": "Original L20 identical to 0xabda428 except input arg = 0; exactly disable_developer_mode -> txm_toggle_developer_mode(false). Native _disable_developer_mode passes 0."
+  },
+  {
+   "original": "0xfffffff00abda56c",
+   "original_size": 64,
+   "original_sha256": "b0b150f55dfe558263b174986c277f6ee3c8f36ff32d4d8bf4f7ff69e18a76b9",
+   "native_symbol": "_update_csm_device_state",
+   "evidence": "Original L16 builds a no-input txm_call selector 6 and calls txm_kernel_call; matches void update_csm_device_state() -> CSM_PREFIX(update_device_state)(). Native _update_csm_device_state is the no-op xnu implementation."
+  },
+  {
+   "original": "0xfffffff00abda5d8",
+   "original_size": 72,
+   "original_sha256": "16c64e4769bee59f886baa9ea5e2bcdc652cc7966aa2d843f2bd9d627ed17452",
+   "native_symbol": "_garbage_collect_provisioning_profiles",
+   "evidence": "Original L18 builds no-input txm_call selector 8 with skip_logs-like flag and calls txm_kernel_call; maps to void garbage_collect_provisioning_profiles(); native implementation is no-op without monitor."
+  },
+  {
+   "original": "0xfffffff00abda620",
+   "original_size": 100,
+   "original_sha256": "fcfec0e14e6c8f2820979dba7e85573c7599366921c08fd0ab7046a54c2f395d",
+   "native_symbol": "_complete_security_boot_mode",
+   "evidence": "Original L25 builds txm_call selector 9 with x0 input, calls txm_kernel_call, then stores w19 into global security_boot_mode_complete; native _complete_security_boot_mode calls internal and stores w19 into its global."
+  },
+  {
+   "original": "0xfffffff00abda684",
+   "original_size": 8,
+   "original_sha256": "224d4df0836ae187285a713f6eab38d506f106d5205135a58ab1548d5684fce9",
+   "native_symbol": "_garbage_collect_provisioning_profiles",
+   "evidence": "Original L2 thunk branches to the profile-cleanup implementation at 0xabda68c (unregister profile from monitor + free list); maps to native no-op garbage_collect_provisioning_profiles."
+  },
+  {
+   "original": "0xfffffff00abdad48",
+   "original_size": 76,
+   "original_sha256": "fa00faf76231f24e65f987f74cfdb61eaf7c0750f2c8d251d725fad6d4e8112e",
+   "native_symbol": "_set_local_signing_public_key",
+   "evidence": "Original L19 builds txm_call selector 0x1a with x0 input and no outputs, matching set_local_signing_public_key(const uint8_t[32]); native _set_local_signing_public_key is the no-op xnu implementation."
+  },
+  {
+   "original": "0xfffffff00abdad94",
+   "original_size": 84,
+   "original_sha256": "b636583b4f3eeb4d5bd7af202ff67d55290e7fd2f59d12cda7146cc7ce73792c",
+   "native_symbol": "_get_local_signing_public_key",
+   "evidence": "Original L21 builds txm_call selector 0x1b with no inputs and one output; after call loads return_words[0] at [sp+0x28], returns it on success else NULL; exactly get_local_signing_public_key()."
+  },
+  {
+   "original": "0xfffffff00abdade8",
+   "original_size": 76,
+   "original_sha256": "8966c31ba1f8cc4f81bff04906276246bbea9c8d7551bbb5743123c94ec6fd0e",
+   "native_symbol": "_unrestrict_local_signing_cdhash",
+   "evidence": "Original L19 builds txm_call selector 0x1c with x0 input, matching unrestrict_local_signing_cdhash(const uint8_t[20]); native implementation is no-op in xnu mode."
+  },
+  {
+   "original": "0xfffffff00ad9dea4",
+   "original_size": 152,
+   "original_sha256": "adb6210ab52d0ca41293ecafe9d17ea3da9743582863a010ac3770a3411ffc82",
+   "native_symbol": "__ZN9IOService14waitForServiceEP12OSDictionaryP13mach_timespec",
+   "evidence": "Regression recovery: build4 reference-order mapped this original to native waitForService; the 243-anchor build dropped it after fixing waitForMatchingService. Original L38 disassembly matches native waitForService(OSDictionary*, mach_timespec*) L47 at 0.82 mnemonic similarity (top candidate)."
   }
  ],
  "data": [],
