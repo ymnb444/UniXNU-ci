@@ -183,9 +183,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: |
-            out/ace3v/ios-26.5.2-23F84/ace3v_ipados27/tree/build
-            out/ace3v/ios-26.5.2-23F84/ace3v_ipados27/tree/.cache/xnu-work
-          key: unixnu-xnu-build-${{ runner.os }}-v5
+            out/ace3v/ios-26.5.2-23F84/ace3v_ios26/tree/build
+            out/ace3v/ios-26.5.2-23F84/ace3v_ios26/tree/.cache/xnu-work
+          key: unixnu-xnu-build-${{ runner.os }}-v6
 
       - name: Tolerate missing apple-fileset-reference (allow-missing mode)
         run: |
@@ -376,9 +376,9 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: |
-            out/ace3v/ios-26.5.2-23F84/ace3v_ipados27/tree/build
-            out/ace3v/ios-26.5.2-23F84/ace3v_ipados27/tree/.cache/xnu-work
-          key: unixnu-xnu-build-${{ runner.os }}-v5
+            out/ace3v/ios-26.5.2-23F84/ace3v_ios26/tree/build
+            out/ace3v/ios-26.5.2-23F84/ace3v_ios26/tree/.cache/xnu-work
+          key: unixnu-xnu-build-${{ runner.os }}-v6
 
       - name: Inventory all unresolved fileset call targets and auto-anchor uniquely resolved symbols
         env:
