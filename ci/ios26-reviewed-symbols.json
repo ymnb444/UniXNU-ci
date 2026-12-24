@@ -1578,6 +1578,83 @@
    "original_sha256": "649ea78a3f98a467ad6d312d480f83d43dcadd69affc4f5bf52c725a55e52613",
    "native_symbol": "_pmap_free_reserved_ppl_page",
    "evidence": "Original function embeds the literal string \"pmap_free_reserved_ppl_page\" in pmap.c panic diagnostics; native _pmap_free_reserved_ppl_page is the unique matching symbol."
+  },
+  {
+   "original": "0xfffffff00a68b63c",
+   "original_size": 100,
+   "original_sha256": "60116ebce59ab0cdeed5ae8f10bd845d51e32315c08d7895d39e3d9957dee2ad",
+   "native_symbol": "_zalloc_permanent_tag",
+   "evidence": "Original L25 calls __zalloc_permanent; native _zalloc_permanent_tag L31 is the unique permanent-allocator wrapper with the same callee."
+  },
+  {
+   "original": "0xfffffff00a6d322c",
+   "original_size": 308,
+   "original_sha256": "22a08a523cc6348ce6e5ac687039a3327c2cee7b2b775768211ea9f2c4826239",
+   "native_symbol": "_lck_mtx_gate_try_close",
+   "evidence": "Original L77 duplicates the _gate_try_close body with _gate_already_owned_panic/_gate_verify_tag_panic and hw lock calls, in the lck_mtx_gate wrapper group; Apple inlines the core helper. Native _lck_mtx_gate_try_close is the corresponding wrapper."
+  },
+  {
+   "original": "0xfffffff00a6d3360",
+   "original_size": 284,
+   "original_sha256": "452722724630d0f2033c4c15e3b4fb9038650b2e8bf962af287ed3cf5d9ab61f",
+   "native_symbol": "_lck_mtx_gate_close",
+   "evidence": "Original L71 duplicates the _gate_close body with _gate_already_owned_panic/_gate_verify_tag_panic, immediately after try_close in the lck_mtx_gate wrapper group; native _lck_mtx_gate_close is the corresponding wrapper."
+  },
+  {
+   "original": "0xfffffff00abb7594",
+   "original_size": 188,
+   "original_sha256": "5b444ecac983e507a0346dbeb2f76cc7be9da3de25ebbe0f36dae641465c58d1",
+   "native_symbol": "_tsleep",
+   "evidence": "Original L47 calls __sleep; native _tsleep L35 calls __sleep and is the unique matching tsleep wrapper."
+  },
+  {
+   "original": "0xfffffff00abda26c",
+   "original_size": 240,
+   "original_sha256": "a8050652801a1baecf87a78e2261d8686dcc04ac470aa0fda01159776140c5d2",
+   "native_symbol": "_code_signing_configuration",
+   "evidence": "Boot panic in AppleImage4 at 0xfffffff008d05be4 called original 0xfffffff00abda26c; disassembly of original fast path matches native _code_signing_configuration exactly (ldaprb initialized flag, config bitfield build from global flags, no calls), immediately before _disable_code_signing_feature."
+  },
+  {
+   "original": "0xfffffff00ad02fec",
+   "original_size": 100,
+   "original_sha256": "5026216a9056642a0c43a72b900599965dd53661b685bee16fdeadbcca08839b",
+   "native_symbol": "_OSTestAndSet",
+   "evidence": "First of two near-identical 25/26-inst atomic bit functions before known ordering; reference order and source order place OSTestAndSet before OSTestAndClear; native _OSTestAndSet is unbound."
+  },
+  {
+   "original": "0xfffffff00ad03050",
+   "original_size": 104,
+   "original_sha256": "eaa12808a78a56ab442a1f06defbe7a8e1419351f655f401410b782a820787d5",
+   "native_symbol": "_OSTestAndClear",
+   "evidence": "Second of the two near-identical atomic bit functions; maps by order to native _OSTestAndClear, unbound."
+  },
+  {
+   "original": "0xfffffff00ad100b0",
+   "original_size": 172,
+   "original_sha256": "ef45f3e86c2ecb19a6ce25c924f2283761941a809d545141cf5ab3bd49e75e88",
+   "native_symbol": "__ZN12OSDictionary14iterateObjectsEPvPFbS0_PK8OSSymbolP8OSObjectE",
+   "evidence": "Original L43 in OSDictionary methods; unique gap candidate native OSDictionary::iterateObjects(ptr,callback) L42; block variant is shorter and function has no block invoke support."
+  },
+  {
+   "original": "0xfffffff00ad6f5c4",
+   "original_size": 16,
+   "original_sha256": "b719d2aab83ff791f05b4f3da2450899a395f9921ef6be6ca6056a4663416a86",
+   "native_symbol": "_IOSleep",
+   "evidence": "Original L4 calls _delay_for_interval; native _IOSleep L18 calls delay_for_interval plus local trace; fits the IOSleep API slot referenced across drivers."
+  },
+  {
+   "original": "0xfffffff00ad8fec4",
+   "original_size": 696,
+   "original_sha256": "34771ef26e375498d7875bfbd3f0ec1422c82a53a00524fb90f2477a9a8504f1",
+   "native_symbol": "__ZN9IOService31waitForMatchingServiceWithTokenEP12OSDictionaryyP24IOUserServerCheckInToken",
+   "evidence": "Original 0xfffffff00ad8fec4 takes x0/x1/x2 and its prologue matches reference/native waitForMatchingServiceWithToken(OSDictionary*,uint64,IOUserServerCheckInToken*); previous reference-order bound it to the 2-arg wrapper by mistake. Pin to the 3-arg native symbol."
+  },
+  {
+   "original": "0xfffffff00ad9f40c",
+   "original_size": 12,
+   "original_sha256": "e4f55ccb3d9fb43702dc952e849bfcda2ea0793756c0453acd67c993af08a6d0",
+   "native_symbol": "__ZN9IOService22waitForMatchingServiceEP12OSDictionaryy",
+   "evidence": "AppleImage4 GOT target 0xfffffff00ad9f40c is a 3-inst thunk: mov x2,#0; b IOService::waitForMatchingServiceWithToken; this is the 2-argument IOService::waitForMatchingService(OSDictionary*,uint64) ABI, matching native 2-arg waitForMatchingService which calls WithToken(...,NULL)."
   }
  ],
  "data": [],
