@@ -351,18 +351,11 @@ jobs:
         run: |
           tree=$(ls -d out/ace3v/*/*/tree | head -1)
           f="$tree/kits/XnuPrelink/fixtures/fileset-ios26-23F84-symbols.json"
+          cp "$GITHUB_WORKSPACE/ci/ios26-reviewed-symbols.json" "$f"
           python3 - "$f" <<'PY'
           import json,sys
-          from pathlib import Path
-          p=Path(sys.argv[1])
-          d={"inputs":{"kernelcache_sha256":"2276364d028954a1152e721820f243f9400ce5d4b13c6d57f021f010afd1eabf","entry":"com.apple.kernel"},"functions":[{"original":"0xfffffff00ae82954","original_size":36,"original_sha256":"8e7e96f8773eb8dba497961aa08961fbef76c4182045be8dad084a63decc5275","native_symbol":"_PE_parse_boot_argn","evidence":"Ace 3V iOS 26 first boot panic: corecrypto _corecrypto_kext_start at 0xfffffff00a608794 called PE_parse_boot_argn(\"fips_mode\", &val, 4) (string 0xfffffff007c558f9); original target 0xfffffff00ae82954 is the 36-byte wrapper that tail-calls PE_parse_boot_argn_internal; native _PE_parse_boot_argn implements the same public wrapper."}],"data":[],"sites":[]}
-          if p.exists():
-              old=json.loads(p.read_text())
-              if old.get("inputs")==d["inputs"]:
-                  print("fixture already present")
-                  raise SystemExit(0)
-          p.write_text(json.dumps(d,indent=1)+"\n")
-          print("seeded", p)
+          d=json.load(open(sys.argv[1]))
+          print("seeded", sys.argv[1], "functions", len(d["functions"]), "data", len(d["data"]), "sites", len(d["sites"]))
           PY
 
       - name: Build kernel

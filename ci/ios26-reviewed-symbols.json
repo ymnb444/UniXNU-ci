@@ -1,0 +1,1417 @@
+{
+ "inputs": {
+  "kernelcache_sha256": "2276364d028954a1152e721820f243f9400ce5d4b13c6d57f021f010afd1eabf",
+  "entry": "com.apple.kernel"
+ },
+ "functions": [
+  {
+   "original": "0xfffffff00ae82954",
+   "original_size": 36,
+   "original_sha256": "8e7e96f8773eb8dba497961aa08961fbef76c4182045be8dad084a63decc5275",
+   "native_symbol": "_PE_parse_boot_argn",
+   "evidence": "Ace 3V iOS 26 first boot panic: corecrypto _corecrypto_kext_start at 0xfffffff00a608794 called PE_parse_boot_argn(\"fips_mode\", &val, 4) (string 0xfffffff007c558f9); original target 0xfffffff00ae82954 is the 36-byte wrapper that tail-calls PE_parse_boot_argn_internal; native _PE_parse_boot_argn implements the same public wrapper."
+  },
+  {
+   "original": "0xfffffff00a8bd810",
+   "original_size": 288,
+   "original_sha256": "cbd2243221cfa7e0108e64bcd8ea5c8f8ecfaf9e7662fc23f9c7e91573475828",
+   "native_symbol": "_fifo_read",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00a8bd810->reference 0xfffffff0073c63bc (_fifo_read) by unique calls match; native symbol _fifo_read is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad06fec",
+   "original_size": 72,
+   "original_sha256": "67174f0666a19ad79f46717529eabdb26fe64cd49b8b0ff17a7f609421ac020b",
+   "native_symbol": "__ZNK7OSArray20getNextIndexOfObjectEPK15OSMetaClassBasej",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad06fec->reference 0xfffffff0077c4ab0 (__ZNK7OSArray20getNextIndexOfObjectEPK15OSMetaClassBasej) by unique vtable match; native symbol __ZNK7OSArray20getNextIndexOfObjectEPK15OSMetaClassBasej is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad07094",
+   "original_size": 284,
+   "original_sha256": "d1f7da45673331f151fb139a8e35dca203eb24f944ad61904d3aba4f6c5d9544",
+   "native_symbol": "__ZNK7OSArray9isEqualToEPKS_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad07094->reference 0xfffffff0077c4940 (__ZNK7OSArray9isEqualToEPKS_) by unique vtable match; native symbol __ZNK7OSArray9isEqualToEPKS_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad071b0",
+   "original_size": 308,
+   "original_sha256": "bb1418150097e87eafbb455eeb40bff8b88e718b81ca8a4e1d4f8e91fe438e57",
+   "native_symbol": "__ZN7OSArray12removeObjectEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad071b0->reference 0xfffffff0077c4800 (__ZN7OSArray12removeObjectEj) by unique vtable match; native symbol __ZN7OSArray12removeObjectEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad072e4",
+   "original_size": 204,
+   "original_sha256": "f618481e7b8e35c4c79f1275307c27344f369f8d55f8e906baf47f47a150b2e1",
+   "native_symbol": "__ZN7OSArray13replaceObjectEjPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad072e4->reference 0xfffffff0077c4738 (__ZN7OSArray13replaceObjectEjPK15OSMetaClassBase) by unique vtable match; native symbol __ZN7OSArray13replaceObjectEjPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad073b0",
+   "original_size": 380,
+   "original_sha256": "5f2b5cb126c23c549aaa9e23d254765c71d7ffc1131ef78ab91b168f6ebd919d",
+   "native_symbol": "__ZN7OSArray5mergeEPKS_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad073b0->reference 0xfffffff0077c45b8 (__ZN7OSArray5mergeEPKS_) by unique vtable match; native symbol __ZN7OSArray5mergeEPKS_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0752c",
+   "original_size": 416,
+   "original_sha256": "dc113135ed58a04098bb7069cfd9aab3c9d659edecd94a9c9eca0d369d01ceb6",
+   "native_symbol": "__ZN7OSArray9setObjectEjPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0752c->reference 0xfffffff0077c4414 (__ZN7OSArray9setObjectEjPK15OSMetaClassBase) by unique vtable match; native symbol __ZN7OSArray9setObjectEjPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad076cc",
+   "original_size": 52,
+   "original_sha256": "8bc2e6702b2989f987902288d54d1ddfc44aacd32205f9c358b6e4e3e5db84e4",
+   "native_symbol": "__ZN7OSArray9setObjectEPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad076cc->reference 0xfffffff0077c43e4 (__ZN7OSArray9setObjectEPK15OSMetaClassBase) by unique vtable match; native symbol __ZN7OSArray9setObjectEPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad07700",
+   "original_size": 100,
+   "original_sha256": "87af8f3250bfea510e71336c97b3e51097fd7d708ad10bf2c6b8ea9503de195f",
+   "native_symbol": "__ZN7OSArray13initWithArrayEPKS_j",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad07700->reference 0xfffffff0077c4380 (__ZN7OSArray13initWithArrayEPKS_j) by unique vtable match; native symbol __ZN7OSArray13initWithArrayEPKS_j is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad07764",
+   "original_size": 272,
+   "original_sha256": "6802fe2350c908a61cd52e848bf472eeda9226a6e401d897991bee5e88e10e51",
+   "native_symbol": "__ZN7OSArray15initWithObjectsEPPK8OSObjectjj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad07764->reference 0xfffffff0077c426c (__ZN7OSArray15initWithObjectsEPPK8OSObjectjj) by unique vtable match; native symbol __ZN7OSArray15initWithObjectsEPPK8OSObjectjj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad07874",
+   "original_size": 216,
+   "original_sha256": "f9206428b05a290ada463c7f844d20f8eaa777116af98bfca19071b746f694e8",
+   "native_symbol": "__ZN7OSArray16initWithCapacityEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad07874->reference 0xfffffff0077c41ac (__ZN7OSArray16initWithCapacityEj) by unique vtable match; native symbol __ZN7OSArray16initWithCapacityEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0794c",
+   "original_size": 736,
+   "original_sha256": "46d2e4ebdd3fbfc480bd2d6ad61e6aef3f5d6c6db26cdaebf308746da4ac7d09",
+   "native_symbol": "__ZN7OSArray14copyCollectionEP12OSDictionary",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0794c->reference 0xfffffff0077c3f10 (__ZN7OSArray14copyCollectionEP12OSDictionary) by unique vtable match; native symbol __ZN7OSArray14copyCollectionEP12OSDictionary is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad07c2c",
+   "original_size": 280,
+   "original_sha256": "81cef12f6df840d941a282e9fe280bcc68cdd526e1a66ecfa6f4e95678886a3f",
+   "native_symbol": "__ZN7OSArray10setOptionsEjjPv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad07c2c->reference 0xfffffff0077c3e08 (__ZN7OSArray10setOptionsEjjPv) by unique vtable match; native symbol __ZN7OSArray10setOptionsEjjPv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad07d44",
+   "original_size": 160,
+   "original_sha256": "4ec7c9759fd4998dc20e148118c233883f550df1572c9b8549a40d5ff40892a9",
+   "native_symbol": "__ZN7OSArray15flushCollectionEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad07d44->reference 0xfffffff0077c3d60 (__ZN7OSArray15flushCollectionEv) by unique vtable match; native symbol __ZN7OSArray15flushCollectionEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad07de4",
+   "original_size": 220,
+   "original_sha256": "b9cd5e96c2cb1348839e86d14a53c8891c4fb671e65d0aa10662850b67113a1e",
+   "native_symbol": "__ZN7OSArray14ensureCapacityEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad07de4->reference 0xfffffff0077c3c8c (__ZN7OSArray14ensureCapacityEj) by unique vtable match; native symbol __ZN7OSArray14ensureCapacityEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad07ec0",
+   "original_size": 28,
+   "original_sha256": "abe822fc5b8828726abd9342aa50ebeec7448f341d2a1855e058c83ef66b6178",
+   "native_symbol": "__ZN7OSArray20setCapacityIncrementEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad07ec0->reference 0xfffffff0077c3c70 (__ZN7OSArray20setCapacityIncrementEj) by unique vtable match; native symbol __ZN7OSArray20setCapacityIncrementEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad07edc",
+   "original_size": 12,
+   "original_sha256": "be8f2bb712fe5405d3e06b36561fe151f1172d46bcfdcb08af0bd4712ba81f8c",
+   "native_symbol": "__ZNK7OSArray20getCapacityIncrementEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad07edc->reference 0xfffffff0077c3c64 (__ZNK7OSArray20getCapacityIncrementEv) by unique vtable match; native symbol __ZNK7OSArray20getCapacityIncrementEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad07ee8",
+   "original_size": 12,
+   "original_sha256": "616e3b44557d7376926e8ebd973895cf8ac7fe13cc148d0c3862c5e546e300b7",
+   "native_symbol": "__ZNK7OSArray11getCapacityEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad07ee8->reference 0xfffffff0077c3c58 (__ZNK7OSArray11getCapacityEv) by unique vtable match; native symbol __ZNK7OSArray11getCapacityEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad07ef4",
+   "original_size": 12,
+   "original_sha256": "3b0d7006c59aef9e12cfa2b25bdcff70ae712cabcb26940d7687dac028541fa4",
+   "native_symbol": "__ZNK7OSArray8getCountEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad07ef4->reference 0xfffffff0077c3c4c (__ZNK7OSArray8getCountEv) by unique vtable match; native symbol __ZNK7OSArray8getCountEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad07f48",
+   "original_size": 16,
+   "original_sha256": "f7a1ce48eeb5d3d1634289f977b83f1c3b92cde86f83aa7590c4060baea2fc5c",
+   "native_symbol": "__ZNK7OSArray12initIteratorEPv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad07f48->reference 0xfffffff0077c3bf4 (__ZNK7OSArray12initIteratorEPv) by unique vtable match; native symbol __ZNK7OSArray12initIteratorEPv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad07f64",
+   "original_size": 360,
+   "original_sha256": "f733ab3b883816e4784788e2939667ccfbf8ff8ce58cc7d9dec65f0e49de9878",
+   "native_symbol": "__ZN7OSArray4freeEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad07f64->reference 0xfffffff0077c3ac4 (__ZN7OSArray4freeEv) by unique vtable match; native symbol __ZN7OSArray4freeEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad080cc",
+   "original_size": 168,
+   "original_sha256": "b3221a4e6dc1476457df4e0fa0991b777895d7d0660ca5cc2dacb82a6ee17e6d",
+   "native_symbol": "__ZNK7OSArray9isEqualToEPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad080cc->reference 0xfffffff0077c3a28 (__ZNK7OSArray9isEqualToEPK15OSMetaClassBase) by unique vtable match; native symbol __ZNK7OSArray9isEqualToEPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad08184",
+   "original_size": 316,
+   "original_sha256": "37eabdbb16b65ea409d6adc40c8f6d0ef7276ebd0909158089cae92c30ff587f",
+   "native_symbol": "__ZNK7OSArray9serializeEP11OSSerialize",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad08184->reference 0xfffffff0077c38e8 (__ZNK7OSArray9serializeEP11OSSerialize) by unique vtable match; native symbol __ZNK7OSArray9serializeEP11OSSerialize is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad09b28",
+   "original_size": 132,
+   "original_sha256": "37320ae998d9d2c340122f9ae97c18cf8d852018505f046844d0812eb43a5de7",
+   "native_symbol": "__ZN12OSCollection14copyCollectionEP12OSDictionary",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad09b28->reference 0xfffffff0077c5d94 (__ZN12OSCollection14copyCollectionEP12OSDictionary) by unique vtable match; native symbol __ZN12OSCollection14copyCollectionEP12OSDictionary is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad09bd0",
+   "original_size": 16,
+   "original_sha256": "45feb7861c3fba4c5da26f545e59294508a6c2b966c8d91b36f954c82fddd2cb",
+   "native_symbol": "__ZN12OSCollection4initEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad09bd0->reference 0xfffffff0077c5d44 (__ZN12OSCollection4initEv) by unique vtable match; native symbol __ZN12OSCollection4initEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0d0e4",
+   "original_size": 308,
+   "original_sha256": "b97bc8d90d7c57eaeebbf87512ddbbde2a87a14eca22945c0b2fd910041cde7d",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0d0e4->reference 0xfffffff0077ca610 (__ZNK12OSDictionary9isEqualToEPKS_) by unique vtable match; native symbol __ZNK12OSDictionary9isEqualToEPKS_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0d218",
+   "original_size": 560,
+   "original_sha256": "78d0f9ff3ddf1f39547df8a2cc993b241764289ccf8a88400b9cb70d12df64b5",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0d218->reference 0xfffffff0077ca3e8 (__ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection) by unique vtable match; native symbol __ZNK12OSDictionary9isEqualToEPKS_PK12OSCollection is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0d448",
+   "original_size": 156,
+   "original_sha256": "76ee9c7e69627b0a1aee09bffb97fe1d9a94cae1f38ed84fdbba3038a171331c",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPKc",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0d448->reference 0xfffffff0077ca34c (__ZNK12OSDictionary9getObjectEPKc) by unique vtable match; native symbol __ZNK12OSDictionary9getObjectEPKc is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0d4e4",
+   "original_size": 132,
+   "original_sha256": "7232d645c3471335ead581c3ebb38a54b6256679a9337f3fc6d55199da70810c",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSString",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0d4e4->reference 0xfffffff0077ca2c8 (__ZNK12OSDictionary9getObjectEPK8OSString) by unique vtable match; native symbol __ZNK12OSDictionary9getObjectEPK8OSString is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0d568",
+   "original_size": 192,
+   "original_sha256": "1aefa24d1b9efca7548272b5b73b707dbaeae043844b087fbefb9f81d8c36764",
+   "native_symbol": "__ZNK12OSDictionary9getObjectEPK8OSSymbol",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0d568->reference 0xfffffff0077ca218 (__ZNK12OSDictionary9getObjectEPK8OSSymbol) by unique vtable match; native symbol __ZNK12OSDictionary9getObjectEPK8OSSymbol is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0d628",
+   "original_size": 380,
+   "original_sha256": "6e121cc91d5c5b18032661e99d99494896f5b92fac431ffa6681afe405c7d6a8",
+   "native_symbol": "__ZN12OSDictionary5mergeEPKS_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0d628->reference 0xfffffff0077ca0a0 (__ZN12OSDictionary5mergeEPKS_) by unique vtable match; native symbol __ZN12OSDictionary5mergeEPKS_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0d7a4",
+   "original_size": 172,
+   "original_sha256": "97f7efb83493fc22fff42e5211018b2aa12bc08a00e187b940948c2f2b84680e",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPKc",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0d7a4->reference 0xfffffff0077c9ff8 (__ZN12OSDictionary12removeObjectEPKc) by unique vtable match; native symbol __ZN12OSDictionary12removeObjectEPKc is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0d850",
+   "original_size": 148,
+   "original_sha256": "e3a67bff07b1e2301483e9fac2584089fb72785ee34ed7140b0b9f86492adbf8",
+   "native_symbol": "__ZN12OSDictionary12removeObjectEPK8OSString",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0d850->reference 0xfffffff0077c9f68 (__ZN12OSDictionary12removeObjectEPK8OSString) by unique vtable match; native symbol __ZN12OSDictionary12removeObjectEPK8OSString is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0dbc0",
+   "original_size": 140,
+   "original_sha256": "41d1a7ea704bedb56acdc3aa7ca7d27b4fb6597ba1ae01af40abbed6f3160057",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0dbc0->reference 0xfffffff0077c9c40 (__ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase) by unique vtable match; native symbol __ZN12OSDictionary9setObjectEPKcPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0dc4c",
+   "original_size": 140,
+   "original_sha256": "06f4b7ac6912b1f3f114e94af59ed9c7d7d6d7d08ca2e2b04f864d07bac8ecaa",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0dc4c->reference 0xfffffff0077c9bb4 (__ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase) by unique vtable match; native symbol __ZN12OSDictionary9setObjectEPK8OSStringPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0dcd8",
+   "original_size": 12,
+   "original_sha256": "fc6f7c0c2557b2070883206fc4291d2d57d292153d374f211ba35b96c4fa8b16",
+   "native_symbol": "__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0dcd8->reference 0xfffffff0077c9ba8 (__ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase) by unique vtable match; native symbol __ZN12OSDictionary9setObjectEPK8OSSymbolPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0e10c",
+   "original_size": 572,
+   "original_sha256": "3f5cc07c393b250c5e2f1bb1b98503322a58e1ce01a0deda3c3fb426e6d73852",
+   "native_symbol": "__ZN12OSDictionary18initWithDictionaryEPKS_j",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0e10c->reference 0xfffffff0077c9978 (__ZN12OSDictionary18initWithDictionaryEPKS_j) by unique vtable match; native symbol __ZN12OSDictionary18initWithDictionaryEPKS_j is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0e564",
+   "original_size": 216,
+   "original_sha256": "578afbba6dadf375578f82b5a9e36b4021225bffb5f00fc178cb28ef0671a6f1",
+   "native_symbol": "__ZN12OSDictionary16initWithCapacityEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0e564->reference 0xfffffff0077c96bc (__ZN12OSDictionary16initWithCapacityEj) by unique vtable match; native symbol __ZN12OSDictionary16initWithCapacityEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0e63c",
+   "original_size": 960,
+   "original_sha256": "62caaf077025a0407af76415f31f0d889295e95353cef398d519e6e97d7c5ad6",
+   "native_symbol": "__ZN12OSDictionary14copyCollectionEPS_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0e63c->reference 0xfffffff0077c9368 (__ZN12OSDictionary14copyCollectionEPS_) by unique vtable match; native symbol __ZN12OSDictionary14copyCollectionEPS_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0e9fc",
+   "original_size": 380,
+   "original_sha256": "5de90cef73700bd352f17e99bd6b6bea79e656cc0ab0bbcc46355ccbad7ce613",
+   "native_symbol": "__ZN12OSDictionary10setOptionsEjjPv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0e9fc->reference 0xfffffff0077c920c (__ZN12OSDictionary10setOptionsEjjPv) by unique vtable match; native symbol __ZN12OSDictionary10setOptionsEjjPv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0eb78",
+   "original_size": 252,
+   "original_sha256": "cc85096996108d4b63b30b72e9c66d1158031c4736a3284c426273f3d6b426f9",
+   "native_symbol": "__ZN12OSDictionary15flushCollectionEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0eb78->reference 0xfffffff0077c911c (__ZN12OSDictionary15flushCollectionEv) by unique vtable match; native symbol __ZN12OSDictionary15flushCollectionEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0ec74",
+   "original_size": 220,
+   "original_sha256": "b07e961851da7203a619eb491b9a745b436dbe58de2d30990f5cb16acaa1f3a2",
+   "native_symbol": "__ZN12OSDictionary14ensureCapacityEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0ec74->reference 0xfffffff0077c9048 (__ZN12OSDictionary14ensureCapacityEj) by unique vtable match; native symbol __ZN12OSDictionary14ensureCapacityEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0ed50",
+   "original_size": 28,
+   "original_sha256": "abe822fc5b8828726abd9342aa50ebeec7448f341d2a1855e058c83ef66b6178",
+   "native_symbol": "__ZN12OSDictionary20setCapacityIncrementEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0ed50->reference 0xfffffff0077c902c (__ZN12OSDictionary20setCapacityIncrementEj) by unique vtable match; native symbol __ZN12OSDictionary20setCapacityIncrementEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0ed6c",
+   "original_size": 12,
+   "original_sha256": "be8f2bb712fe5405d3e06b36561fe151f1172d46bcfdcb08af0bd4712ba81f8c",
+   "native_symbol": "__ZNK12OSDictionary20getCapacityIncrementEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0ed6c->reference 0xfffffff0077c9020 (__ZNK12OSDictionary20getCapacityIncrementEv) by unique vtable match; native symbol __ZNK12OSDictionary20getCapacityIncrementEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0ed78",
+   "original_size": 12,
+   "original_sha256": "616e3b44557d7376926e8ebd973895cf8ac7fe13cc148d0c3862c5e546e300b7",
+   "native_symbol": "__ZNK12OSDictionary11getCapacityEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0ed78->reference 0xfffffff0077c9014 (__ZNK12OSDictionary11getCapacityEv) by unique vtable match; native symbol __ZNK12OSDictionary11getCapacityEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0ed84",
+   "original_size": 12,
+   "original_sha256": "3b0d7006c59aef9e12cfa2b25bdcff70ae712cabcb26940d7687dac028541fa4",
+   "native_symbol": "__ZNK12OSDictionary8getCountEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0ed84->reference 0xfffffff0077c9008 (__ZNK12OSDictionary8getCountEv) by unique vtable match; native symbol __ZNK12OSDictionary8getCountEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0eddc",
+   "original_size": 16,
+   "original_sha256": "f7a1ce48eeb5d3d1634289f977b83f1c3b92cde86f83aa7590c4060baea2fc5c",
+   "native_symbol": "__ZNK12OSDictionary12initIteratorEPv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0eddc->reference 0xfffffff0077c8fac (__ZNK12OSDictionary12initIteratorEPv) by unique vtable match; native symbol __ZNK12OSDictionary12initIteratorEPv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0edf8",
+   "original_size": 228,
+   "original_sha256": "60d5f4b1bf0d32a07ccd0d2e7af2fe93a3396ea166d4ae84b1da2c8c22757d54",
+   "native_symbol": "__ZN12OSDictionary4freeEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0edf8->reference 0xfffffff0077c8ef8 (__ZN12OSDictionary4freeEv) by unique vtable match; native symbol __ZN12OSDictionary4freeEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad0eedc",
+   "original_size": 168,
+   "original_sha256": "2aa67ce859f23007a5dcc8385fdcd83a9271fd89a08e015e590aa2b18d32dfff",
+   "native_symbol": "__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad0eedc->reference 0xfffffff0077c8e5c (__ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase) by unique vtable match; native symbol __ZNK12OSDictionary9isEqualToEPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad39804",
+   "original_size": 256,
+   "original_sha256": "ae15ecf4879e2854071c193cd4da5f66926ed30e78ed058568753507e384277e",
+   "native_symbol": "__ZNK12OSOrderedSet9isEqualToEPKS_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad39804->reference 0xfffffff0077f4870 (__ZNK12OSOrderedSet9isEqualToEPKS_) by unique vtable match; native symbol __ZNK12OSOrderedSet9isEqualToEPKS_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad39904",
+   "original_size": 12,
+   "original_sha256": "dc8e9afd348a80d12cda8cb1dc37d30bf8b0bf7740d5400715a80970442261a7",
+   "native_symbol": "__ZN12OSOrderedSet14getOrderingRefEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad39904->reference 0xfffffff0077f4864 (__ZN12OSOrderedSet14getOrderingRefEv) by unique vtable match; native symbol __ZN12OSOrderedSet14getOrderingRefEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad39934",
+   "original_size": 412,
+   "original_sha256": "5dfd0c48acc4a1c76f2599618ea49e8e3565ce72c0968013e80beef5a7add25f",
+   "native_symbol": "__ZN12OSOrderedSet9setObjectEjPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad39934->reference 0xfffffff0077f46a0 (__ZN12OSOrderedSet9setObjectEjPK15OSMetaClassBase) by unique vtable match; native symbol __ZN12OSOrderedSet9setObjectEjPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad39b74",
+   "original_size": 64,
+   "original_sha256": "75ce11c1fff5c1495ac7b2182f388526ffdb7bfef56ea33de7c352a53e8c958e",
+   "native_symbol": "__ZNK12OSOrderedSet14containsObjectEPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad39b74->reference 0xfffffff0077f45c8 (__ZNK12OSOrderedSet14containsObjectEPK15OSMetaClassBase) by unique vtable match; native symbol __ZNK12OSOrderedSet14containsObjectEPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad39cd0",
+   "original_size": 60,
+   "original_sha256": "bb2b066d5f6a7db29d9a38de32f1b49c054e8c7b2438e7787c425b84ed703746",
+   "native_symbol": "__ZN12OSOrderedSet13setLastObjectEPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad39cd0->reference 0xfffffff0077f447c (__ZN12OSOrderedSet13setLastObjectEPK15OSMetaClassBase) by unique vtable match; native symbol __ZN12OSOrderedSet13setLastObjectEPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad39d0c",
+   "original_size": 60,
+   "original_sha256": "3fbdb5fc4ac4afe2ddb9ebe1747065bbceb26ee0458a123d3f3bd528faf83a4f",
+   "native_symbol": "__ZN12OSOrderedSet14setFirstObjectEPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad39d0c->reference 0xfffffff0077f444c (__ZN12OSOrderedSet14setFirstObjectEPK15OSMetaClassBase) by unique vtable match; native symbol __ZN12OSOrderedSet14setFirstObjectEPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad39d48",
+   "original_size": 184,
+   "original_sha256": "313dd00e8206fdf17622df9b26b82bcb1d90986a94ccfacfd12c3b3bf2b8c18d",
+   "native_symbol": "__ZN12OSOrderedSet9setObjectEPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad39d48->reference 0xfffffff0077f43a4 (__ZN12OSOrderedSet9setObjectEPK15OSMetaClassBase) by unique vtable match; native symbol __ZN12OSOrderedSet9setObjectEPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad39e00",
+   "original_size": 176,
+   "original_sha256": "7901b69a1f331a4a4c54d184b21b1fb4180c38324b67160107872349e4f6a95d",
+   "native_symbol": "__ZN12OSOrderedSet16initWithCapacityEjPFiPK15OSMetaClassBaseS2_PvES3_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad39e00->reference 0xfffffff0077f42f4 (__ZN12OSOrderedSet16initWithCapacityEjPFiPK15OSMetaClassBaseS2_PvES3_) by unique vtable match; native symbol __ZN12OSOrderedSet16initWithCapacityEjPFiPK15OSMetaClassBaseS2_PvES3_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad39eb0",
+   "original_size": 700,
+   "original_sha256": "d6e7692aee43bde71d067877fb5000cce5bd1ffddfd52353f173ff05fb126794",
+   "native_symbol": "__ZN12OSOrderedSet14copyCollectionEP12OSDictionary",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad39eb0->reference 0xfffffff0077f4078 (__ZN12OSOrderedSet14copyCollectionEP12OSDictionary) by unique vtable match; native symbol __ZN12OSOrderedSet14copyCollectionEP12OSDictionary is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3a16c",
+   "original_size": 252,
+   "original_sha256": "3deacb8c2f94632ce27731658fe5d910058ef6ff0fbc101fc3c6b2cb137607b2",
+   "native_symbol": "__ZN12OSOrderedSet10setOptionsEjjPv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3a16c->reference 0xfffffff0077f3f88 (__ZN12OSOrderedSet10setOptionsEjjPv) by unique vtable match; native symbol __ZN12OSOrderedSet10setOptionsEjjPv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3a268",
+   "original_size": 144,
+   "original_sha256": "2aa3a6e1f8edb5d35330971b8411d3fe00ece7fcbc419db471fd16262e2b26cc",
+   "native_symbol": "__ZN12OSOrderedSet15flushCollectionEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3a268->reference 0xfffffff0077f3efc (__ZN12OSOrderedSet15flushCollectionEv) by unique vtable match; native symbol __ZN12OSOrderedSet15flushCollectionEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3a428",
+   "original_size": 16,
+   "original_sha256": "f7a1ce48eeb5d3d1634289f977b83f1c3b92cde86f83aa7590c4060baea2fc5c",
+   "native_symbol": "__ZNK12OSOrderedSet12initIteratorEPv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3a428->reference 0xfffffff0077f3dbc (__ZNK12OSOrderedSet12initIteratorEPv) by unique vtable match; native symbol __ZNK12OSOrderedSet12initIteratorEPv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3a444",
+   "original_size": 204,
+   "original_sha256": "c54ce8f66d45704040caa799f197daed51dde2f09aecfb1cc55a68b635162b59",
+   "native_symbol": "__ZN12OSOrderedSet4freeEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3a444->reference 0xfffffff0077f3d20 (__ZN12OSOrderedSet4freeEv) by unique vtable match; native symbol __ZN12OSOrderedSet4freeEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3a510",
+   "original_size": 168,
+   "original_sha256": "635a3013f6d47a86d42b90a675eedde8e4e6d763cd46ad7aa56a4edf79da106d",
+   "native_symbol": "__ZNK12OSOrderedSet9isEqualToEPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3a510->reference 0xfffffff0077f3c84 (__ZNK12OSOrderedSet9isEqualToEPK15OSMetaClassBase) by unique vtable match; native symbol __ZNK12OSOrderedSet9isEqualToEPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3daac",
+   "original_size": 356,
+   "original_sha256": "c436375c7de0a4ca10e5a6afc342a42e4cd81155bacc33b1ab3323d77013e07f",
+   "native_symbol": "__ZNK5OSSet9isEqualToEPKS_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3daac->reference 0xfffffff0077f8434 (__ZNK5OSSet9isEqualToEPKS_) by unique vtable match; native symbol __ZNK5OSSet9isEqualToEPKS_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3dc10",
+   "original_size": 60,
+   "original_sha256": "18d7262e322469c6a88df51adb72a7337b91a2ea02fb1e9c22fd94387af07019",
+   "native_symbol": "__ZNK5OSSet12getAnyObjectEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3dc10->reference 0xfffffff0077f8404 (__ZNK5OSSet12getAnyObjectEv) by unique vtable match; native symbol __ZNK5OSSet12getAnyObjectEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3dcc0",
+   "original_size": 64,
+   "original_sha256": "b384791198d6664bd90e1bdde0e4dd6f676e824395f2faf8751af5bc56abe162",
+   "native_symbol": "__ZNK5OSSet14containsObjectEPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3dcc0->reference 0xfffffff0077f835c (__ZNK5OSSet14containsObjectEPK15OSMetaClassBase) by unique vtable match; native symbol __ZNK5OSSet14containsObjectEPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3dd00",
+   "original_size": 236,
+   "original_sha256": "1e2c684d7b631cb327ee08b12df52ab8b506e661e0380511f5a264037c61928d",
+   "native_symbol": "__ZN5OSSet12removeObjectEPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3dd00->reference 0xfffffff0077f827c (__ZN5OSSet12removeObjectEPK15OSMetaClassBase) by unique vtable match; native symbol __ZN5OSSet12removeObjectEPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3ddec",
+   "original_size": 48,
+   "original_sha256": "f5d43742b4b412046de0f11fbcc50b36de6df7b820bd9a116bd9f9788249e52b",
+   "native_symbol": "__ZN5OSSet5mergeEPKS_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3ddec->reference 0xfffffff0077f8250 (__ZN5OSSet5mergeEPKS_) by unique vtable match; native symbol __ZN5OSSet5mergeEPKS_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3de1c",
+   "original_size": 272,
+   "original_sha256": "b069ebf637a73bc1b8d85a3397bd720dc33e52178cc8958ca0244c2a0f889761",
+   "native_symbol": "__ZN5OSSet5mergeEPK7OSArray",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3de1c->reference 0xfffffff0077f8140 (__ZN5OSSet5mergeEPK7OSArray) by unique vtable match; native symbol __ZN5OSSet5mergeEPK7OSArray is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3df2c",
+   "original_size": 148,
+   "original_sha256": "e9f02aeafcf60c7912d67ad1f48bb614fcbbed1ca47f029b045f953583947585",
+   "native_symbol": "__ZN5OSSet9setObjectEPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3df2c->reference 0xfffffff0077f80b0 (__ZN5OSSet9setObjectEPK15OSMetaClassBase) by unique vtable match; native symbol __ZN5OSSet9setObjectEPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3dfc0",
+   "original_size": 48,
+   "original_sha256": "5999a6b8845e9977ec5b7745943dc3aba0a00a74da69092a654a83d0b73cd32d",
+   "native_symbol": "__ZN5OSSet11initWithSetEPKS_j",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3dfc0->reference 0xfffffff0077f8084 (__ZN5OSSet11initWithSetEPKS_j) by unique vtable match; native symbol __ZN5OSSet11initWithSetEPKS_j is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3dff0",
+   "original_size": 100,
+   "original_sha256": "d82b9924e442ed4723412453420b496ca5eb3582cdc8c7c1aa0c9246b3207f10",
+   "native_symbol": "__ZN5OSSet13initWithArrayEPK7OSArrayj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3dff0->reference 0xfffffff0077f8020 (__ZN5OSSet13initWithArrayEPK7OSArrayj) by unique vtable match; native symbol __ZN5OSSet13initWithArrayEPK7OSArrayj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3e138",
+   "original_size": 216,
+   "original_sha256": "3f76d0627ea2eb04cd2159396811429c3da1c525b6aafcf2b3140b1669a6f12e",
+   "native_symbol": "__ZN5OSSet16initWithCapacityEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3e138->reference 0xfffffff0077f7e60 (__ZN5OSSet16initWithCapacityEj) by unique vtable match; native symbol __ZN5OSSet16initWithCapacityEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3e210",
+   "original_size": 724,
+   "original_sha256": "6dc578b79b449432e80a50e8806cb40d0838c3dfaa0b2bd4cb5d6886d1ce39c5",
+   "native_symbol": "__ZN5OSSet14copyCollectionEP12OSDictionary",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3e210->reference 0xfffffff0077f7bc8 (__ZN5OSSet14copyCollectionEP12OSDictionary) by unique vtable match; native symbol __ZN5OSSet14copyCollectionEP12OSDictionary is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3e4e4",
+   "original_size": 104,
+   "original_sha256": "32db7380465dfdb8ee3c0fc9e7aae1824588062b8041b6903871f004928ab99a",
+   "native_symbol": "__ZN5OSSet10setOptionsEjjPv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3e4e4->reference 0xfffffff0077f7b4c (__ZN5OSSet10setOptionsEjjPv) by unique vtable match; native symbol __ZN5OSSet10setOptionsEjjPv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3e54c",
+   "original_size": 80,
+   "original_sha256": "8e98b74fc6fd7eae344a4e241d2acfb0a1793510abfb57005cc4e131c3a5b034",
+   "native_symbol": "__ZN5OSSet15flushCollectionEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3e54c->reference 0xfffffff0077f7b00 (__ZN5OSSet15flushCollectionEv) by unique vtable match; native symbol __ZN5OSSet15flushCollectionEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3e59c",
+   "original_size": 48,
+   "original_sha256": "ab1508701952579b0591aabc8029349572bf897be64f88b686b0471333ece1f9",
+   "native_symbol": "__ZN5OSSet14ensureCapacityEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3e59c->reference 0xfffffff0077f7ad4 (__ZN5OSSet14ensureCapacityEj) by unique vtable match; native symbol __ZN5OSSet14ensureCapacityEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3e5cc",
+   "original_size": 48,
+   "original_sha256": "524fb57d0a185eb677f14ca6cd060c7d7a4cdbe645cd9ddeccc12c1eb3adf69a",
+   "native_symbol": "__ZN5OSSet20setCapacityIncrementEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3e5cc->reference 0xfffffff0077f7aa8 (__ZN5OSSet20setCapacityIncrementEj) by unique vtable match; native symbol __ZN5OSSet20setCapacityIncrementEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3e62c",
+   "original_size": 120,
+   "original_sha256": "63d7b7124d77e4c85c6ebb2bd098617a3e7e66ea2e1c223b24ccee3b09801165",
+   "native_symbol": "__ZNK5OSSet24getNextObjectForIteratorEPvPP8OSObject",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3e62c->reference 0xfffffff0077f7a00 (__ZNK5OSSet24getNextObjectForIteratorEPvPP8OSObject) by unique vtable match; native symbol __ZNK5OSSet24getNextObjectForIteratorEPvPP8OSObject is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3e6a4",
+   "original_size": 16,
+   "original_sha256": "f7a1ce48eeb5d3d1634289f977b83f1c3b92cde86f83aa7590c4060baea2fc5c",
+   "native_symbol": "__ZNK5OSSet12initIteratorEPv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3e6a4->reference 0xfffffff0077f79f0 (__ZNK5OSSet12initIteratorEPv) by unique vtable match; native symbol __ZNK5OSSet12initIteratorEPv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3e6c0",
+   "original_size": 136,
+   "original_sha256": "efcdf3b8377f305883d33d803217a6113c21a9de77f345a01dd5147af384324e",
+   "native_symbol": "__ZN5OSSet4freeEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3e6c0->reference 0xfffffff0077f799c (__ZN5OSSet4freeEv) by unique vtable match; native symbol __ZN5OSSet4freeEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3e748",
+   "original_size": 168,
+   "original_sha256": "4dae46d32a7ff543929e22b307fa8511f8b9f2796a907930392c011993b9de04",
+   "native_symbol": "__ZNK5OSSet9isEqualToEPK15OSMetaClassBase",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3e748->reference 0xfffffff0077f7900 (__ZNK5OSSet9isEqualToEPK15OSMetaClassBase) by unique vtable match; native symbol __ZNK5OSSet9isEqualToEPK15OSMetaClassBase is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ad3e800",
+   "original_size": 344,
+   "original_sha256": "92503d891a5fa4cbdedf9480a22d2093a0d12dbe9d262659a5aa883457df7bfc",
+   "native_symbol": "__ZNK5OSSet9serializeEP11OSSerialize",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ad3e800->reference 0xfffffff0077f779c (__ZNK5OSSet9serializeEP11OSSerialize) by unique vtable match; native symbol __ZNK5OSSet9serializeEP11OSSerialize is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adc9f94",
+   "original_size": 236,
+   "original_sha256": "7efceefb5dc1d18a8fb4dfbd87eb057f0e1e14efe66b9a3f677fd08c7ab19b15",
+   "native_symbol": "__ZN22IOInterruptEventSource24disableInterruptOccurredEPvP9IOServicei",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adc9f94->reference 0xfffffff00787c3b4 (__ZN22IOInterruptEventSource24disableInterruptOccurredEPvP9IOServicei) by unique vtable match; native symbol __ZN22IOInterruptEventSource24disableInterruptOccurredEPvP9IOServicei is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adca080",
+   "original_size": 164,
+   "original_sha256": "ab9e34af368ec6886b0c3b07346187914eede46c370fae84fc8314875c176805",
+   "native_symbol": "__ZN22IOInterruptEventSource23normalInterruptOccurredEPvP9IOServicei",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adca080->reference 0xfffffff00787c310 (__ZN22IOInterruptEventSource23normalInterruptOccurredEPvP9IOServicei) by unique vtable match; native symbol __ZN22IOInterruptEventSource23normalInterruptOccurredEPvP9IOServicei is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adca194",
+   "original_size": 360,
+   "original_sha256": "a56ddded828ff63bc345a753cafcf57fabd54e2b7d401d270d1e568d2f7ca0ce",
+   "native_symbol": "__ZN22IOInterruptEventSource4initEP8OSObjectPFvS1_PS_iEP9IOServicei",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adca194->reference 0xfffffff00787c170 (__ZN22IOInterruptEventSource4initEP8OSObjectPFvS1_PS_iEP9IOServicei) by unique vtable match; native symbol __ZN22IOInterruptEventSource4initEP8OSObjectPFvS1_PS_iEP9IOServicei is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcb4a4",
+   "original_size": 188,
+   "original_sha256": "867e4bcbb2220cbf2dfb70c23087ba28eff0cba638e0e38fbc82b2157e4dc06b",
+   "native_symbol": "__ZN13IOCommandGate12commandSleepEPvyj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcb4a4->reference 0xfffffff00787d634 (__ZN13IOCommandGate12commandSleepEPvyj) by unique vtable match; native symbol __ZN13IOCommandGate12commandSleepEPvyj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcb560",
+   "original_size": 48,
+   "original_sha256": "5e9145707080690ccdb14890a8049a31621db020ee8b6e8c2903ade11dfaf03d",
+   "native_symbol": "__ZN13IOCommandGate13commandWakeupEPvb",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcb560->reference 0xfffffff00787d608 (__ZN13IOCommandGate13commandWakeupEPvb) by unique vtable match; native symbol __ZN13IOCommandGate13commandWakeupEPvb is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcb590",
+   "original_size": 172,
+   "original_sha256": "44d7a86a4641ea8291265ae4d0a40cdc6a4d9ff362023eea8ba17aaa4b261c4c",
+   "native_symbol": "__ZN13IOCommandGate12commandSleepEPvj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcb590->reference 0xfffffff00787d560 (__ZN13IOCommandGate12commandSleepEPvj) by unique vtable match; native symbol __ZN13IOCommandGate12commandSleepEPvj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcb63c",
+   "original_size": 268,
+   "original_sha256": "a0a3a245dbd80d06fd36b69cc4c2955ba4f7e3bfb0d8664b060ceb101caaf010",
+   "native_symbol": "__ZN13IOCommandGate13attemptActionEPFiP8OSObjectPvS2_S2_S2_ES2_S2_S2_S2_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcb63c->reference 0xfffffff00787d454 (__ZN13IOCommandGate13attemptActionEPFiP8OSObjectPvS2_S2_S2_ES2_S2_S2_S2_) by unique vtable match; native symbol __ZN13IOCommandGate13attemptActionEPFiP8OSObjectPvS2_S2_S2_ES2_S2_S2_S2_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcb748",
+   "original_size": 96,
+   "original_sha256": "bb538faf34dc611d4eb031119c022618136cd75cc0a32d9f9772cc3da0e19272",
+   "native_symbol": "__ZN13IOCommandGate14attemptCommandEPvS0_S0_S0_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcb748->reference 0xfffffff00787d3e0 (__ZN13IOCommandGate14attemptCommandEPvS0_S0_S0_) by unique vtable match; native symbol __ZN13IOCommandGate14attemptCommandEPvS0_S0_S0_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcb7a8",
+   "original_size": 544,
+   "original_sha256": "317c621e6b6c1543f4f6dafec5cc296aba5e8678b0b0c9f2d4fb3cd803141f28",
+   "native_symbol": "__ZN13IOCommandGate9runActionEPFiP8OSObjectPvS2_S2_S2_ES2_S2_S2_S2_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcb7a8->reference 0xfffffff00787d1d8 (__ZN13IOCommandGate9runActionEPFiP8OSObjectPvS2_S2_S2_ES2_S2_S2_S2_) by unique vtable match; native symbol __ZN13IOCommandGate9runActionEPFiP8OSObjectPvS2_S2_S2_ES2_S2_S2_S2_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcb9c8",
+   "original_size": 96,
+   "original_sha256": "0f6f729191e315f0f2b7dc1e2238faf863017bfadf361d44271345050e94538a",
+   "native_symbol": "__ZN13IOCommandGate10runCommandEPvS0_S0_S0_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcb9c8->reference 0xfffffff00787d164 (__ZN13IOCommandGate10runCommandEPvS0_S0_S0_) by unique vtable match; native symbol __ZN13IOCommandGate10runCommandEPvS0_S0_S0_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcba28",
+   "original_size": 176,
+   "original_sha256": "e8b2ca2feb2cd39c7b0fd04ebeec1d2b624f4aae12752448a1f91cbde3701437",
+   "native_symbol": "__ZN13IOCommandGate4initEP8OSObjectPFiS1_PvS2_S2_S2_E",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcba28->reference 0xfffffff00787d128 (__ZN13IOCommandGate4initEP8OSObjectPFiS1_PvS2_S2_S2_E) by unique vtable match; native symbol __ZN13IOCommandGate4initEP8OSObjectPFiS1_PvS2_S2_S2_E is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcbb30",
+   "original_size": 204,
+   "original_sha256": "d878336857264b23ebaf3df0c03e539a8cf3e960a07994d9e0d2cfebb8d18022",
+   "native_symbol": "__ZN13IOCommandGate6enableEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcbb30->reference 0xfffffff00787d024 (__ZN13IOCommandGate6enableEv) by unique vtable match; native symbol __ZN13IOCommandGate6enableEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcbbfc",
+   "original_size": 480,
+   "original_sha256": "1c9fb7898ec92680d03e2a9fc5f58a5aa570ffb52ebfdea5bec303b6b3932e79",
+   "native_symbol": "__ZN13IOCommandGate11setWorkLoopEP10IOWorkLoop",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcbbfc->reference 0xfffffff00787ce9c (__ZN13IOCommandGate11setWorkLoopEP10IOWorkLoop) by unique vtable match; native symbol __ZN13IOCommandGate11setWorkLoopEP10IOWorkLoop is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcd044",
+   "original_size": 164,
+   "original_sha256": "828be883a759b4492c363bad705a3d20b187217ee21eaf3e66356317495f7e75",
+   "native_symbol": "__ZN13IOCommandPool18gatedReturnCommandEP9IOCommand",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcd044->reference 0xfffffff00787e870 (__ZN13IOCommandPool18gatedReturnCommandEP9IOCommand) by unique vtable match; native symbol __ZN13IOCommandPool18gatedReturnCommandEP9IOCommand is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcd0e8",
+   "original_size": 236,
+   "original_sha256": "420f5293c71bc7235b44c04d4542933420b2cae84fd19f0e0baa4eadbd1fa41c",
+   "native_symbol": "__ZN13IOCommandPool15gatedGetCommandEPP9IOCommandb",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcd0e8->reference 0xfffffff00787e784 (__ZN13IOCommandPool15gatedGetCommandEPP9IOCommandb) by unique vtable match; native symbol __ZN13IOCommandPool15gatedGetCommandEPP9IOCommandb is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcd1d4",
+   "original_size": 136,
+   "original_sha256": "a9b51be8851f996cb7b3971f5161ab3558e1c046e03c189111baf61959cbc7c3",
+   "native_symbol": "__ZN13IOCommandPool13returnCommandEP9IOCommand",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcd1d4->reference 0xfffffff00787e71c (__ZN13IOCommandPool13returnCommandEP9IOCommand) by unique vtable match; native symbol __ZN13IOCommandPool13returnCommandEP9IOCommand is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcd288",
+   "original_size": 168,
+   "original_sha256": "7b4e06119fa5f979bc96a2c59003e638b88fcf78307bb6af646ad04ed5d56998",
+   "native_symbol": "__ZN13IOCommandPool10getCommandEb",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcd288->reference 0xfffffff00787e690 (__ZN13IOCommandPool10getCommandEb) by unique vtable match; native symbol __ZN13IOCommandPool10getCommandEb is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcd35c",
+   "original_size": 48,
+   "original_sha256": "6646debed527da6364e40d6975ee6c18ea058da908de163458789907dd31711e",
+   "native_symbol": "__ZN13IOCommandPool4initEP9IOServiceP10IOWorkLoopj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcd35c->reference 0xfffffff00787e664 (__ZN13IOCommandPool4initEP9IOServiceP10IOWorkLoopj) by unique vtable match; native symbol __ZN13IOCommandPool4initEP9IOServiceP10IOWorkLoopj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adcd38c",
+   "original_size": 272,
+   "original_sha256": "85f4d7359dc8eae7bbce14985e6a11140ce62a40628e9ca6380decaf2f077af5",
+   "native_symbol": "__ZN13IOCommandPool16initWithWorkLoopEP10IOWorkLoop",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adcd38c->reference 0xfffffff00787e54c (__ZN13IOCommandPool16initWithWorkLoopEP10IOWorkLoop) by unique vtable match; native symbol __ZN13IOCommandPool16initWithWorkLoopEP10IOWorkLoop is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add036c",
+   "original_size": 112,
+   "original_sha256": "12f7661369e6d6e93dace69ed2a3b8604ae9634f3304f2d7de92dfbae7d8c2dc",
+   "native_symbol": "__ZN18IOTimerEventSource10setTimeoutEjyy",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add036c->reference 0xfffffff007881498 (__ZN18IOTimerEventSource10setTimeoutEjyy) by unique vtable match; native symbol __ZN18IOTimerEventSource10setTimeoutEjyy is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add03dc",
+   "original_size": 60,
+   "original_sha256": "adbc2b2b05cdca72c77a1726db9935dc7204cd531cac32728a944bff074e3f9a",
+   "native_symbol": "__ZN18IOTimerEventSource4initEjP8OSObjectPFvS1_PS_E",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add03dc->reference 0xfffffff007881460 (__ZN18IOTimerEventSource4initEjP8OSObjectPFvS1_PS_E) by unique vtable match; native symbol __ZN18IOTimerEventSource4initEjP8OSObjectPFvS1_PS_E is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add0418",
+   "original_size": 196,
+   "original_sha256": "53babcfeb6c7acb596fa0a652e97e6d1c53e6f3a24ebd918fcfee28369f3573b",
+   "native_symbol": "__ZN18IOTimerEventSource13cancelTimeoutEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add0418->reference 0xfffffff0078813a4 (__ZN18IOTimerEventSource13cancelTimeoutEv) by unique vtable match; native symbol __ZN18IOTimerEventSource13cancelTimeoutEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add04dc",
+   "original_size": 64,
+   "original_sha256": "c3147f8bee60620c01712932ed8f46c4f92f8fe1a33e5ec3829a5a175ec9c03c",
+   "native_symbol": "__ZN18IOTimerEventSource10wakeAtTimeEy",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add04dc->reference 0xfffffff007881370 (__ZN18IOTimerEventSource10wakeAtTimeEy) by unique vtable match; native symbol __ZN18IOTimerEventSource10wakeAtTimeEy is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add051c",
+   "original_size": 132,
+   "original_sha256": "651e8126f118af87635005c4a5f2615e0aa6c13693fd544c05ef8456cb11bfc7",
+   "native_symbol": "__ZN18IOTimerEventSource10wakeAtTimeEjj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add051c->reference 0xfffffff0078812f8 (__ZN18IOTimerEventSource10wakeAtTimeEjj) by unique vtable match; native symbol __ZN18IOTimerEventSource10wakeAtTimeEjj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add05a0",
+   "original_size": 56,
+   "original_sha256": "e9c04721207033d21e8e5481594fba9a0d74716f0441749d5be5de68ddee73fd",
+   "native_symbol": "__ZN18IOTimerEventSource12wakeAtTimeUSEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add05a0->reference 0xfffffff0078812cc (__ZN18IOTimerEventSource12wakeAtTimeUSEj) by unique vtable match; native symbol __ZN18IOTimerEventSource12wakeAtTimeUSEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add05d8",
+   "original_size": 60,
+   "original_sha256": "2dd3deabfccf163fdf5f9b5a2e2db02aa8e5eaa3b16eb03a45f1e2a74ae7c837",
+   "native_symbol": "__ZN18IOTimerEventSource12wakeAtTimeMSEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add05d8->reference 0xfffffff00788129c (__ZN18IOTimerEventSource12wakeAtTimeMSEj) by unique vtable match; native symbol __ZN18IOTimerEventSource12wakeAtTimeMSEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add0614",
+   "original_size": 60,
+   "original_sha256": "43c39d3e226a581aa9beb9b0ac6836c107f75bdb9a3be38cffe3079ea14ec4db",
+   "native_symbol": "__ZN18IOTimerEventSource15wakeAtTimeTicksEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add0614->reference 0xfffffff00788126c (__ZN18IOTimerEventSource15wakeAtTimeTicksEj) by unique vtable match; native symbol __ZN18IOTimerEventSource15wakeAtTimeTicksEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add0650",
+   "original_size": 100,
+   "original_sha256": "935b976409307c9aac93b18a3fc20e8ce56f007d4fa94439a991faad63595429",
+   "native_symbol": "__ZN18IOTimerEventSource10setTimeoutEy",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add0650->reference 0xfffffff007881214 (__ZN18IOTimerEventSource10setTimeoutEy) by unique vtable match; native symbol __ZN18IOTimerEventSource10setTimeoutEy is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add06b4",
+   "original_size": 180,
+   "original_sha256": "5eecfe63962a88b9ac26b8917a1d4908b9d8edab3c4ab02ca48a4fc386ec83d4",
+   "native_symbol": "__ZN18IOTimerEventSource10setTimeoutEjj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add06b4->reference 0xfffffff007881170 (__ZN18IOTimerEventSource10setTimeoutEjj) by unique vtable match; native symbol __ZN18IOTimerEventSource10setTimeoutEjj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add0768",
+   "original_size": 56,
+   "original_sha256": "2d61501609edb878634ddc8c804e6cf996cfa80427a0330e1673ff14d5df421d",
+   "native_symbol": "__ZN18IOTimerEventSource12setTimeoutUSEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add0768->reference 0xfffffff007881144 (__ZN18IOTimerEventSource12setTimeoutUSEj) by unique vtable match; native symbol __ZN18IOTimerEventSource12setTimeoutUSEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add07a0",
+   "original_size": 60,
+   "original_sha256": "5d159e6083368dbd52eb99ec4f0c8d141c126b9b41fb1fa3462dcfeaab378e5e",
+   "native_symbol": "__ZN18IOTimerEventSource12setTimeoutMSEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add07a0->reference 0xfffffff007881114 (__ZN18IOTimerEventSource12setTimeoutMSEj) by unique vtable match; native symbol __ZN18IOTimerEventSource12setTimeoutMSEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add07dc",
+   "original_size": 60,
+   "original_sha256": "f0fced360754b35a5e62bf712bd99cb2f298610d61789d2d80c1cf5c5ea0866d",
+   "native_symbol": "__ZN18IOTimerEventSource15setTimeoutTicksEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add07dc->reference 0xfffffff0078810e4 (__ZN18IOTimerEventSource15setTimeoutTicksEj) by unique vtable match; native symbol __ZN18IOTimerEventSource15setTimeoutTicksEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add0818",
+   "original_size": 216,
+   "original_sha256": "18e59915778b1e01ae6648cb48e8af38445eb05847ed5d58d8906c97ba6e080f",
+   "native_symbol": "__ZN18IOTimerEventSource4initEP8OSObjectPFvS1_PS_E",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add0818->reference 0xfffffff007881058 (__ZN18IOTimerEventSource4initEP8OSObjectPFvS1_PS_E) by unique vtable match; native symbol __ZN18IOTimerEventSource4initEP8OSObjectPFvS1_PS_E is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add0c44",
+   "original_size": 196,
+   "original_sha256": "1dbd0cd4a856dcb8fe6c73e40eb73872d67c74d4da1866260f178afd5435d7d9",
+   "native_symbol": "__ZN18IOTimerEventSource7disableEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add0c44->reference 0xfffffff007880e18 (__ZN18IOTimerEventSource7disableEv) by unique vtable match; native symbol __ZN18IOTimerEventSource7disableEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add0d08",
+   "original_size": 128,
+   "original_sha256": "0274843d80d716fb2adfd25f46ab981d479be84cb37c569f33f4863b1ec26b45",
+   "native_symbol": "__ZN18IOTimerEventSource6enableEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add0d08->reference 0xfffffff007880db0 (__ZN18IOTimerEventSource6enableEv) by unique vtable match; native symbol __ZN18IOTimerEventSource6enableEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add0d88",
+   "original_size": 160,
+   "original_sha256": "b5bd5cc51dc45c4b6f6df0b6184674a88a225eacfd9e33591b640e9b80b22f3c",
+   "native_symbol": "__ZN18IOTimerEventSource11setWorkLoopEP10IOWorkLoop",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add0d88->reference 0xfffffff007880d38 (__ZN18IOTimerEventSource11setWorkLoopEP10IOWorkLoop) by unique vtable match; native symbol __ZN18IOTimerEventSource11setWorkLoopEP10IOWorkLoop is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add0e28",
+   "original_size": 88,
+   "original_sha256": "cf4502445c963b91d2ed55403f1fad9594fb67d4bf7c34ed84371970bc38cc52",
+   "native_symbol": "__ZN18IOTimerEventSource12checkForWorkEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add0e28->reference 0xfffffff007880c94 (__ZN18IOTimerEventSource12checkForWorkEv) by unique vtable match; native symbol __ZN18IOTimerEventSource12checkForWorkEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add0e80",
+   "original_size": 120,
+   "original_sha256": "3a42044fb5738c468e59f9ff478e824b71a560ce08c439a5cb22388dcf4079f8",
+   "native_symbol": "__ZN18IOTimerEventSource4freeEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add0e80->reference 0xfffffff007880c1c (__ZN18IOTimerEventSource4freeEv) by unique vtable match; native symbol __ZN18IOTimerEventSource4freeEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add376c",
+   "original_size": 200,
+   "original_sha256": "5c9ae9c89df58049365adef524deb5887385b595521062cfe6326bb32960247b",
+   "native_symbol": "__ZN12IODMACommand16createCopyBufferEjy",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add376c->reference 0xfffffff007885064 (__ZN12IODMACommand16createCopyBufferEjy) by unique vtable match; native symbol __ZN12IODMACommand16createCopyBufferEjy is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add3834",
+   "original_size": 172,
+   "original_sha256": "ffba0d82e76859210b06bbf1e7dd7c0e6d28bfe2752a420d7489a475604f5722",
+   "native_symbol": "__ZN12IODMACommand24prepareWithSpecificationEPFbPS_NS_9Segment64EPvjEPKNS_14SegmentOptionsEjP8IOMapperyybb",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add3834->reference 0xfffffff007884fbc (__ZN12IODMACommand24prepareWithSpecificationEPFbPS_NS_9Segment64EPvjEPKNS_14SegmentOptionsEjP8IOMapperyybb) by unique vtable match; native symbol __ZN12IODMACommand24prepareWithSpecificationEPFbPS_NS_9Segment64EPvjEPKNS_14SegmentOptionsEjP8IOMapperyybb is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add3c60",
+   "original_size": 96,
+   "original_sha256": "705b49b57b8305cf292eb13c4b1de7c89d62fc262efc080f5c38dcb04cc4d177",
+   "native_symbol": "__ZN12IODMACommand14initWithRefConEPv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add3c60->reference 0xfffffff007884ec4 (__ZN12IODMACommand14initWithRefConEPv) by unique vtable match; native symbol __ZN12IODMACommand14initWithRefConEPv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add46b0",
+   "original_size": 268,
+   "original_sha256": "e80410c70e460daabaaa10969964a3aaee963c221701bb4e38401138bc52d17d",
+   "native_symbol": "__ZN12IODMACommand11synchronizeEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add46b0->reference 0xfffffff007884bcc (__ZN12IODMACommand11synchronizeEj) by unique vtable match; native symbol __ZN12IODMACommand11synchronizeEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add4ef4",
+   "original_size": 760,
+   "original_sha256": "40d0307826ecac4d4769d5a762f76230f2cb94b03a8b2a8c26c69668ad54a952",
+   "native_symbol": "__ZN12IODMACommand8completeEbb",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add4ef4->reference 0xfffffff0078848d8 (__ZN12IODMACommand8completeEbb) by unique vtable match; native symbol __ZN12IODMACommand8completeEbb is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add58b4",
+   "original_size": 12,
+   "original_sha256": "c28f164ae068b258880e18ddfbd48f3baf304b328f2e6a0650b034196b9d7907",
+   "native_symbol": "__ZNK12IODMACommand19getMemoryDescriptorEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add58b4->reference 0xfffffff00788428c (__ZNK12IODMACommand19getMemoryDescriptorEv) by unique vtable match; native symbol __ZNK12IODMACommand19getMemoryDescriptorEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add5998",
+   "original_size": 628,
+   "original_sha256": "ad665cf536def92ea6e95fb4e67239e88449076cdaa9c10fa37c6847ef6405bf",
+   "native_symbol": "__ZN12IODMACommand19setMemoryDescriptorEPK18IOMemoryDescriptorb",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add5998->reference 0xfffffff007883f34 (__ZN12IODMACommand19setMemoryDescriptorEPK18IOMemoryDescriptorb) by unique vtable match; native symbol __ZN12IODMACommand19setMemoryDescriptorEPK18IOMemoryDescriptorb is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00add5d90",
+   "original_size": 256,
+   "original_sha256": "bb44b7928a3c678f08802b17e557ccdfd4d14e90fed20c9f35948165360d6ce8",
+   "native_symbol": "__ZN12IODMACommand4freeEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00add5d90->reference 0xfffffff007883cfc (__ZN12IODMACommand4freeEv) by unique vtable match; native symbol __ZN12IODMACommand4freeEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ade1d0c",
+   "original_size": 136,
+   "original_sha256": "c0f3f77f4f877662ca77f9a1829d8e25d10b85a62643c55397d3ea1fc2fdd6cb",
+   "native_symbol": "__ZN18IOMemoryDescriptor15getDescriptorIDEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ade1d0c->reference 0xfffffff0078933b0 (__ZN18IOMemoryDescriptor15getDescriptorIDEv) by unique calls match; native symbol __ZN18IOMemoryDescriptor15getDescriptorIDEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ade2994",
+   "original_size": 456,
+   "original_sha256": "e0325286d579991349c2b65589a5bdb9cec6a2adf22575d6597647b53f303510",
+   "native_symbol": "__ZN18IOMemoryDescriptor26ktraceEmitPhysicalSegmentsEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ade2994->reference 0xfffffff007893e08 (__ZN18IOMemoryDescriptor26ktraceEmitPhysicalSegmentsEv) by unique calls match; native symbol __ZN18IOMemoryDescriptor26ktraceEmitPhysicalSegmentsEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adebae0",
+   "original_size": 256,
+   "original_sha256": "453abd79496e0d13c89c7e7be3e6428d64b8332550ff0bea5dacbfba713bdf69",
+   "native_symbol": "__ZN21IOSubMemoryDescriptor12initSubRangeEP18IOMemoryDescriptoryyj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adebae0->reference 0xfffffff007899f68 (__ZN21IOSubMemoryDescriptor12initSubRangeEP18IOMemoryDescriptoryyj) by unique vtable match; native symbol __ZN21IOSubMemoryDescriptor12initSubRangeEP18IOMemoryDescriptoryyj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adebbe0",
+   "original_size": 64,
+   "original_sha256": "6ea12a62fd74a3a21e4ea188b77baa74c95641cc2ee2d19236632c71f51f1a91",
+   "native_symbol": "__ZN21IOSubMemoryDescriptor11makeMappingEP18IOMemoryDescriptorP4taskyjyy",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adebbe0->reference 0xfffffff007899f34 (__ZN21IOSubMemoryDescriptor11makeMappingEP18IOMemoryDescriptorP4taskyjyy) by unique vtable match; native symbol __ZN21IOSubMemoryDescriptor11makeMappingEP18IOMemoryDescriptorP4taskyjyy is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adebc20",
+   "original_size": 104,
+   "original_sha256": "b35a60e9810cc8f1da3011aba95603e0d7991a487f0437386970e13cb6c8321e",
+   "native_symbol": "__ZN21IOSubMemoryDescriptor8redirectEP4taskb",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adebc20->reference 0xfffffff007899ed0 (__ZN21IOSubMemoryDescriptor8redirectEP4taskb) by unique vtable match; native symbol __ZN21IOSubMemoryDescriptor8redirectEP4taskb is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adebc88",
+   "original_size": 48,
+   "original_sha256": "431b25c5d722ff22757c4f74931df9fd2e71c45fa5a094255d4395197148612a",
+   "native_symbol": "__ZN21IOSubMemoryDescriptor8completeEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adebc88->reference 0xfffffff007899ea4 (__ZN21IOSubMemoryDescriptor8completeEj) by unique vtable match; native symbol __ZN21IOSubMemoryDescriptor8completeEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adebcb8",
+   "original_size": 48,
+   "original_sha256": "6b820b29571de2453f68f9d2ab13b317f748f3c74fa3eecff36a44866ebe3f98",
+   "native_symbol": "__ZN21IOSubMemoryDescriptor7prepareEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adebcb8->reference 0xfffffff007899e78 (__ZN21IOSubMemoryDescriptor7prepareEj) by unique vtable match; native symbol __ZN21IOSubMemoryDescriptor7prepareEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adebce8",
+   "original_size": 252,
+   "original_sha256": "eb7bc8cb7536b2819e4f1444602bb41b6232a50c7386c3cbff61956d572cd66c",
+   "native_symbol": "__ZN21IOSubMemoryDescriptor16getPreparationIDEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adebce8->reference 0xfffffff007899d84 (__ZN21IOSubMemoryDescriptor16getPreparationIDEv) by unique vtable match; native symbol __ZN21IOSubMemoryDescriptor16getPreparationIDEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adebe88",
+   "original_size": 48,
+   "original_sha256": "fa572867ca70cf09ffde12f99f80a1141282cc704fc772cdcbc0fca9b3362d7f",
+   "native_symbol": "__ZN21IOSubMemoryDescriptor12setPurgeableEjPj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adebe88->reference 0xfffffff007899cb4 (__ZN21IOSubMemoryDescriptor12setPurgeableEjPj) by unique vtable match; native symbol __ZN21IOSubMemoryDescriptor12setPurgeableEjPj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00aded85c",
+   "original_size": 184,
+   "original_sha256": "82d4c04eabf4498f7161d0fd8d3b69270ae0564c0b50e274f7598f78eb96ee7c",
+   "native_symbol": "__ZN16IOPlatformExpert29deregisterInterruptControllerEP8OSSymbol",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00aded85c->reference 0xfffffff00789ca0c (__ZN16IOPlatformExpert29deregisterInterruptControllerEP8OSSymbol) by unique vtable match; native symbol __ZN16IOPlatformExpert29deregisterInterruptControllerEP8OSSymbol is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00aded92c",
+   "original_size": 12,
+   "original_sha256": "61b6982b7463283ad077fde03fe3eca62f3922c4f4c17ddf345adc82cac9435b",
+   "native_symbol": "__ZN16IOPlatformExpert21numBatteriesSupportedEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00aded92c->reference 0xfffffff00789c9e8 (__ZN16IOPlatformExpert21numBatteriesSupportedEv) by unique vtable match; native symbol __ZN16IOPlatformExpert21numBatteriesSupportedEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00aded960",
+   "original_size": 444,
+   "original_sha256": "a7b4463ee27d5f1eb0e25c9be6b30820da94881da7b0b9e04b6ec463d2869a69",
+   "native_symbol": "__ZN16IOPlatformExpert5PMLogEPKcmmm",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00aded960->reference 0xfffffff00789c8c0 (__ZN16IOPlatformExpert5PMLogEPKcmmm) by unique vtable match; native symbol __ZN16IOPlatformExpert5PMLogEPKcmmm is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adedb64",
+   "original_size": 140,
+   "original_sha256": "c26ef659b304ac91ce18bd1d4b57136a51a4e61fd9c9af69a9aa7a0b5a054648",
+   "native_symbol": "__ZN16IOPlatformExpert25getPhysicalRangeAllocatorEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adedb64->reference 0xfffffff00789c7f8 (__ZN16IOPlatformExpert25getPhysicalRangeAllocatorEv) by unique vtable match; native symbol __ZN16IOPlatformExpert25getPhysicalRangeAllocatorEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adedbf0",
+   "original_size": 52,
+   "original_sha256": "0815f806e4b572747666e83c8f4bc58ef3bd19d4011d89fe04e36985b5610f19",
+   "native_symbol": "__ZN16IOPlatformExpert16atInterruptLevelEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adedbf0->reference 0xfffffff00789c7c4 (__ZN16IOPlatformExpert16atInterruptLevelEv) by unique vtable match; native symbol __ZN16IOPlatformExpert16atInterruptLevelEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adedc24",
+   "original_size": 296,
+   "original_sha256": "23df1d92ab8f6f4be43df78805ffde5695d337bd29a9662ebd7efd13bdd63d9a",
+   "native_symbol": "__ZN16IOPlatformExpert25setCPUInterruptPropertiesEP9IOService",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adedc24->reference 0xfffffff00789c6ac (__ZN16IOPlatformExpert25setCPUInterruptPropertiesEP9IOService) by unique vtable match; native symbol __ZN16IOPlatformExpert25setCPUInterruptPropertiesEP9IOService is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adedd4c",
+   "original_size": 328,
+   "original_sha256": "cf2c3b2dc6cbee10bfbd1d08859e0d0779babb3bf08172b2c44999c73ed22826",
+   "native_symbol": "__ZN16IOPlatformExpert25lookUpInterruptControllerEP8OSSymbol",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adedd4c->reference 0xfffffff00789c590 (__ZN16IOPlatformExpert25lookUpInterruptControllerEP8OSSymbol) by unique vtable match; native symbol __ZN16IOPlatformExpert25lookUpInterruptControllerEP8OSSymbol is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adede94",
+   "original_size": 200,
+   "original_sha256": "52e55c282bba21525a4ff9a72b12ae94c6699bc4777ccae9244b918182067181",
+   "native_symbol": "__ZN16IOPlatformExpert27registerInterruptControllerEP8OSSymbolP21IOInterruptController",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adede94->reference 0xfffffff00789c4c8 (__ZN16IOPlatformExpert27registerInterruptControllerEP8OSSymbolP21IOInterruptController) by unique vtable match; native symbol __ZN16IOPlatformExpert27registerInterruptControllerEP8OSSymbolP21IOInterruptController is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adedfe4",
+   "original_size": 8,
+   "original_sha256": "74f29620d425034554e1083d3fc30b408889967a8fccb8ab433ff7420d5533dd",
+   "native_symbol": "__ZN16IOPlatformExpert11sleepKernelEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adedfe4->reference 0xfffffff00789c438 (__ZN16IOPlatformExpert11sleepKernelEv) by unique vtable match; native symbol __ZN16IOPlatformExpert11sleepKernelEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adee048",
+   "original_size": 12,
+   "original_sha256": "f1580c9e50484b63fbe819055db26037ca3206311f5bc89a7e39c5206a814cc5",
+   "native_symbol": "__ZN16IOPlatformExpert14getMachineTypeEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adee048->reference 0xfffffff00789c3d0 (__ZN16IOPlatformExpert14getMachineTypeEv) by unique vtable match; native symbol __ZN16IOPlatformExpert14getMachineTypeEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adee054",
+   "original_size": 12,
+   "original_sha256": "20208acbcb3107e3c43ca7ff4653970c2ea708690b5cbbecd499a92a1304eef1",
+   "native_symbol": "__ZN16IOPlatformExpert14getChipSetTypeEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adee054->reference 0xfffffff00789c3c4 (__ZN16IOPlatformExpert14getChipSetTypeEv) by unique vtable match; native symbol __ZN16IOPlatformExpert14getChipSetTypeEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adee060",
+   "original_size": 12,
+   "original_sha256": "da7e370e67423a4cf1d966508772366c573f116fc6cf3a7279d8b3ed0fc72a60",
+   "native_symbol": "__ZN16IOPlatformExpert14getBootROMTypeEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adee060->reference 0xfffffff00789c3b8 (__ZN16IOPlatformExpert14getBootROMTypeEv) by unique vtable match; native symbol __ZN16IOPlatformExpert14getBootROMTypeEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adee08c",
+   "original_size": 264,
+   "original_sha256": "3cfe2abb4bec20fda4f65fee6e1b740935f6a3d67cb4c3f415826f37a36f0ff3",
+   "native_symbol": "__ZN16IOPlatformExpert9createNubEP12OSDictionary",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adee08c->reference 0xfffffff00789c29c (__ZN16IOPlatformExpert9createNubEP12OSDictionary) by unique vtable match; native symbol __ZN16IOPlatformExpert9createNubEP12OSDictionary is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adeece0",
+   "original_size": 12,
+   "original_sha256": "c370eb8967d9b178625d8da50c32e066b2f9c4c2cf7b078d2230ce1c78de7b58",
+   "native_symbol": "__ZN16IOPlatformExpert14setMachineTypeEl",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adeece0->reference 0xfffffff00789b8b8 (__ZN16IOPlatformExpert14setMachineTypeEl) by unique vtable match; native symbol __ZN16IOPlatformExpert14setMachineTypeEl is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adeecec",
+   "original_size": 12,
+   "original_sha256": "24f2407dda469d3121fc76c00e8c808615f44ae1058273d9dba6650ae78e9477",
+   "native_symbol": "__ZN16IOPlatformExpert14setChipSetTypeEl",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adeecec->reference 0xfffffff00789b8ac (__ZN16IOPlatformExpert14setChipSetTypeEl) by unique vtable match; native symbol __ZN16IOPlatformExpert14setChipSetTypeEl is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adeecf8",
+   "original_size": 12,
+   "original_sha256": "74ad53b16f0184671672e78fd9cce98ff2b7621434b468da324416322f29c506",
+   "native_symbol": "__ZN16IOPlatformExpert14setBootROMTypeEl",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adeecf8->reference 0xfffffff00789b8a0 (__ZN16IOPlatformExpert14setBootROMTypeEl) by unique vtable match; native symbol __ZN16IOPlatformExpert14setBootROMTypeEl is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adeef5c",
+   "original_size": 8,
+   "original_sha256": "1ad6a05605b60346f5a37146c6ecd9f8cbbabe2bde71937e383931da95555d82",
+   "native_symbol": "__ZN16IOPlatformExpert6attachEP9IOService",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adeef5c->reference 0xfffffff00789b644 (__ZN16IOPlatformExpert6attachEP9IOService) by unique vtable match; native symbol __ZN16IOPlatformExpert6attachEP9IOService is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adefea8",
+   "original_size": 72,
+   "original_sha256": "b4612665d69708ccff1c5a76aae6063c7539312944ad8b79d5bb888ed3b5c82c",
+   "native_symbol": "__ZN18IODTPlatformExpert18writeNVRAMPropertyEP15IORegistryEntryPK8OSSymbolP6OSData",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adefea8->reference 0xfffffff00789e328 (__ZN18IODTPlatformExpert18writeNVRAMPropertyEP15IORegistryEntryPK8OSSymbolP6OSData) by unique vtable match; native symbol __ZN18IODTPlatformExpert18writeNVRAMPropertyEP15IORegistryEntryPK8OSSymbolP6OSData is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adefef0",
+   "original_size": 72,
+   "original_sha256": "00536444b9e55d2e97516038ac5358f9153433c13fdbc9d63f61bb92aaa7452c",
+   "native_symbol": "__ZN18IODTPlatformExpert17readNVRAMPropertyEP15IORegistryEntryPPK8OSSymbolPP6OSData",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adefef0->reference 0xfffffff00789e2ec (__ZN18IODTPlatformExpert17readNVRAMPropertyEP15IORegistryEntryPPK8OSSymbolPP6OSData) by unique vtable match; native symbol __ZN18IODTPlatformExpert17readNVRAMPropertyEP15IORegistryEntryPPK8OSSymbolPP6OSData is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf0268",
+   "original_size": 280,
+   "original_sha256": "2d6e5a77accd8a88ba582c0ef369ffc4fafa4e7abfd1a08d588c594d3160776c",
+   "native_symbol": "__ZN18IODTPlatformExpert9createNubEP15IORegistryEntry",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf0268->reference 0xfffffff00789dec4 (__ZN18IODTPlatformExpert9createNubEP15IORegistryEntry) by unique vtable match; native symbol __ZN18IODTPlatformExpert9createNubEP15IORegistryEntry is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf08d8",
+   "original_size": 52,
+   "original_sha256": "2aa9fff290d234d1c1592ab1f42b482b578662730678ff75e1906f444b74ed71",
+   "native_symbol": "__ZN18IODTPlatformExpert14getProductNameEPci",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf08d8->reference 0xfffffff00789dca4 (__ZN18IODTPlatformExpert14getProductNameEPci) by unique vtable match; native symbol __ZN18IODTPlatformExpert14getProductNameEPci is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf090c",
+   "original_size": 52,
+   "original_sha256": "9f064f3de39329f37da78c71f5b9517336e83b6601b385381d81f84cb76061d7",
+   "native_symbol": "__ZN18IODTPlatformExpert13getTargetNameEPci",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf090c->reference 0xfffffff00789dc7c (__ZN18IODTPlatformExpert13getTargetNameEPci) by unique vtable match; native symbol __ZN18IODTPlatformExpert13getTargetNameEPci is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf0ae0",
+   "original_size": 84,
+   "original_sha256": "61d9448cff5a304966ecbeba8dff99c1c55472c9f041224bd1ae3102c1b7c264",
+   "native_symbol": "__ZN18IODTPlatformExpert13savePanicInfoEPhy",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf0ae0->reference 0xfffffff00789da54 (__ZN18IODTPlatformExpert13savePanicInfoEPhy) by unique vtable match; native symbol __ZN18IODTPlatformExpert13savePanicInfoEPhy is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf0b34",
+   "original_size": 84,
+   "original_sha256": "b2a84b2fbb14815d62d0569e9856cd9504614e0e1568f9baf749ac3735d4893b",
+   "native_symbol": "__ZN18IODTPlatformExpert23registerNVRAMControllerEP17IONVRAMController",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf0b34->reference 0xfffffff00789d9f0 (__ZN18IODTPlatformExpert23registerNVRAMControllerEP17IONVRAMController) by unique vtable match; native symbol __ZN18IODTPlatformExpert23registerNVRAMControllerEP17IONVRAMController is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf0b88",
+   "original_size": 68,
+   "original_sha256": "df020a3c5b6d4a084d0d66fada4c8c25f1e9f438e5d0f76250639677e01eef6c",
+   "native_symbol": "__ZN18IODTPlatformExpert11haltRestartEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf0b88->reference 0xfffffff00789d9e8 (__ZN18IODTPlatformExpert11haltRestartEj) by unique vtable match; native symbol __ZN18IODTPlatformExpert11haltRestartEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf0bcc",
+   "original_size": 192,
+   "original_sha256": "be8a9901e6e597b11314b5aef2be6e883ab435e5b2098ae1d7981d9482ed06be",
+   "native_symbol": "__ZN18IODTPlatformExpert14getMachineNameEPci",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf0bcc->reference 0xfffffff00789d928 (__ZN18IODTPlatformExpert14getMachineNameEPci) by unique vtable match; native symbol __ZN18IODTPlatformExpert14getMachineNameEPci is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf0dc4",
+   "original_size": 100,
+   "original_sha256": "b6f9da1b4e8940b8f3a4db4cedd1816cc1d65749c64937009fbedba10e352398",
+   "native_symbol": "__ZN18IODTPlatformExpert15getNubResourcesEP9IOService",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf0dc4->reference 0xfffffff00789d794 (__ZN18IODTPlatformExpert15getNubResourcesEP9IOService) by unique vtable match; native symbol __ZN18IODTPlatformExpert15getNubResourcesEP9IOService is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf0e28",
+   "original_size": 104,
+   "original_sha256": "be1df43542a57577fe87862eb45799f125e25c1abbefc7a4e09f619ce1ed7c0e",
+   "native_symbol": "__ZNK18IODTPlatformExpert14compareNubNameEPK9IOServiceP8OSStringPS4_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf0e28->reference 0xfffffff00789d724 (__ZNK18IODTPlatformExpert14compareNubNameEPK9IOServiceP8OSStringPS4_) by unique vtable match; native symbol __ZNK18IODTPlatformExpert14compareNubNameEPK9IOServiceP8OSStringPS4_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf0e90",
+   "original_size": 88,
+   "original_sha256": "a491b502ead9fb6440422fc75c47db87fe36f83b430c1589d9c9212d245aa140",
+   "native_symbol": "__ZN18IODTPlatformExpert9configureEP9IOService",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf0e90->reference 0xfffffff00789d6bc (__ZN18IODTPlatformExpert9configureEP9IOService) by unique vtable match; native symbol __ZN18IODTPlatformExpert9configureEP9IOService is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf0ee8",
+   "original_size": 148,
+   "original_sha256": "1826dfe37d73c273a59bebe8dd0de7e5a8ccb6032159876dc75186c224cc9774",
+   "native_symbol": "__ZN18IODTPlatformExpert5probeEP9IOServicePi",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf0ee8->reference 0xfffffff00789d628 (__ZN18IODTPlatformExpert5probeEP9IOServicePi) by unique vtable match; native symbol __ZN18IODTPlatformExpert5probeEP9IOServicePi is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf4a04",
+   "original_size": 12,
+   "original_sha256": "ad3e8a99d11d381d70c1bf4f2bd52bc8c53ef10ed2406915b1deec6f429ff664",
+   "native_symbol": "__ZN5IOCPU16getMachProcessorEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf4a04->reference 0xfffffff0078a1e2c (__ZN5IOCPU16getMachProcessorEv) by unique vtable match; native symbol __ZN5IOCPU16getMachProcessorEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf4a10",
+   "original_size": 48,
+   "original_sha256": "a8764bff4d9e4127d47cec20c1f7a4da34e3cf1d7434a4352bad6e8f3ca91b62",
+   "native_symbol": "__ZN5IOCPU15getCPUGroupSizeEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf4a10->reference 0xfffffff0078a1e00 (__ZN5IOCPU15getCPUGroupSizeEv) by unique vtable match; native symbol __ZN5IOCPU15getCPUGroupSizeEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf4a40",
+   "original_size": 12,
+   "original_sha256": "da7e370e67423a4cf1d966508772366c573f116fc6cf3a7279d8b3ed0fc72a60",
+   "native_symbol": "__ZN5IOCPU11getCPUGroupEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf4a40->reference 0xfffffff0078a1df4 (__ZN5IOCPU11getCPUGroupEv) by unique vtable match; native symbol __ZN5IOCPU11getCPUGroupEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf4af4",
+   "original_size": 304,
+   "original_sha256": "3eefdfd3e6e5ee64b030d19c86ca8ecb3434beab0bf84be0301089d78d24c1b2",
+   "native_symbol": "__ZN5IOCPU13setPropertiesEP8OSObject",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf4af4->reference 0xfffffff0078a169c (__ZN5IOCPU13setPropertiesEP8OSObject) by unique vtable match; native symbol __ZN5IOCPU13setPropertiesEP8OSObject is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf4c24",
+   "original_size": 188,
+   "original_sha256": "49d1e76b881dd6b4adb868582b7836f8d691c36aff50461032833a3169db2e2c",
+   "native_symbol": "__ZNK5IOCPU19serializePropertiesEP11OSSerialize",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf4c24->reference 0xfffffff0078a15cc (__ZNK5IOCPU19serializePropertiesEP11OSSerialize) by unique vtable match; native symbol __ZNK5IOCPU19serializePropertiesEP11OSSerialize is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf4ce0",
+   "original_size": 20,
+   "original_sha256": "13ba92e5ce77794a1523dcbfb2bcbcc2abacac180883eae5639c45b61f902c2f",
+   "native_symbol": "__ZNK5IOCPU11getPropertyEPK8OSSymbol",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf4ce0->reference 0xfffffff0078a15a0 (__ZNK5IOCPU11getPropertyEPK8OSSymbol) by unique vtable match; native symbol __ZNK5IOCPU11getPropertyEPK8OSSymbol is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00adf4cf4",
+   "original_size": 20,
+   "original_sha256": "42af60b4d7efa90779884b0d39c487239bac28fa9a8a1d79a9608b9c5686d04b",
+   "native_symbol": "__ZN5IOCPU11setPropertyEPK8OSSymbolP8OSObject",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00adf4cf4->reference 0xfffffff0078a1580 (__ZN5IOCPU11setPropertyEPK8OSSymbolP8OSObject) by unique vtable match; native symbol __ZN5IOCPU11setPropertyEPK8OSSymbolP8OSObject is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae07644",
+   "original_size": 148,
+   "original_sha256": "efc0a4b082e2406f75c6011fef736cc09f7fa30123ae7807221e916df668f1b4",
+   "native_symbol": "__ZN21IOInterruptController14causeInterruptEP9IOServicei",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae07644->reference 0xfffffff0078b47d8 (__ZN21IOInterruptController14causeInterruptEP9IOServicei) by unique vtable match; native symbol __ZN21IOInterruptController14causeInterruptEP9IOServicei is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae076d8",
+   "original_size": 176,
+   "original_sha256": "cab1c990f847a8d793284124af453986e6536f241024d15e8f52ee5d06e09f35",
+   "native_symbol": "__ZN21IOInterruptController16disableInterruptEP9IOServicei",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae076d8->reference 0xfffffff0078b473c (__ZN21IOInterruptController16disableInterruptEP9IOServicei) by unique vtable match; native symbol __ZN21IOInterruptController16disableInterruptEP9IOServicei is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae07788",
+   "original_size": 252,
+   "original_sha256": "fb928fa77aecb28f40ccac07795f16fa0ff65d992b87ee5d645dd67156d17ab1",
+   "native_symbol": "__ZN21IOInterruptController15enableInterruptEP9IOServicei",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae07788->reference 0xfffffff0078b4654 (__ZN21IOInterruptController15enableInterruptEP9IOServicei) by unique vtable match; native symbol __ZN21IOInterruptController15enableInterruptEP9IOServicei is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae07884",
+   "original_size": 184,
+   "original_sha256": "95529fc5c4b63658286f61ffc2ee3e2d72eab4851dffbb2befbce21f38ff9af9",
+   "native_symbol": "__ZN21IOInterruptController16getInterruptTypeEP9IOServiceiPi",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae07884->reference 0xfffffff0078b45b4 (__ZN21IOInterruptController16getInterruptTypeEP9IOServiceiPi) by unique vtable match; native symbol __ZN21IOInterruptController16getInterruptTypeEP9IOServiceiPi is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae0793c",
+   "original_size": 364,
+   "original_sha256": "7bf382e410ad37cbe5befc0e9ce871e62d3c8ab88cfdfbefa38d6103b28a5351",
+   "native_symbol": "__ZN21IOInterruptController19unregisterInterruptEP9IOServicei",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae0793c->reference 0xfffffff0078b445c (__ZN21IOInterruptController19unregisterInterruptEP9IOServicei) by unique vtable match; native symbol __ZN21IOInterruptController19unregisterInterruptEP9IOServicei is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae07aa8",
+   "original_size": 1288,
+   "original_sha256": "fab8bbda6b3e9e3bbede4dc756c19125f1ef20d8a3333724e0211955e3c5af37",
+   "native_symbol": "__ZN21IOInterruptController17registerInterruptEP9IOServiceiPvPFvS2_S2_S2_iES2_",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae07aa8->reference 0xfffffff0078b3f80 (__ZN21IOInterruptController17registerInterruptEP9IOServiceiPvPFvS2_S2_S2_iES2_) by unique vtable match; native symbol __ZN21IOInterruptController17registerInterruptEP9IOServiceiPvPFvS2_S2_S2_iES2_ is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae0d784",
+   "original_size": 84,
+   "original_sha256": "e7a0ebbc768f5f6683093e8d9df7d31de5337af643ae975cab61d654b353a88b",
+   "native_symbol": "__ZN12IOUserClient24getTargetAndTrapForIndexEPP9IOServicej",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae0d784->reference 0xfffffff0078b950c (__ZN12IOUserClient24getTargetAndTrapForIndexEPP9IOServicej) by unique vtable match; native symbol __ZN12IOUserClient24getTargetAndTrapForIndexEPP9IOServicej is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae0d7e4",
+   "original_size": 84,
+   "original_sha256": "a60033ab4c55199af20ddeccdb119c9681df46ed2ecf4b70021c5450f7b79432",
+   "native_symbol": "__ZN12IOUserClient31getAsyncTargetAndMethodForIndexEPP9IOServicej",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae0d7e4->reference 0xfffffff0078b94ac (__ZN12IOUserClient31getAsyncTargetAndMethodForIndexEPP9IOServicej) by unique vtable match; native symbol __ZN12IOUserClient31getAsyncTargetAndMethodForIndexEPP9IOServicej is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae0d838",
+   "original_size": 84,
+   "original_sha256": "e16932a4832fb0831041cdccb338aae21313fa6da11aa85f0c85bc66c5d4769d",
+   "native_symbol": "__ZN12IOUserClient26getTargetAndMethodForIndexEPP9IOServicej",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae0d838->reference 0xfffffff0078b9458 (__ZN12IOUserClient26getTargetAndMethodForIndexEPP9IOServicej) by unique vtable match; native symbol __ZN12IOUserClient26getTargetAndMethodForIndexEPP9IOServicej is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae0d954",
+   "original_size": 88,
+   "original_sha256": "b1c43321c37da309a7fd95520e0469fc3d1c36166af24189bccbc36ed92616e6",
+   "native_symbol": "__ZN12IOUserClient10clientDiedEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae0d954->reference 0xfffffff0078b9344 (__ZN12IOUserClient10clientDiedEv) by unique vtable match; native symbol __ZN12IOUserClient10clientDiedEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae0d9bc",
+   "original_size": 284,
+   "original_sha256": "2ae931004affcad07eb6216f355ce33176314cfaba3aa0488462f155e4c4185a",
+   "native_symbol": "__ZN12IOUserClient12initWithTaskEP4taskPvj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae0d9bc->reference 0xfffffff0078b9218 (__ZN12IOUserClient12initWithTaskEP4taskPvj) by unique vtable match; native symbol __ZN12IOUserClient12initWithTaskEP4taskPvj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae0dad8",
+   "original_size": 128,
+   "original_sha256": "2aaff28241e1539f0cf8269b483c8d24b29d86634c379fc738c25eac87822445",
+   "native_symbol": "__ZN12IOUserClient12initWithTaskEP4taskPvjP12OSDictionary",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae0dad8->reference 0xfffffff0078b9198 (__ZN12IOUserClient12initWithTaskEP4taskPvjP12OSDictionary) by unique vtable match; native symbol __ZN12IOUserClient12initWithTaskEP4taskPvjP12OSDictionary is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae0db58",
+   "original_size": 52,
+   "original_sha256": "fd10113c92737a49b5d27ffb47b84720ffea5d6a06582df71e905fc2f35adc61",
+   "native_symbol": "__ZN12IOUserClient24registerNotificationPortEP8ipc_portjy",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae0db58->reference 0xfffffff0078b9170 (__ZN12IOUserClient24registerNotificationPortEP8ipc_portjy) by unique vtable match; native symbol __ZN12IOUserClient24registerNotificationPortEP8ipc_portjy is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae0db8c",
+   "original_size": 1096,
+   "original_sha256": "aa85628d5149c0a84f760ee0d510b67ad3e4fff7edf2ef0f118bc1304d1d7c9b",
+   "native_symbol": "__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae0db8c->reference 0xfffffff0078b8d28 (__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv) by unique calls match; native symbol __ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae100c4",
+   "original_size": 280,
+   "original_sha256": "854ec4ef7e22c4387ad47a950dee963278e7d204c8897b698a732c5a97b0f7a4",
+   "native_symbol": "__ZN12IOUserClient4initEP12OSDictionary",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae100c4->reference 0xfffffff0078b8c10 (__ZN12IOUserClient4initEP12OSDictionary) by unique vtable match; native symbol __ZN12IOUserClient4initEP12OSDictionary is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae101dc",
+   "original_size": 228,
+   "original_sha256": "8b14ec7759c5da90c09897c9a04ff4a067562ee698045f8af1c13e18662fa824",
+   "native_symbol": "__ZN12IOUserClient4freeEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae101dc->reference 0xfffffff0078b8b2c (__ZN12IOUserClient4freeEv) by unique calls match; native symbol __ZN12IOUserClient4freeEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae102c0",
+   "original_size": 284,
+   "original_sha256": "3dd53023f61aaaefde50a80e03b94133aeaedbac4a6f289f700516df91f19af3",
+   "native_symbol": "__ZN12IOUserClient4initEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae102c0->reference 0xfffffff0078b8a10 (__ZN12IOUserClient4initEv) by unique vtable match; native symbol __ZN12IOUserClient4initEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae1e190",
+   "original_size": 40,
+   "original_sha256": "5f299bad9c7c81d993c9d3dc8d73b85a9a166a2252eb7d4686b14cde61572ca2",
+   "native_symbol": "__ZN11IODataQueue19setNotificationPortEP8ipc_port",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae1e190->reference 0xfffffff0078c90bc (__ZN11IODataQueue19setNotificationPortEP8ipc_port) by unique vtable match; native symbol __ZN11IODataQueue19setNotificationPortEP8ipc_port is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae1e338",
+   "original_size": 100,
+   "original_sha256": "ae93084571dca69c0026dd8be0d29fb9ccb5858f950ddd6aba59c58731be461e",
+   "native_symbol": "__ZN11IODataQueue15initWithEntriesEjj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae1e338->reference 0xfffffff0078c8f00 (__ZN11IODataQueue15initWithEntriesEjj) by unique vtable match; native symbol __ZN11IODataQueue15initWithEntriesEjj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae1ef60",
+   "original_size": 372,
+   "original_sha256": "62be14b0cc29143ef4d80beccf99f5b877aeac0f5bb695e32ebcf0bbab498f12",
+   "native_symbol": "__ZN17IOSharedDataQueue7dequeueEPvPj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae1ef60->reference 0xfffffff0078c9ccc (__ZN17IOSharedDataQueue7dequeueEPvPj) by unique vtable match; native symbol __ZN17IOSharedDataQueue7dequeueEPvPj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae1f0d4",
+   "original_size": 140,
+   "original_sha256": "0fbf5793921c9535ba060e5d361af4cc64c01a423f783e572633e5b560df0b9d",
+   "native_symbol": "__ZN17IOSharedDataQueue4peekEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae1f0d4->reference 0xfffffff0078c9c50 (__ZN17IOSharedDataQueue4peekEv) by unique vtable match; native symbol __ZN17IOSharedDataQueue4peekEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae1f198",
+   "original_size": 424,
+   "original_sha256": "48886a7cb6b0f481971b9a3fd6e4ab648e78fd7b38c11957f4053e9654847a37",
+   "native_symbol": "__ZN17IOSharedDataQueue7enqueueEPvj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae1f198->reference 0xfffffff0078c9a90 (__ZN17IOSharedDataQueue7enqueueEPvj) by unique vtable match; native symbol __ZN17IOSharedDataQueue7enqueueEPvj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae1f340",
+   "original_size": 372,
+   "original_sha256": "1de67778520560be6fc641e9d9de135d8cebc88a0d97a5236463781444324469",
+   "native_symbol": "__ZN17IOSharedDataQueue16initWithCapacityEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae1f340->reference 0xfffffff0078c98f8 (__ZN17IOSharedDataQueue16initWithCapacityEj) by unique vtable match; native symbol __ZN17IOSharedDataQueue16initWithCapacityEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae1f4b4",
+   "original_size": 160,
+   "original_sha256": "e3dd705390608bd830893c58b415bcc5d91bbaacd4177ec1f9aff162f3b4207c",
+   "native_symbol": "__ZN17IOSharedDataQueue4freeEv",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae1f4b4->reference 0xfffffff0078c9840 (__ZN17IOSharedDataQueue4freeEv) by unique vtable match; native symbol __ZN17IOSharedDataQueue4freeEv is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  },
+  {
+   "original": "0xfffffff00ae59320",
+   "original_size": 96,
+   "original_sha256": "393cac32a9af0f783fef0d6f75b0c9f5333cbf36d38bd17bf7566062f5603e6e",
+   "native_symbol": "__ZN17IONVRAMController15registerServiceEj",
+   "evidence": "Reference-kernel pairing bound original 0xfffffff00ae59320->reference 0xfffffff0078fbb20 (__ZN17IONVRAMController15registerServiceEj) by unique vtable match; native symbol __ZN17IONVRAMController15registerServiceEj is defined exactly once in the native kernel. Transferred from the 23F84 release-reference pairing; the original function bytes are pinned above."
+  }
+ ],
+ "data": [],
+ "sites": []
+}
