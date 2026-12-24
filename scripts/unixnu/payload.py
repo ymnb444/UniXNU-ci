@@ -313,7 +313,7 @@ def build(ctx, kernel=None):
     final_bytes = final_kernel.read_bytes()
     final_kernel_digest = hashlib.sha256(final_bytes).hexdigest()
     kernel_parts = []
-    if len(final_bytes) > (90 << 20):
+    if len(final_bytes) > (90 << 20) or spec.get('split_kernel'):
         half = (len(final_bytes) + 1) // 2
         for index, part in enumerate((memoryview(final_bytes)[:half], memoryview(final_bytes)[half:])):
             path = payloads / f'kernel.macho.{index}'
