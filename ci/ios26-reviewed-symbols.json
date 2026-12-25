@@ -1709,8 +1709,8 @@
    "original": "0xfffffff00a6d1b40",
    "original_size": 312,
    "original_sha256": "a0de36427a07ab93b7b4c72951ff19a2d5a50a99545f6da4fe49235f7f10ec11",
-   "native_symbol": "_gate_destroy_internal",
-   "evidence": "Original L78 calls gate_destroy_owned_panic, gate_destroy_panic, gate_destroy_waiter_panic, gate_verify_destroy_panic, gate_verify_tag_panic, hw_lock_bit_to_contended, kernel_preempt_check; native _gate_destroy_internal L75 has the same destroy-panic call set (top mnemonic match 0.37, only plausible candidate)."
+   "native_symbol": "_lck_rw_gate_destroy",
+   "evidence": "split15 panic: APFS VNOP_RECLAIM path (0xa4fe5ac bl 0xa6d1b40, call args x0=lck_rw_t* lock, x1=gate_t*) reaches this function. Its body includes the gate_destroy_panic (gt_alloc check) plus gate_destroy_internal panics, i.e. Apple inlined gate_destroy into the exported lck_rw_gate_destroy(lock, gate). The earlier _gate_destroy_internal binding dropped the x1 gate argument: native lck_rw_gate_destroy (0xfffffff00733f090) keeps the (lock,gate) convention and calls gate_destroy(gate)."
   },
   {
    "original": "0xfffffff00a866ec8",
