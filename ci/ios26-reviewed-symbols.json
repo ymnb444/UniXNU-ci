@@ -1816,6 +1816,13 @@
    "original_sha256": "ac2b315ba6d3f0b2c54d6054270c9c0b7d636d91e4fa87f8c62b11e72f7491d5",
    "native_symbol": "_PE_parse_boot_arg_str",
    "evidence": "split4 panic: com.apple.security.sandbox boot init calls 0xae8307c with 'rd', buffer len 0x10; this 36-byte wrapper tail-calls PE_parse_boot_argn_internal(..., TRUE), matching PE_parse_boot_arg_str (string variant), while previous anchor mapped only PE_parse_boot_argn (w4=FALSE)."
+  },
+  {
+   "original": "0xfffffff00a6d1f08",
+   "original_size": 284,
+   "original_sha256": "2ecc93b7c41fd9c805ff1226831c3b129aa72be0b6488ee6c5b91299759f4bd5",
+   "native_symbol": "_lck_rw_gate_close",
+   "evidence": "split12 panic Gate used is invalid @locks.c:2410: APFS 0xa4fe1a0 (in function 0xa4fe078) calls original 0xa6d1f08 with x0=lck_rw_t* lock, x1=gate_t* gate; original body verifies [x1+0x10] flags and casa on [x1], i.e. lck_rw_gate_close(lock, gate) with the __assert_only lock first and gate in x1. kernel.map.json had mis-bound this address to _gate_close (x0=gate) via reference-order, so the APFS lock pointer was checked as a gate. Native _lck_rw_gate_close (0xfffffff00733f3c8) keeps x1=gate (LCK_RW_ASSERT then gate_close with x0=x1); all three original call sites (0xa4fdf28, 0xa4fe1a0, 0xa4fe728) belong to this symbol."
   }
  ],
  "data": [

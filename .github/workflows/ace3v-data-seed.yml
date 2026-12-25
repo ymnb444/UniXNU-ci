@@ -1,0 +1,181 @@
+name: ace3v ios26 data seed (macos)
+
+# Creates the APFS Data seed (initial /private/var volume) for the iPhone17,2
+# iOS 26.5.2 payload: mounts the decrypted OS disk image, clones its private/var
+# tree into a fresh 32 MiB APFS container, packs it (DBRDISK1) and grows the
+# container to the Ace 3V userdata window. macOS only (hdiutil/diskutil/aea).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seed:
+    runs-on: macos-26
+    timeout-minutes: 360
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      HOMEBREW_NO_ENV_HINTS: 1
+      UNIXNU_DEVICE: ${{ github.workspace }}/device
+      DEFCONFIG: ace3v_ios26_defconfig
+    steps:
+      - name: Check out UniXNU (fork)
+        uses: actions/checkout@v4
+
+      - name: Check out device repository
+        uses: actions/checkout@v4
+        with:
+          repository: ymnb444/UniXNU-ace3v
+          ref: main
+          path: device
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Report disk and free space
+        run: |
+          df -h / "$GITHUB_WORKSPACE"
+          sudo rm -rf /Applications/Xcode*.app "$HOME/Library/Developer/CoreSimulator" "$HOME/Library/Developer/Xcode/DerivedData" 2>/dev/null || true
+          df -h /
+
+      - name: Install ipsw tool (AEA key fetch)
+        run: |
+          ls -l /usr/bin/aea
+          brew install blacktop/tap/ipsw
+          command -v ipsw
+          ipsw version | head -3
+
+      - name: Configure device and fetch OS disk image (AEA)
+        run: |
+          set -euo pipefail
+          ./unixnu defconfig "$DEFCONFIG" -D device
+          ./unixnu ipsw fetch OS -D device
+          ls -la out/ipsw/23F84/
+
+      - name: Decrypt OS image
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, 'scripts')
+          from unixnu import ipsw
+          d = Path('out/ipsw/23F84')
+          for rec in sorted(d.glob('*.aea.json')):
+              j = json.loads(rec.read_text())
+              if j.get('component') == 'OS':
+                  archive = rec.with_suffix('')   # name.dmg.aea (record is name.dmg.aea.json)
+                  archive = d / j['member']
+                  out = ipsw.decrypt_aea(archive)
+                  print('decrypted', out, out.stat().st_size)
+                  Path('build/seed').mkdir(parents=True, exist_ok=True)
+                  Path('build/seed/os-image.txt').write_text(str(out))
+                  break
+          else:
+              raise SystemExit('OS record not found in out/ipsw/23F84')
+          PY
+
+      - name: Create Data seed (32 MiB APFS, private/var clone)
+        run: |
+          set -euo pipefail
+          raw=$(cat build/seed/os-image.txt)
+          echo "raw=$raw"; ls -la "$raw"
+          mkdir -p os_mount
+          hdiutil attach -readonly -nobrowse -imagekey diskimage-class=CRawDiskImage -mountpoint "$PWD/os_mount" "$raw"
+          trap 'hdiutil detach "$PWD/os_mount" || true' EXIT
+          ls os_mount | head
+          ls os_mount/private | head || true
+          ls os_mount/private/var | head || true
+          python3 - <<'PY'
+          import hashlib, json, os, plistlib, shutil, stat, subprocess
+          from pathlib import Path
+          mount = Path('os_mount')
+          source = mount / 'private' / 'var'
+          fixture = Path('build/seed')
+          fixture.mkdir(parents=True, exist_ok=True)
+          image = fixture / 'owner-data-32.cdr'
+          if image.exists():
+              image.unlink()
+          subprocess.run(['hdiutil', 'create', '-size', '32m', '-layout', 'NONE', '-fs', 'APFS',
+                          '-volname', 'OwnerData', '-type', 'UDTO', str(image)], check=True)
+          target = fixture / 'mount'
+          target.mkdir(exist_ok=True)
+          attached = plistlib.loads(subprocess.check_output(
+              ['hdiutil', 'attach', '-nobrowse', '-owners', 'off', '-mountpoint', str(target), '-plist', str(image)]))
+          device = attached['system-entities'][0]['dev-entry']
+          volume_uuid = None
+          count = total = 0
+          try:
+              volumes = [e for e in attached['system-entities'] if e.get('mount-point') == str(target)]
+              if len(volumes) != 1:
+                  raise SystemExit('require exactly one newly formatted scratch volume')
+              info = plistlib.loads(subprocess.check_output(['diskutil', 'info', '-plist', volumes[0]['dev-entry']]))
+              volume_uuid = info['VolumeUUID']
+              if source.is_dir():
+                  for current, dirs, files in os.walk(source, followlinks=False):
+                      dirs[:] = [name for name in dirs if name != 'staged_system_apps']
+                      dest = target / Path(current).relative_to(source)
+                      dest.mkdir(exist_ok=True)
+                      os.chmod(dest, stat.S_IMODE(Path(current).stat().st_mode))
+                      for name in list(dirs) + files:
+                          src, dst = Path(current) / name, dest / name
+                          if src.is_symlink():
+                              os.symlink(os.readlink(src), dst)
+                              if name in dirs:
+                                  dirs.remove(name)
+                          elif src.is_file():
+                              shutil.copy2(src, dst)
+                              count += 1
+                              total += src.stat().st_size
+              for name in ('keybags', 'mobile/tmp', 'tmp', 'run'):
+                  (target / name).mkdir(parents=True, exist_ok=True)
+              os.chmod(target / 'tmp', 0o1777)
+          finally:
+              subprocess.run(['hdiutil', 'detach', device], check=True)
+          data = image.read_bytes()
+          if len(data) != 32 * 1024**2 or data[32:36] != b'NXSB':
+              raise SystemExit('host formatting did not produce a raw APFS container')
+          report = dict(volume_uuid=volume_uuid, bytes=len(data), sha256=hashlib.sha256(data).hexdigest(),
+                        source_regular_files=count, source_regular_bytes=total, guest_mutable=True)
+          (fixture / 'seed.json').write_text(json.dumps(report, indent=2) + '\n')
+          print(json.dumps(report, indent=2))
+          PY
+          hdiutil detach "$PWD/os_mount"
+          trap - EXIT
+          cat build/seed/seed.json
+
+      - name: Pack and grow Data seed to the userdata window
+        run: |
+          set -euo pipefail
+          git submodule update --init --depth 1 drivers/DarwinBoot || true
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, 'drivers/DarwinBoot/Test')
+          import packed_ramdisk
+          f = Path('build/seed')
+          packed_ramdisk.pack(f / 'owner-data-32.cdr', f / 'owner-data-32.dbr')
+          print('packed', (f / 'owner-data-32.dbr').stat().st_size)
+          PY
+          mkdir -p build/userdata-root
+          cat > build/userdata-root/userdata-root.json <<'JSON'
+          {"image_bytes": 14793310208, "userdata_bytes": 234596921344}
+          JSON
+          python3 scripts/seed-data-grow.py --auto --userdata-bytes 234596921344 \
+            build/seed/owner-data-32.dbr build/seed/owner-data-grow.dbr | tee build/seed/grown.json
+          ls -la build/seed/
+
+      - name: Upload Data seed
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace3v-ios26-data-seed
+          path: |
+            build/seed/owner-data-32.dbr
+            build/seed/owner-data-grow.dbr
+            build/seed/seed.json
+            build/seed/grown.json
+          if-no-files-found: error
+          retention-days: 14
