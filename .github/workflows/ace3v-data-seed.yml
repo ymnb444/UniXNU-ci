@@ -12,7 +12,11 @@ permissions:
 
 jobs:
   seed:
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 360
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
@@ -171,7 +175,7 @@ jobs:
       - name: Upload Data seed
         uses: actions/upload-artifact@v4
         with:
-          name: ace3v-ios26-data-seed
+          name: ace3v-ios26-data-seed-${{ matrix.os }}
           path: |
             build/seed/owner-data-32.dbr
             build/seed/owner-data-grow.dbr
