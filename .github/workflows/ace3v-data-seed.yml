@@ -42,7 +42,6 @@ jobs:
       - name: Report disk and free space
         run: |
           df -h / "$GITHUB_WORKSPACE"
-          sudo rm -rf /Applications/Xcode*.app "$HOME/Library/Developer/CoreSimulator" "$HOME/Library/Developer/Xcode/DerivedData" 2>/dev/null || true
           df -h /
 
       - name: Install ipsw tool (AEA key fetch)
@@ -96,9 +95,9 @@ jobs:
           python3 - <<'PY'
           import hashlib, json, os, plistlib, shutil, stat, subprocess
           from pathlib import Path
-          mount = Path('os_mount')
+          mount = Path('os_mount').resolve()
           source = mount / 'private' / 'var'
-          fixture = Path('build/seed')
+          fixture = Path('build/seed').resolve()
           fixture.mkdir(parents=True, exist_ok=True)
           image = fixture / 'owner-data-32.cdr'
           if image.exists():
@@ -113,7 +112,7 @@ jobs:
           volume_uuid = None
           count = total = 0
           try:
-              volumes = [e for e in attached['system-entities'] if e.get('mount-point') == str(target)]
+              volumes = [e for e in attached['system-entities'] if e.get('mount-point', '').rstrip('/') == str(target)]
               if len(volumes) != 1:
                   raise SystemExit('require exactly one newly formatted scratch volume')
               info = plistlib.loads(subprocess.check_output(['diskutil', 'info', '-plist', volumes[0]['dev-entry']]))
