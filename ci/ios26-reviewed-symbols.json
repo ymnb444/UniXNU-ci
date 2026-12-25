@@ -1823,6 +1823,20 @@
    "original_sha256": "2ecc93b7c41fd9c805ff1226831c3b129aa72be0b6488ee6c5b91299759f4bd5",
    "native_symbol": "_lck_rw_gate_close",
    "evidence": "split12 panic Gate used is invalid @locks.c:2410: APFS 0xa4fe1a0 (in function 0xa4fe078) calls original 0xa6d1f08 with x0=lck_rw_t* lock, x1=gate_t* gate; original body verifies [x1+0x10] flags and casa on [x1], i.e. lck_rw_gate_close(lock, gate) with the __assert_only lock first and gate in x1. kernel.map.json had mis-bound this address to _gate_close (x0=gate) via reference-order, so the APFS lock pointer was checked as a gate. Native _lck_rw_gate_close (0xfffffff00733f3c8) keeps x1=gate (LCK_RW_ASSERT then gate_close with x0=x1); all three original call sites (0xa4fdf28, 0xa4fe1a0, 0xa4fe728) belong to this symbol."
+  },
+  {
+   "original": "0xfffffff00abd9bd0",
+   "original_size": 168,
+   "original_sha256": "7f13fe0b46e2568194d66e6832af3469d37b7b43d927a045f2aeb4a25abac048",
+   "native_symbol": "_query_trust_cache",
+   "evidence": "split13b panic: AMFI 0x8ed4af4 calls original 0xabd9bd0 (2 call sites 0x8ed4b14/0x8ed57c0) and 0xabd9c78 (0x8ed1c94); both were left stubbed to _unixnu_fileset_unmapped (returns 0), so the caller saw success with an empty 16-byte token on stack and dereferenced [x8+0x18] with x8=0 (Kernel data abort pc 0x8ee83e0 far 0x18). 0xabd9bd0 body: cbz x1 -> return 4; builds a DER-ish query struct with type 0xe and compares result code 0x24 -> 0x38; matches native _query_trust_cache (cbz x1 ->4, same 0x24/0x38 paths, 3-arg TCQueryType/cdhash/token). 0xabd9c78: cbz x0 ->4; type 0xf struct, writes a byte through x1; matches native _query_trust_cache_for_rem."
+  },
+  {
+   "original": "0xfffffff00abd9c78",
+   "original_size": 124,
+   "original_sha256": "6cdcae5a530f38426435d98eb09b63bfbf95ac7f19bb4b0de199844e07d13852",
+   "native_symbol": "_query_trust_cache_for_rem",
+   "evidence": "split13b panic: AMFI 0x8ed4af4 calls original 0xabd9bd0 (2 call sites 0x8ed4b14/0x8ed57c0) and 0xabd9c78 (0x8ed1c94); both were left stubbed to _unixnu_fileset_unmapped (returns 0), so the caller saw success with an empty 16-byte token on stack and dereferenced [x8+0x18] with x8=0 (Kernel data abort pc 0x8ee83e0 far 0x18). 0xabd9bd0 body: cbz x1 -> return 4; builds a DER-ish query struct with type 0xe and compares result code 0x24 -> 0x38; matches native _query_trust_cache (cbz x1 ->4, same 0x24/0x38 paths, 3-arg TCQueryType/cdhash/token). 0xabd9c78: cbz x0 ->4; type 0xf struct, writes a byte through x1; matches native _query_trust_cache_for_rem."
   }
  ],
  "data": [
