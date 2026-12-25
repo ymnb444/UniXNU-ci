@@ -1907,5 +1907,11 @@
    "evidence": "original kernelcache __DATA vnodeop_desc at 0xb1ad768 (name string \"vnop_setlabel\"), missing data reference"
   }
  ],
- "sites": []
+ "sites": [
+  {
+   "site": "0xfffffff007f3ff68",
+   "native_symbol": "_unixnu_kernel_stack_shift",
+   "evidence": "AMFI OSEntitlements.cpp:806 panic \"AMFI: failed to create OSDictionary copy: 14\" during launchd exec: AMFI __got slot 0xfffffff007f3ff68 (raw chained rebase 0x0010000000c8f740 -> 0xfffffff007004000+0xc8f740=0xfffffff007c93740=_PAGE_SHIFT_CONST) still pointed at the 4 KiB PAGE_SHIFT_CONST (12); CoreEntitlements stack-room check reads this slot. Bind to native _unixnu_kernel_stack_shift (15, 32 KiB stack alignment) as in fuxi-kerfand / native-4k-stack-shift.patch."
+  }
+ ]
 }
