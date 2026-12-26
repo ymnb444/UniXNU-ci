@@ -140,7 +140,7 @@ def main():
     target = helper('source_target', ROOT / 'scripts/kernel_target.py')
     out = tree / 'build/sheng-source-storage'
     out.mkdir(parents=True, exist_ok=True)
-    header_report = headers.prepare(storage, '7edb88fbae296fb7c8ce2f64e115e116e566d51c', out / 'headers')
+    header_report = headers.prepare(storage, 'b172e0f4e12ef2dd9d8ee79218bbcaf0ed27de05', out / 'headers')
     # The runtime requires OS and SystemOS. Header-only bundles keep both
     # policies small; their complete tables can live in userdata objects.
     tables_in_userdata = os.environ.get('XNU_SOURCE_STORAGE_TABLES', '') == 'userdata'
