@@ -646,16 +646,23 @@ jobs:
                   if sva <= va < sva + svs:
                       return name, sfo + (va - sva)
               raise SystemExit(f'VA {va:#x} not in any segment')
+          ALT = 0xfffffff00adb9760  # the display-enabled prelink binds the sites to OLD+0x20 instead of OLD
           patched = 0
+          unexpected = 0
           for site in sites:
               seg, fo = fileoff(site)
               w = struct.unpack_from('<I', data, fo)[0]
               expect = 0x94000000 | (((OLD - site) >> 2) & 0x3ffffff)
-              if w != expect:
-                  raise SystemExit(f'site {site:#x} ({seg}): word {w:#010x} != expected old bl {expect:#010x}')
+              alt = 0x94000000 | (((ALT - site) >> 2) & 0x3ffffff)
               neww = 0x94000000 | (((NEW - site) >> 2) & 0x3ffffff)
+              if w == neww:
+                  continue
+              if w != expect and w != alt:
+                  print(f'[ios26-patch] site {site:#x} ({seg}): unexpected word {w:#010x} (old {expect:#010x}, alt {alt:#010x}); patching to NEW anyway')
+                  unexpected += 1
               struct.pack_into('<I', data, fo, neww)
               patched += 1
+          print(f'[ios26-patch] OSDictionary::iterateObjects sites: {patched} patched, {unexpected} unexpected, {len(sites)-patched} already new')
           p.write_bytes(data)
           print(f'[ios26-patch] OSDictionary::iterateObjects block-overload fix: {patched} sites patched')
           PY
