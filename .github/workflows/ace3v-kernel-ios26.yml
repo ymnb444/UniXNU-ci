@@ -621,7 +621,7 @@ jobs:
           p = Path(sys.argv[1])
           data = bytearray(p.read_bytes())
           OLD = 0xfffffff00adb9740  # OSDictionary::iterateObjects(void *, fn) 2-arg overload (never sets x2)
-          NEW = 0xfffffff00adb9800  # OSDictionary::iterateObjects block overload (reads block invoke from [x19,#0x10])
+          NEW = 0xfffffff00adb9820  # OSDictionary::iterateObjects(block): x19=x1, tail to 0xadb98cc which braas [block,#0x10]; 0xadb9800 was the epilogue of the fn at 0xadb9760 (retab with wrong frame)
           sites = [
               0xfffffff008d34760, 0xfffffff009a02af4, 0xfffffff009a240a4, 0xfffffff009a6da70,
               0xfffffff009b13c2c, 0xfffffff009b13ec0, 0xfffffff009b4316c, 0xfffffff009b43320,
