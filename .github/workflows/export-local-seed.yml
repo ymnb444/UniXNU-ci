@@ -1,0 +1,186 @@
+name: export-local-seed
+
+# One-off / on-demand export of a warm incremental build seed for local WSL2 builds:
+# patched clang + cctools + mig + iig + lzfse + ld64-lto, warm XNU build objects,
+# fakeroot headers, LTO reference kernel, IPSW kernelcache/trustcaches, and a payload.img template.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  UNIXNU_DEVICE: ${{ github.workspace }}/device
+  DEFCONFIG: ace3v_ios26_defconfig
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out UniXNU (fork)
+        uses: actions/checkout@v4
+
+      - name: Check out device repository
+        uses: actions/checkout@v4
+        with:
+          repository: ymnb444/UniXNU-ace3v
+          ref: main
+          path: device
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install host packages
+        run: |
+          python3 scripts/linux/setup-toolchain.py --print-packages > /tmp/pkgs.sh
+          cat /tmp/pkgs.sh
+          sudo bash -euo pipefail /tmp/pkgs.sh
+          sudo apt-get install -y --no-install-recommends zstd
+
+      - name: Restore Linux toolchain
+        id: tc
+        uses: actions/cache/restore@v4
+        with:
+          path: /opt/unixnu-linux
+          key: unixnu-toolchain-seed-v1
+          restore-keys: |
+            unixnu-toolchain-Linux-v1-
+
+      - name: Install Linux shims into /usr/bin
+        run: |
+          sudo install -m 755 scripts/linux/xcrun scripts/linux/plutil scripts/linux/codesign /usr/bin/
+
+      - name: Build Linux toolchain (only if cache miss)
+        if: steps.tc.outputs.cache-hit != 'true'
+        run: sudo -E python3 scripts/linux/setup-toolchain.py -j 4
+
+      - name: Restore LTO-capable ld64
+        uses: actions/cache/restore@v4
+        with:
+          path: /opt/unixnu-linux/ld64-lto
+          key: unixnu-ld64-lto-seed-v1
+          restore-keys: |
+            unixnu-ld64-lto-Linux-llvm21-v1
+
+      - name: Export LTO linker environment
+        run: |
+          set -e
+          LLVM_CONFIG=$(command -v llvm-config-21 || command -v llvm-config)
+          LIBDIR=$($LLVM_CONFIG --libdir)
+          LIBLTO=$(ls "$LIBDIR"/libLTO.so* 2>/dev/null | head -1)
+          echo "UNIXNU_LTO_LD=/opt/unixnu-linux/ld64-lto/bin/ld" >> "$GITHUB_ENV"
+          echo "LIBLTO=$LIBLTO" >> "$GITHUB_ENV"
+
+      - name: Configure, fetch and assemble tree
+        run: |
+          ./unixnu defconfig "$DEFCONFIG" -D device
+          ./unixnu fetch -D device
+          ./unixnu tree -D device
+          ./unixnu ipsw fetch -D device
+
+      - name: Stage GPU firmware into tree cache
+        run: |
+          tree=$(ls -d out/ace3v/*/*/tree | head -1)
+          mkdir -p "$tree/.cache/firmware/uke-gpu"
+          cp -v device/firmware/uke-gpu/* "$tree/.cache/firmware/uke-gpu/" 2>/dev/null || true
+
+      - name: Pre-fetch Iris locked sources (if any)
+        run: |
+          tree=$(ls -d out/ace3v/*/*/tree | head -1)
+          iris_dir=$(readlink -f "$tree/drivers/QcomIris" || true)
+          if [ -n "$iris_dir" ] && [ -f "$iris_dir/tools/fetch-sources.py" ]; then
+            mkdir -p "$iris_dir/deps"
+            if [ -d "$GITHUB_WORKSPACE/ci/iris-deps" ]; then
+              cp -a "$GITHUB_WORKSPACE/ci/iris-deps/." "$iris_dir/deps/" || true
+            fi
+            python3 "$iris_dir/tools/fetch-sources.py" --offline || python3 "$iris_dir/tools/fetch-sources.py" || true
+          fi
+
+      - name: Restore cached XNU build outputs (restore-only)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            out/ace3v/ios-26.5.2-23F84/ace3v_ios26/tree/build
+            out/ace3v/ios-26.5.2-23F84/ace3v_ios26/tree/.cache/xnu-work
+          key: unixnu-xnu-build-seed-restore-only
+          restore-keys: |
+            unixnu-xnu-build-Linux-v7-
+
+      - name: Apply CI post-tree patch/anchor steps
+        run: python3 scripts/linux/run_post_tree_steps.py "$GITHUB_WORKSPACE"
+
+      - name: Build kernel (warm all objects and LTO reference)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          UNIXNU_ACEE3V_ALLOW_PREGRESSION: '1'
+          UNIXNU_FAST_PROBE: 'true'
+        run: ./unixnu build kernel -D device -j 4
+
+      - name: Fix OSDictionary::iterateObjects sites and build payload template
+        run: |
+          set -e
+          work=$(ls -d out/ace3v/*/* | head -1)
+          python3 - "$work/kernel/kernel.macho" <<'PY'
+          import struct, sys
+          from pathlib import Path
+          p = Path(sys.argv[1])
+          data = bytearray(p.read_bytes())
+          OLD = 0xfffffff00adb9740
+          NEW = 0xfffffff00adb9820
+          sites = [
+              0xfffffff008d34760, 0xfffffff009a02af4, 0xfffffff009a240a4, 0xfffffff009a6da70,
+              0xfffffff009b13c2c, 0xfffffff009b13ec0, 0xfffffff009b4316c, 0xfffffff009b43320,
+              0xfffffff009b433ec, 0xfffffff009b4502c, 0xfffffff009b450ac, 0xfffffff009b45350,
+              0xfffffff009b453d0, 0xfffffff009b45b30, 0xfffffff009c6d8f4, 0xfffffff009c81358,
+              0xfffffff009c8224c, 0xfffffff009c9ece4, 0xfffffff009ce3688, 0xfffffff009ec8f58,
+              0xfffffff009ecd204, 0xfffffff009ecd7e8, 0xfffffff009edbc34, 0xfffffff00a324b38,
+              0xfffffff00a32597c, 0xfffffff00a428698,
+          ]
+          ncmds = struct.unpack_from('<I', data, 16)[0]
+          off = 32; segs = []
+          for _ in range(ncmds):
+              cmd, csz = struct.unpack_from('<II', data, off)
+              if cmd == 0x19:
+                  name = data[off+8:off+24].split(b'\0', 1)[0].decode()
+                  va, vs, fo, fs = struct.unpack_from('<QQQQ', data, off+24)
+                  segs.append((name, va, vs, fo, fs))
+              off += csz
+          def fileoff(va):
+              for name, sva, svs, sfo, sfs in segs:
+                  if sva <= va < sva + svs:
+                      return sfo + (va - sva)
+              raise SystemExit('VA not found')
+          patched = 0
+          for site in sites:
+              fo = fileoff(site)
+              w = struct.unpack_from('<I', data, fo)[0]
+              nw = 0x94000000 | (((NEW - site) >> 2) & 0x3ffffff)
+              if w != nw:
+                  struct.pack_into('<I', data, fo, nw); patched += 1
+          print('OSD patched:', patched)
+          p.write_bytes(data)
+          PY
+          ips=$(ls -d out/ipsw/23F84 | head -1)
+          python3 scripts/bundle-ipsw-trust.py /tmp/trustcache.bin \
+            "$ips/094-54688-107.dmg.aea.trustcache" "$ips/094-54806-109.dmg.aea.trustcache"
+          truncate -s 32M /tmp/data-dummy.cdr
+          seed=$(python3 -c "import hashlib;print(hashlib.sha256(b'ace3v-ios26-fixed-chipid-v1').hexdigest()[:16])")
+          ./unixnu build payload -D device --trust-cache /tmp/trustcache.bin \
+            --data-ramdisk /tmp/data-dummy.cdr --unique-chip-id "$seed"
+
+      - name: Package seed.tar.zst
+        run: |
+          python3 scripts/linux/make_local_seed.py "$GITHUB_WORKSPACE/seed.tar.zst"
+          ls -lh "$GITHUB_WORKSPACE/seed.tar.zst"
+
+      - name: Upload seed.tar.zst artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: unixnu-local-seed
+          path: |
+            seed.tar.zst
+            seed.meta.json
+          compression-level: 0
+          retention-days: 7
