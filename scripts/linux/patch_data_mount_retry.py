@@ -17,22 +17,19 @@ MARKER = 'UKE_DATA_MOUNT_RETRY_V1'
 TARGET = 'if (data_error) panic("offline scratch Data mount failed: %d", data_error);'
 
 REPLACEMENT = r'''if (data_error) { /* UKE_DATA_MOUNT_RETRY_V1 */
-		extern void delay(int usec);
-		extern volatile uint32_t native_ram_block_ready __attribute__((weak_import));
-		extern volatile uint32_t native_data_persist_state __attribute__((weak_import));
-		for (int uke_dm_try = 1; uke_dm_try <= 30 && data_error == ENOENT; uke_dm_try++) {
-			printf("UKE65 Data mount ENOENT try %d/30: stage=%d persist_state=%d ram_ready=%u\n",
+		int uke_dm_try;
+		extern void delay(int);
+		extern volatile uint32_t native_ram_block_ready;
+		extern volatile uint32_t native_data_persist_state;
+		for (uke_dm_try = 1; uke_dm_try <= 30 && data_error == ENOENT; uke_dm_try++) {
+			printf("UKE65 Data mount ENOENT try %d/30: stage=%d persist_state=%u ram_ready=%u\n",
 			    uke_dm_try, (int)native_owner_data_stage,
-			    &native_data_persist_state ? (int)native_data_persist_state : -1,
-			    &native_ram_block_ready ? (unsigned)native_ram_block_ready : 0u);
+			    (unsigned)native_data_persist_state, (unsigned)native_ram_block_ready);
 			delay(500000);
 			data_error = native_owner_data_prepare(p, (user_addr_t)scratch_addr);
 		}
 	}
-	if (data_error) panic("offline scratch Data mount failed: %d [stage=%d persist=%d ram=%u]",
-	    data_error, (int)native_owner_data_stage,
-	    &native_data_persist_state ? (int)native_data_persist_state : -1,
-	    &native_ram_block_ready ? (unsigned)native_ram_block_ready : 0u);'''
+	if (data_error) panic("offline scratch Data mount failed: %d [stage=%d]", data_error, (int)native_owner_data_stage);'''
 
 
 def main():

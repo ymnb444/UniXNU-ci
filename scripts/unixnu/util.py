@@ -60,8 +60,12 @@ def run(command, *, cwd=None, env=None, log_file=None, capture=False):
         with Path(log_file).open('w') as stream:
             result = subprocess.run(command, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT)
         if result.returncode:
-            tail = Path(log_file).read_text(errors='replace').splitlines()[-30:]
-            print('\n'.join(tail), file=sys.stderr)
+            all_lines = Path(log_file).read_text(errors='replace').splitlines()
+            err_lines = [ln for ln in all_lines if 'error:' in ln.lower() or 'undefined symbol' in ln.lower()]
+            if err_lines:
+                print('=== error lines from log ===\n' + '\n'.join(err_lines[:80]), file=sys.stderr)
+            tail = all_lines[-30:]
+            print('=== last 30 lines ===\n' + '\n'.join(tail), file=sys.stderr)
             raise Error(f'{command[0]} failed ({result.returncode}); full log: {log_file}')
         return ''
     result = subprocess.run(command, cwd=cwd, env=env)
