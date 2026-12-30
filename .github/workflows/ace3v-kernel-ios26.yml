@@ -9,6 +9,10 @@ on:
         description: 'Fast probe mode: skip LTO reference rebuild when only kit archives changed, skip auto-inventory and 2nd kernel rebuild'
         type: boolean
         default: true
+      export_local_seed:
+        description: 'Also package warm local build seed (toolchain + XNU objects + tree cache) as artifact local-seed'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -193,6 +197,7 @@ jobs:
           key: unixnu-xnu-build-${{ runner.os }}-v7-${{ github.sha }}-${{ github.run_attempt }}
           restore-keys: |
             unixnu-xnu-build-${{ runner.os }}-v7-
+            unixnu-xnu-build-${{ runner.os }}-v6
 
       - name: Tolerate missing apple-fileset-reference (allow-missing mode)
         run: |
@@ -723,6 +728,21 @@ jobs:
             --data-ramdisk /tmp/data-dummy.cdr --unique-chip-id "$seed"
           ls -la "$work/payload"
           python3 -c "import json,sys; d=json.load(open('$work/payload/payload.json')); print(json.dumps(d, indent=1)[:3000])"
+
+      - name: Export local build seed
+        if: ${{ inputs.export_local_seed }}
+        run: python3 scripts/linux/make_local_seed.py "$GITHUB_WORKSPACE/seed.tar.zst"
+
+      - name: Upload local build seed
+        if: ${{ inputs.export_local_seed }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: local-seed
+          path: |
+            seed.tar.zst
+            seed.meta.json
+          retention-days: 3
+          compression-level: 0
 
       - name: Failure diagnostics
         if: failure()

@@ -1,25 +1,22 @@
 #!/usr/bin/env python3
-"""Package a self-contained local incremental build seed on a GitHub Linux runner.
+"""Package a warm local build seed from a real UniXNU-ci runner workspace.
 
-Produces seed.tar.zst containing:
-  - /opt/unixnu-linux (patched clang, cctools ld64/libtool, mig, iig, lzfse, ld64-lto, libdispatch)
-  - host LLVM shared libraries & clang binaries (for iig / xnu-host-cc / ld64-lto)
-  - /usr/bin/{xcrun,plutil,codesign} shims
-  - work/ci/out/.../{tree/build,tree/.cache,kernel,payload} (warm objects, headers, fakeroot, LTO ref kernel)
-  - work/ci/out/ipsw/23F84 (decompressed kernelcache + trust caches)
-
-All tar member names are relative to / so `tar --zstd -xf seed.tar.zst -C /` restores
-them into place on a fresh Ubuntu 26.04 WSL2 distro.
+Run on GitHub Linux runner AFTER kernel build + prelink + payload build so all
+expected directories exist. Archive members are rooted so that extracting into
+`/ ` in WSL2 restores:
+  /opt/unixnu-linux/...                  (patched clang, cctools ld64, mig, iig)
+  /usr/lib/... (LLVM shared libs)         (host shared libs for ld64-lto / clang)
+  /work/ci/out/ace3v/.../{tree/build,tree/.cache,kernel,payload}
+  /work/ci/out/ipsw/23F84
 """
 import json
 import os
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get('GITHUB_WORKSPACE', Path.cwd()))
-OUT_TAR = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'seed.tar.zst'
+ROOT = Path(os.environ.get('GITHUB_WORKSPACE', Path.cwd())).resolve()
+OUT_TAR = Path(os.path.abspath(os.sys.argv[1])) if len(os.sys.argv) > 1 else ROOT / 'seed.tar.zst'
 
 
 def llvm_config():
@@ -53,90 +50,89 @@ def main():
     if not works:
         raise SystemExit('work dir out/ace3v/*/ace3v_ios26 not found')
     work = works[0]
-    tree = work / 'tree'
+    rel_out = work.relative_to(ROOT).as_posix()  # out/ace3v/ios-.../ace3v_ios26
+    repo_prefix = str(ROOT).lstrip('/') + '/'    # home/runner/work/UniXNU-ci/UniXNU-ci/
 
-    # Express work paths under /work/ci/out/... so local extraction lands at /work/ci/out/...
-    rel_out = work.relative_to(ROOT)  # out/ace3v/ios-.../ace3v_ios26
-    work_prefix = Path('work/ci')
-
-    # Collect via tar --files-from with explicit paths (directories recursed by tar).
-    entries = [
+    # Real filesystem paths (passed to tar -C /); work paths get mapped to work/ci/... via --transform.
+    real_dirs_and_files = [
         Path('opt/unixnu-linux'),
-        Path('usr/bin/xcrun'), Path('usr/bin/plutil'), Path('usr/bin/codesign'),
-        work_prefix / rel_out / 'tree/build',
-        work_prefix / rel_out / 'tree/.cache',
-        work_prefix / rel_out / 'kernel',
-        work_prefix / rel_out / 'payload/payload.img',
-        work_prefix / rel_out / 'payload/payload.json',
-        work_prefix / Path('out/ipsw/23F84'),
+        work / 'tree/build',
+        work / 'tree/.cache',
+        work / 'kernel',
+        work / 'payload/payload.img',
+        work / 'payload/payload.json',
+        ROOT / 'out/ipsw/23F84',
     ]
 
-    # Host LLVM shared libs and clang binaries under their real absolute paths (relative to /).
-    llvm_files = []
+    # Host LLVM shared libs and clang binaries (for iig / ld64-lto / host tools)
+    llvm_files = set()
     lp = Path(libdir)
     if lp.is_dir():
         for f in sorted(lp.glob('*.so*')):
-            llvm_files.append(f.relative_to('/') if not str(f).startswith('/') else f.relative_to('/'))
-    # Also check /usr/lib/x86_64-linux-gnu for libLLVM / libclang shared objects
+            llvm_files.add(str(f.resolve()).lstrip('/') if f.is_symlink() else str(f).lstrip('/'))
+            llvm_files.add(str(f).lstrip('/'))
     syslib = Path('/usr/lib/x86_64-linux-gnu')
     if syslib.is_dir():
         for pat in ('libLLVM*.so*', 'libclang*.so*'):
             for f in sorted(syslib.glob(pat)):
-                llvm_files.append(f.relative_to('/'))
+                llvm_files.add(str(f).lstrip('/'))
+                if f.is_symlink():
+                    llvm_files.add(str(f.resolve()).lstrip('/'))
     bp = Path(bindir)
     for name in ('clang', 'clang++'):
         b = bp / name
         if b.exists():
-            llvm_files.append(Path(str(b).lstrip('/')))
-            real = b.resolve()
-            if real.exists():
-                llvm_files.append(real.relative_to('/'))
+            llvm_files.add(str(b).lstrip('/'))
+            llvm_files.add(str(b.resolve()).lstrip('/'))
 
-    # Verify seed-critical files exist before packing
     must = [
-        Path('opt/unixnu-linux/llvm/bin/clang'),
-        Path('opt/unixnu-linux/CommandLineTools/usr/bin/ld'),
-        Path('opt/unixnu-linux/CommandLineTools/usr/libexec/migcom'),
-        Path('opt/unixnu-linux/XcodeDefault.xctoolchain/usr/bin/iig'),
-        work_prefix / rel_out / 'tree/build',
-        work_prefix / rel_out / 'tree/.cache/xnu-work',
-        work_prefix / rel_out / 'tree/.cache/fakeroot',
-        work_prefix / rel_out / 'kernel/kernel.macho',
-        work_prefix / rel_out / 'payload/payload.img',
-        work_prefix / Path('out/ipsw/23F84/kernelcache.decompressed'),
+        Path('/opt/unixnu-linux/llvm/bin/clang'),
+        Path('/opt/unixnu-linux/CommandLineTools/usr/bin/ld'),
+        Path('/opt/unixnu-linux/CommandLineTools/usr/libexec/migcom'),
+        Path('/opt/unixnu-linux/XcodeDefault.xctoolchain/usr/bin/iig'),
+        work / 'tree/build',
+        work / 'tree/.cache/xnu-work',
+        work / 'tree/.cache/fakeroot',
+        work / 'kernel/kernel.macho',
+        work / 'payload/payload.img',
+        ROOT / 'out/ipsw/23F84/kernelcache.decompressed',
     ]
-    missing = []
-    for m in must:
-        # check against real CI location
-        s = str(m)
-        real = Path(s.replace('work/ci/', str(ROOT) + '/', 1)) if s.startswith('work/ci/') else Path('/') / s
-        if not real.exists():
-            missing.append(str(real))
+    missing = [str(p) for p in must if not p.exists()]
     if missing:
         raise SystemExit('Missing seed inputs: ' + ', '.join(missing))
 
-    all_entries = [str(e) for e in entries] + sorted({str(e) for e in llvm_files})
+    entries = []
+    for p in real_dirs_and_files:
+        rp = Path(p) if Path(p).is_absolute() else Path('/') / p
+        assert rp.exists(), f'missing real path {rp}'
+        entries.append(rp.relative_to('/').as_posix())
+
+    all_entries = sorted(set(entries) | llvm_files)
     list_file = ROOT / 'seed-files.txt'
-    list_file.write_text('\n'.join(all_entries) + '\n')
+    list_file.write_text('\n'.join(all_entries) + '\n', encoding='utf-8')
 
     print('Component sizes (MB):', flush=True)
     for e in entries:
-        real = Path(str(e).replace('work/ci/', str(ROOT) + '/', 1)) if str(e).startswith('work/ci/') else Path('/') / str(e)
-        print(f'  {size_of(real)/1e6:8.1f} MB  {e}', flush=True)
+        print(f'  {size_of(Path("/") / e)/1e6:8.1f} MB  {e}', flush=True)
     print(f'  plus {len(llvm_files)} llvm lib/bin entries', flush=True)
 
-    tar_cmd = ['tar', '--zstd', '-cf', str(OUT_TAR), '--exclude=__pycache__',
-               '--exclude=*.pyc', '-C', '/', '--files-from', str(list_file)]
-    # tar needs paths relative to -C / without leading ./
+    transform = f's|^{repo_prefix}|work/ci/|'
+    tar_cmd = [
+        'tar', '--zstd', '-cf', str(OUT_TAR),
+        '--exclude=__pycache__', '--exclude=*.pyc',
+        f'--transform={transform}',
+        '-C', '/', '--files-from', str(list_file),
+    ]
     print('+ ' + ' '.join(tar_cmd), flush=True)
     subprocess.run(tar_cmd, check=True)
-    print(f'seed.tar.zst size: {OUT_TAR.stat().st_size/1e6:.1f} MB', flush=True)
+    size_mb = round(OUT_TAR.stat().st_size / 1e6, 1)
+    print(f'seed.tar.zst size: {size_mb} MB', flush=True)
     meta = {
-        'work_rel': str(rel_out),
+        'work_rel': rel_out,
         'llvm_libdir': libdir,
         'llvm_bindir': bindir,
         'llvm_config': lc,
-        'size_mb': round(OUT_TAR.stat().st_size / 1e6, 1),
+        'size_mb': size_mb,
     }
     (OUT_TAR.parent / 'seed.meta.json').write_text(json.dumps(meta, indent=2) + '\n')
     print(json.dumps(meta, indent=2), flush=True)

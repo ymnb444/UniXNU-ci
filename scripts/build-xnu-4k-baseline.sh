@@ -63,6 +63,8 @@ for PATCH in "$ROOT"/patches/xnu/*.patch "$ROOT"/kits/XnuPrelink/patches/*.patch
   fi
 done
 fi
+# Idempotent Data mount ENOENT retry + diagnostic panic (works for both UNIXNU_PATCH_LIST and legacy paths).
+python3 "$ROOT/scripts/linux/patch_data_mount_retry.py" "$ROOT/.cache/xnu-work/bsd/kern/kern_exec.c"
 export XNU_AVAILABILITY_PL=$ROOT/.cache/fakeroot/usr/local/libexec/availability.pl
 python3 scripts/prepare-xnu-source.py
 # A Linux host builds with upstream clang and GNU tools (scripts/linux): rewrite the few sources that assume
