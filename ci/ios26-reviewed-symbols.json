@@ -1632,8 +1632,8 @@
    "original": "0xfffffff00ad100b0",
    "original_size": 172,
    "original_sha256": "ef45f3e86c2ecb19a6ce25c924f2283761941a809d545141cf5ab3bd49e75e88",
-   "native_symbol": "__ZN12OSDictionary14iterateObjectsEPvPFbS0_PK8OSSymbolP8OSObjectE",
-   "evidence": "Original L43 in OSDictionary methods; unique gap candidate native OSDictionary::iterateObjects(ptr,callback) L42; block variant is shorter and function has no block invoke support."
+   "native_symbol": "__ZN12OSDictionary14iterateObjectsEU13block_pointerFbPK8OSSymbolP8OSObjectE",
+   "evidence": "Original L42 (0xac = 172 bytes, matching native block overload 0xac bytes vs 2-arg overload 0xc0 = 192 bytes). Body loads [x0+0xc] updateStamp and [x0+0x14] count, moves x1 block into x19/x0 and passes key/value in x1/x2 to helper 'ldr x16,[x3,#0x10]!; braa x16,x3' (block invoke at +0x10). All 26 callers (sandbox, IOHIDFamily, IOSurface, IOAVFamily, IOAccessoryManager, IOUSBMassStorageDriver, AppleInputDeviceSupport) build a PAC-signed block literal (pacia invoke at +0x10, pacda descriptor discr 0xc0bb) and pass it in x1 (mov x1,sp / add x1,sp,#...). Previously bound to 2-arg EPv overload (x2 callback fn ptr), and mis-relocated into OSDictionary::copyKeys+0xd4 causing Ptrauth DA key failure (brk #0xc472)."
   },
   {
    "original": "0xfffffff00ad6f5c4",
